@@ -26,6 +26,7 @@ Thumbs.db
 # Logs
 *.log
 hmcs_logs.txt
+hmcs-logs/
 
 # Scratch scripts and new DB
 postgres-data-new/
@@ -41,4 +42,5 @@ hmcs-frontend/node_modules_win/
 .env
 .env.*
 !.env.example
+local_token.txt
 
