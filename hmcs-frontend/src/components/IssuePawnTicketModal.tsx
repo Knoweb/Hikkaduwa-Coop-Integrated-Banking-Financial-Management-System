@@ -123,7 +123,7 @@ export default function IssuePawnTicketModal({ branchId, onClose, onSuccess }: {
                   {filteredMembers.map(m => (
                     <div key={m.memberId} onClick={() => setSelectedMember(m)} className="p-3 hover:bg-slate-50 cursor-pointer transition">
                       <p className="font-bold text-slate-800">{m.fullName}</p>
-                      <p className="text-xs text-slate-500">NIC: {m.nic} | Member No: {m.membershipNumber || 'N/A'}</p>
+                      <p className="text-xs text-slate-500">NIC: {m.nic} | CID: {m.membershipNumber || 'N/A'}</p>
                     </div>
                   ))}
                   {filteredMembers.length === 0 && <p className="p-4 text-center text-slate-400 text-sm">{t(`සාමාජිකයින් හමු නොවීය.`)}</p>}

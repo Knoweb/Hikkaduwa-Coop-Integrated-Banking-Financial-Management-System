@@ -364,7 +364,7 @@ const OpenFixedDepositForm = ({ onClose }: { onClose?: () => void }) => {
                           className="w-full text-left px-4 py-3 hover:bg-slate-50 border-b last:border-0"
                         >
                           <p className="font-semibold text-slate-800">{member.fullNameSinhala || member.fullName}</p>
-                          <p className="text-xs text-slate-500">NIC: {member.nic} | Member No: {member.membershipNumber || 'නැත (Non-Member)'}</p>
+                          <p className="text-xs text-slate-500">NIC: {member.nic} | CID: {member.membershipNumber || 'නැත (Non-Member)'}</p>
                         </button>
                       ))}
                     </div>

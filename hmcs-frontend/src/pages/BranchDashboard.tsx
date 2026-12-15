@@ -3893,7 +3893,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                 <div className="font-bold text-slate-800 text-sm mb-0.5">{selectedGuardianData.nameWithInitials || selectedGuardianData.fullName}</div>
                                 <div className="text-xs text-slate-500 font-medium flex gap-3">
                                   <span className="flex items-center gap-1"><span className="text-slate-400">NIC:</span> {selectedGuardianData.nic}</span>
-                                  {selectedGuardianData.membershipNumber && <span className="flex items-center gap-1"><span className="text-slate-400">ID:</span> {selectedGuardianData.membershipNumber}</span>}
+                                  {selectedGuardianData.membershipNumber && <span className="flex items-center gap-1"><span className="text-slate-400">CID:</span> {selectedGuardianData.membershipNumber}</span>}
                                 </div>
                               </div>
                             </div>

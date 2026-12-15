@@ -100,7 +100,7 @@ export default function PawnPaymentModal({ ticket, onClose, onSuccess }: any) {
                   )}
                 </div>
                 <span className="bg-amber-500/10 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-md border border-amber-200/50">
-                  ID: {ticket.memberDetails?.membershipNumber || ticket.memberDetails?.membership_number || 'N/A'}
+                  CID: {ticket.memberDetails?.membershipNumber || ticket.memberDetails?.membership_number || 'N/A'}
                 </span>
               </div>
               <div className="flex items-center gap-4 mt-2 pt-2 border-t border-amber-200/50">

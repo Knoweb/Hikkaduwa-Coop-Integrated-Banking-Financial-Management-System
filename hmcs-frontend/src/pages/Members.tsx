@@ -27,7 +27,7 @@ export default function Members() {
   const handleExport = () => {
     if (filteredMembers.length === 0) return;
     
-    const headers = ['Member ID', 'Full Name', 'NIC', 'Contact Number', 'Address', 'Status'];
+    const headers = ['CID', 'Full Name', 'NIC', 'Contact Number', 'Address', 'Status'];
     const csvContent = [
       headers.join(','),
       ...filteredMembers.map(m => 
@@ -124,7 +124,7 @@ export default function Members() {
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
                 <tr>
-                  <th className="px-6 py-3 font-medium">Member ID</th>
+                  <th className="px-6 py-3 font-medium">CID</th>
                   <th className="px-6 py-3 font-medium">Full Name</th>
                   <th className="px-6 py-3 font-medium">NIC</th>
                   <th className="px-6 py-3 font-medium">Contact</th>

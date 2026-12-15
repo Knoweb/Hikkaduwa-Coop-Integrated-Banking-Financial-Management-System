@@ -93,7 +93,7 @@ export default function PawnTicketViewModal({ ticket, onClose, onPay }: { ticket
                     {ticket.memberDetails?.nameWithInitials || ticket.memberDetails?.fullNameSinhala || ticket.memberDetails?.fullName || ticket.memberName || 'Unknown Member'}
                   </h4>
                   <p className="text-xs font-semibold text-slate-500 mt-1">
-                    ID: {ticket.memberDetails?.membershipNumber || ticket.memberDetails?.membership_number || ticket.memberId}
+                    CID: {ticket.memberDetails?.membershipNumber || ticket.memberDetails?.membership_number || ticket.memberId}
                   </p>
                 </div>
                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">

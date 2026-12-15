@@ -451,7 +451,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                       <div className="font-semibold text-sm text-gray-800">{result.fullName || result.fullNameSinhala}</div>
                       <div className="flex items-center gap-3 text-xs text-gray-500 mt-1">
                         <span className="bg-gray-100 px-2 py-0.5 rounded">NIC/BC: {result.nic}</span>
-                        {result.membershipNumber && <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">Mem No: {result.membershipNumber}</span>}
+                        {result.membershipNumber && <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">CID: {result.membershipNumber}</span>}
                         <span className="truncate flex-1">{result.address}</span>
                       </div>
                     </button>
