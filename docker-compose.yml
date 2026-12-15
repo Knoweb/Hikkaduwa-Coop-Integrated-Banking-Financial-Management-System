@@ -142,7 +142,7 @@ services:
     build: ./hmcs-frontend
     container_name: hmcs-frontend
     ports:
-    - 80:5173
+    - ${FRONTEND_PORT:-80}:5173
     depends_on:
     - hmcs-api-gateway
     environment:

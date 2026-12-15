@@ -30,8 +30,8 @@ jobs:
 
       - name: Deploy to Primary Server (Singapore)
         run: |
-          ssh root@143.198.211.244 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && docker compose up -d --build"
+          ssh root@143.198.211.244 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=143-198-211-244.sslip.io RAW_IP=143.198.211.244 docker compose -f docker-compose.yml -f docker-compose.ssl.yml up -d --build --remove-orphans"
 
       - name: Deploy to DR Server (Bangalore)
         run: |
-          ssh root@168.144.216.11 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && docker compose up -d --build" || true
+          ssh root@168.144.216.11 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=168-144-216-11.sslip.io RAW_IP=168.144.216.11 docker compose -f docker-compose.yml -f docker-compose.ssl.yml up -d --build --remove-orphans" || true

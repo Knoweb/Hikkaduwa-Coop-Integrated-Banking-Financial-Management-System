@@ -1,0 +1,17 @@
+http://{$RAW_IP:143.198.211.244} {
+    redir https://{$SITE_DOMAIN:143-198-211-244.sslip.io}{uri} permanent
+}
+
+{$SITE_DOMAIN:143-198-211-244.sslip.io} {
+    encode gzip zstd
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy hmcs-frontend:5173
+}

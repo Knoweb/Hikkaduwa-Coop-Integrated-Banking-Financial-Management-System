@@ -1,0 +1,24 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: hmcs-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - SITE_DOMAIN=${SITE_DOMAIN:-143-198-211-244.sslip.io}
+      - RAW_IP=${RAW_IP:-143.198.211.244}
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - hmcs-frontend
+    networks:
+      - hmcs_dmz
+
+volumes:
+  caddy_data:
+  caddy_config:
