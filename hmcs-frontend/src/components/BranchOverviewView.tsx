@@ -14,6 +14,7 @@ interface BranchOverviewViewProps {
   accounts: any[];
   loans: any[];
   fixedDeposits: any[];
+  initialPawningTickets?: any[];
   setTab: (tab: string) => void;
   t: (key: string) => string;
 }
@@ -21,13 +22,18 @@ interface BranchOverviewViewProps {
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ffc658'];
 
 const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
-  branchId, members, accounts, loans, fixedDeposits, setTab, t
+  branchId, members, accounts, loans, fixedDeposits, initialPawningTickets, setTab, t
 }) => {
-  const [pawningTickets, setPawningTickets] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [pawningTickets, setPawningTickets] = useState<any[]>(initialPawningTickets || []);
+  const [loading, setLoading] = useState(initialPawningTickets === undefined);
   const userRole = AuthService.getCurrentUser()?.role || '';
 
   useEffect(() => {
+    if (initialPawningTickets !== undefined) {
+      setPawningTickets(initialPawningTickets);
+      setLoading(false);
+      return;
+    }
     const fetchPawning = async () => {
       try {
         const tickets = await PawningService.getTicketsByBranch(branchId);
@@ -39,7 +45,7 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
       }
     };
     fetchPawning();
-  }, [branchId]);
+  }, [branchId, initialPawningTickets]);
 
   // Calculations
   const activeMembers = members.filter(m => m.isMember !== false).length;

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { invalidateCache } from '../utils/requestCache';
 
 const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth/` : '/api/v1/auth/';
 
@@ -91,6 +92,7 @@ export const logout = async () => {
   } catch (err) {
     // Ignore errors during logout
   }
+  invalidateCache();
   localStorage.removeItem('user');
   sessionStorage.clear();
 };

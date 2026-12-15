@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { invalidateCache } from '../utils/requestCache';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -776,6 +777,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
   const [accounts, setAccounts] = useState<AccountService.AccountData[]>([]);
   const [fixedDeposits, setFixedDeposits] = useState<any[]>([]);
   const [loanQueue, setLoanQueue] = useState<LoanService.Loan[]>([]);
+  const [pawningTickets, setPawningTickets] = useState<any[]>([]);
   const [selectedLoan, setSelectedLoan] = useState<LoanService.Loan | null>(null);
   const [search, setSearch] = useState('');
   const [initialLoading, setInitialLoading] = useState(true);
@@ -785,14 +787,19 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
   // Reset viewMode when switching tabs to ensure sensible defaults
   useEffect(() => { setViewMode('pending'); }, [activeTab]);
 
-  const loadData = () => {
+  const loadData = (forceRefresh = false) => {
+    if (forceRefresh) {
+      invalidateCache('branch:');
+    }
     setInitialLoading(true);
+    const branchId = AuthService.getCurrentUser()?.branchId || 1;
     Promise.all([
       AccountService.getBranchMembers().then(setMembers).catch(() => {}),
-    AccountService.getBranchAccounts().then(setAccounts).catch(() => {}),
-    AccountService.getFixedDeposits().then(setFixedDeposits).catch(() => {}),
-    LoanService.getLoans().then(setLoanQueue).catch(() => {})
-    ]).finally(() => { console.log("finally executed!"); setInitialLoading(false); });
+      AccountService.getBranchAccounts().then(setAccounts).catch(() => {}),
+      AccountService.getFixedDeposits().then(setFixedDeposits).catch(() => {}),
+      LoanService.getLoans().then(setLoanQueue).catch(() => {}),
+      PawningService.getTicketsByBranch(branchId).then(t => setPawningTickets(t || [])).catch(() => {})
+    ]).finally(() => { setInitialLoading(false); });
   };
 
   useEffect(() => { loadData(); }, []);
@@ -840,6 +847,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
         accounts={accounts}
         fixedDeposits={fixedDeposits}
         loans={loans}
+        initialPawningTickets={pawningTickets}
         setTab={setTab}
         t={t}
       />
@@ -1603,6 +1611,8 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   const [savingsTypes, setSavingsTypes] = useState<AccountService.SavingsAccountType[]>([]);
   const [search, setSearch] = useState('');
   const [ageFilter, setAgeFilter] = useState('ALL');
+  const [membersPage, setMembersPage] = useState(1);
+  const MEMBERS_PAGE_SIZE = 50;
   const [showRegModal, setShowRegModal] = useState(false);
   const [memberTypeFilter, setMemberTypeFilter] = useState<'ALL' | 'MEMBERS' | 'NON_MEMBERS'>('ALL');
   const [showMemberChoiceModal, setShowMemberChoiceModal] = useState(false);
@@ -1838,6 +1848,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   }, [activeTab]);
 
   const fetchData = () => {
+    invalidateCache('branch:');
     const loaded = loadedSlicesRef.current;
     if (loaded.members) loadMembersSlice();
     if (loaded.accounts) loadAccountsSlice();
@@ -2050,12 +2061,23 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
 
   const totalBranchBalance = accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
 
-  const getAccountCount = (memberId?: string) => {
-    const savingsCount = accounts.filter(a => a.memberId === memberId).length;
-    const fdCount = fixedDeposits.filter(f => f.memberId === memberId).length;
-    const loanCount = loans.filter(l => l.memberId === memberId).length;
-    return savingsCount + fdCount + loanCount;
-  };
+  const accountCountMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const add = (id?: string) => {
+      if (!id) return;
+      map.set(id, (map.get(id) || 0) + 1);
+    };
+    accounts.forEach(a => add(a.memberId));
+    fixedDeposits.forEach(f => add(f.memberId));
+    loans.forEach(l => add(l.memberId));
+    return map;
+  }, [accounts, fixedDeposits, loans]);
+
+  const getAccountCount = (memberId?: string) => (memberId ? (accountCountMap.get(memberId) || 0) : 0);
+
+  useEffect(() => {
+    setMembersPage(1);
+  }, [search, memberTypeFilter, ageFilter]);
 
   const filteredAccounts = accounts.filter(a => {
     const normalize = (str: string) => (str || '').replace(/\s+/g, '').toLowerCase();
@@ -3668,7 +3690,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr><td colSpan={7} className="text-center py-8 text-slate-400">{t('කිසිදු සාමාජිකයෙකු හෝ ගනුදෙනුකරුවෙකු හමු නොවීය.')}</td></tr>
-              ) : filtered.map(m => (
+              ) : filtered.slice((membersPage - 1) * MEMBERS_PAGE_SIZE, membersPage * MEMBERS_PAGE_SIZE).map(m => (
                 <tr key={m.memberId} className="hover:bg-slate-50 transition">
                   <td className="px-4 py-3 flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-white font-bold text-xs shrink-0">
@@ -3695,6 +3717,14 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button onClick={() => { 
+                          if (!loadedSlicesRef.current.fds) {
+                            loadedSlicesRef.current.fds = true;
+                            loadFdsSlice();
+                          }
+                          if (!loadedSlicesRef.current.loans) {
+                            loadedSlicesRef.current.loans = true;
+                            loadLoansSlice();
+                          }
                           setSelectedMemberForAccounts(m);
                           setShowMemberAccountsModal(true);
                         }}
@@ -3725,6 +3755,34 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             </tbody>
           </table>
         </div>
+        {!membersLoading && filtered.length > MEMBERS_PAGE_SIZE && (
+          <div className="flex items-center justify-between pt-3 mt-1 border-t border-slate-100 text-xs text-slate-500 shrink-0">
+            <span>
+              {t('Showing')} {(membersPage - 1) * MEMBERS_PAGE_SIZE + 1}–{Math.min(membersPage * MEMBERS_PAGE_SIZE, filtered.length)} {t('of')} {filtered.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={membersPage <= 1}
+                onClick={() => setMembersPage(p => Math.max(1, p - 1))}
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                {t('Previous')}
+              </button>
+              <span className="font-semibold text-slate-700 px-1">
+                {t('Page')} {membersPage} / {Math.ceil(filtered.length / MEMBERS_PAGE_SIZE)}
+              </span>
+              <button
+                type="button"
+                disabled={membersPage >= Math.ceil(filtered.length / MEMBERS_PAGE_SIZE)}
+                onClick={() => setMembersPage(p => Math.min(Math.ceil(filtered.length / MEMBERS_PAGE_SIZE), p + 1))}
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                {t('Next')}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {showMemberAccountsModal && selectedMemberForAccounts && (

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getCurrentUser, filterByBranch } from './auth.service';
+import { cachedFetch, getActiveBranchCacheKey, invalidateCache } from '../utils/requestCache';
 
 export const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/` : '/api/v1/';
 
@@ -84,8 +85,10 @@ export const getMembers = async (): Promise<MemberData[]> => {
 
 // Returns ONLY current branch members
 export const getBranchMembers = async (): Promise<MemberData[]> => {
-  const res = await axios.get(API_URL + 'members?branchOnly=true', { headers: authHeader() });
-  return filterByBranch(res.data);
+  return cachedFetch(`branch:${getActiveBranchCacheKey()}:members`, async () => {
+    const res = await axios.get(API_URL + 'members?branchOnly=true', { headers: authHeader() });
+    return filterByBranch(res.data);
+  });
 };
 
 export const getMemberById = async (id: string): Promise<MemberData> => {
@@ -100,6 +103,7 @@ export const searchMembers = async (q: string): Promise<MemberData[]> => {
 
 export const registerMember = async (data: MemberData): Promise<MemberData> => {
   const res = await axios.post(API_URL + 'members', data, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
@@ -112,8 +116,10 @@ export const getAccounts = async (): Promise<AccountData[]> => {
 
 // Returns ONLY current branch accounts - used by Ledger tables & Dashboards
 export const getBranchAccounts = async (): Promise<AccountData[]> => {
-  const res = await axios.get(API_URL + 'savings?branchOnly=true', { headers: authHeader() });
-  return filterByBranch(res.data);
+  return cachedFetch(`branch:${getActiveBranchCacheKey()}:accounts`, async () => {
+    const res = await axios.get(API_URL + 'savings?branchOnly=true', { headers: authHeader() });
+    return filterByBranch(res.data);
+  });
 };
 
 export const getGlobalAccounts = async (): Promise<AccountData[]> => {
@@ -123,17 +129,20 @@ export const getGlobalAccounts = async (): Promise<AccountData[]> => {
 
 export const openAccount = async (data: { memberId: string; accountType: string; initialDeposit: number; openedDate?: string; childName?: string; childBirthCertificate?: string; childDateOfBirth?: string }): Promise<AccountData> => {
   const res = await axios.post(API_URL + 'accounts', data, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
 // ── Transactions ──────────────────────────────────────────────────
 export const deposit = async (data: { accountNumber: string; amount: number }): Promise<AccountData> => {
   const res = await axios.post(API_URL + 'transactions/deposit', data, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
 export const withdraw = async (data: { accountNumber: string; amount: number; reference?: string; requestApproval?: boolean; managerUsername?: string; managerPassword?: string }): Promise<any> => {
   const res = await axios.post(API_URL + 'transactions/withdraw', data, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
@@ -144,6 +153,7 @@ export const getAdminSummary = async () => {
 
 export const updateAccountStatus = async (accountId: string, status: string): Promise<any> => {
   const res = await axios.put(`${API_URL}accounts/${accountId}/status`, { status }, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
@@ -158,21 +168,26 @@ export interface SavingsAccountType {
 }
 
 export const getSavingsAccountTypes = async (): Promise<SavingsAccountType[]> => {
-  const response = await axios.get(`${API_URL}savings/account-types`, { headers: authHeader() });
-  return response.data;
+  return cachedFetch('global:savingsTypes', async () => {
+    const response = await axios.get(`${API_URL}savings/account-types`, { headers: authHeader() });
+    return response.data;
+  }, 120000);
 };
 
 export const createSavingsAccountType = async (data: SavingsAccountType): Promise<SavingsAccountType> => {
   const response = await axios.post(`${API_URL}savings/account-types`, data, { headers: authHeader() });
+  invalidateCache('global:savingsTypes');
   return response.data;
 };
 
 export const deleteSavingsAccountType = async (id: number): Promise<void> => {
   await axios.delete(API_URL + 'savings/account-types/' + id, { headers: authHeader() });
+  invalidateCache('global:savingsTypes');
 };
 
 export const updateSavingsAccountTypeRate = async (id: number, interestRate: number): Promise<SavingsAccountType> => {
   const response = await axios.put(API_URL + 'savings/account-types/' + id + '/rate', { interestRate }, { headers: authHeader() });
+  invalidateCache('global:savingsTypes');
   return response.data;
 };
 
@@ -199,16 +214,20 @@ export const rejectTransaction = async (approvalId: string): Promise<any> => {
 
 // --- Fixed Deposit Types API ---
 export const getFixedDepositTypes = async (): Promise<any[]> => {
-  const response = await axios.get(`${API_URL}fixed-deposit-types`, { headers: authHeader() });
-  return response.data;
+  return cachedFetch('global:fdTypes', async () => {
+    const response = await axios.get(`${API_URL}fixed-deposit-types`, { headers: authHeader() });
+    return response.data;
+  }, 120000);
 };
 
 export const createFixedDepositType = async (data: any): Promise<any> => {
   const response = await axios.post(`${API_URL}fixed-deposit-types`, data, { headers: authHeader() });
+  invalidateCache('global:fdTypes');
   return response.data;
 };
 
 export const processFixedDepositInterest = () => {
+  invalidateCache('branch:');
   return axios.post(`${API_URL}savings/fixed-deposit/trigger`, {}, { headers: authHeader() });
 };
 
@@ -218,32 +237,39 @@ export const getSchedulerStatus = () => {
 
 export const deleteFixedDepositType = async (id: string): Promise<void> => {
   await axios.delete(`${API_URL}fixed-deposit-types/${id}`, { headers: authHeader() });
+  invalidateCache('global:fdTypes');
 };
 
 export const deleteFixedDeposit = async (id: string): Promise<void> => {
   await axios.delete(`${API_URL}fixed-deposits/${id}`, { headers: authHeader() });
+  invalidateCache('branch:');
 };
 
 export const updateFixedDepositStatus = async (id: string, status: string): Promise<any> => {
   const res = await axios.put(`${API_URL}fixed-deposits/${id}/status`, { status }, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
 export const renewFixedDeposit = async (id: string, data: any): Promise<any> => {
   const res = await axios.post(`${API_URL}fixed-deposits/${id}/renew`, data, { headers: authHeader() });
+  invalidateCache('branch:');
   return res.data;
 };
 
 export const updateFixedDepositType = async (id: string, data: any): Promise<any> => {
   const response = await axios.put(`${API_URL}fixed-deposit-types/${id}`, data, { headers: authHeader() });
+  invalidateCache('global:fdTypes');
   return response.data;
 };
 
 // --- Fixed Deposits API ---
 // Returns ONLY current branch fixed deposits
 export const getFixedDeposits = async (): Promise<any[]> => {
-  const response = await axios.get(`${API_URL}fixed-deposits?branchOnly=true`, { headers: authHeader() });
-  return filterByBranch(response.data);
+  return cachedFetch(`branch:${getActiveBranchCacheKey()}:fds`, async () => {
+    const response = await axios.get(`${API_URL}fixed-deposits?branchOnly=true`, { headers: authHeader() });
+    return filterByBranch(response.data);
+  });
 };
 
 // Returns ALL fixed deposits (cross-branch)
@@ -258,6 +284,7 @@ export const releaseFixedDeposit = async (id: string, targetAccountId?: string):
     url += `?targetAccountId=${targetAccountId}`;
   }
   const response = await axios.post(url, {}, { headers: authHeader() });
+  invalidateCache('branch:');
   return response.data;
 };
 

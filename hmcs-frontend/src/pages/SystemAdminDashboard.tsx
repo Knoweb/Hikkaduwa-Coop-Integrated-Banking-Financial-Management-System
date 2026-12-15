@@ -1443,7 +1443,7 @@ export default function SystemAdminDashboard() {
     }
     return null;
   });
-  const [activeTab, setActiveTab] = useState(() => sessionStorage.getItem('sa_activeTab') || 'users');
+  const [activeTab, setActiveTab] = useState(() => sessionStorage.getItem('sa_activeTab') || 'overview');
 
   useEffect(() => { sessionStorage.setItem('sa_mainTab', mainTab); }, [mainTab]);
   useEffect(() => { sessionStorage.setItem('sa_activeTab', activeTab); }, [activeTab]);
@@ -1452,7 +1452,7 @@ export default function SystemAdminDashboard() {
     sessionStorage.setItem('sa_activeBranch', JSON.stringify(branch));
     localStorage.setItem('overrideBranchId', branch.branchId.toString());
     setActiveBranch(branch);
-    setActiveTab('users');
+    setActiveTab('overview');
   };
 
   const handleClearBranch = () => {

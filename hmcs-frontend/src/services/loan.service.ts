@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getCurrentUser } from './auth.service';
+import { cachedFetch, getActiveBranchCacheKey, invalidateCache } from '../utils/requestCache';
 
 const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/loans` : '/api/v1/loans';
 
@@ -69,27 +70,34 @@ export interface EmiScheduleRow {
 // ── Loan Types ────────────────────────────────────────────────────────────────
 
 export const getLoanTypes = async (): Promise<LoanType[]> => {
-  const response = await axios.get(API_URL + '/types', { headers: authHeader() });
-  return response.data;
+  return cachedFetch('global:loanTypes', async () => {
+    const response = await axios.get(API_URL + '/types', { headers: authHeader() });
+    return response.data;
+  }, 120000);
 };
 
 export const getAllLoanTypes = async (): Promise<LoanType[]> => {
-  const response = await axios.get(API_URL + '/types?activeOnly=false', { headers: authHeader() });
-  return response.data;
+  return cachedFetch('global:allLoanTypes', async () => {
+    const response = await axios.get(API_URL + '/types?activeOnly=false', { headers: authHeader() });
+    return response.data;
+  }, 120000);
 };
 
 export const createLoanType = async (payload: Partial<LoanType>): Promise<LoanType> => {
   const response = await axios.post(API_URL + '/types', payload, { headers: authHeader() });
+  invalidateCache('global:');
   return response.data;
 };
 
 export const updateLoanType = async (id: string, payload: Partial<LoanType>): Promise<LoanType> => {
   const response = await axios.put(API_URL + '/types/' + id, payload, { headers: authHeader() });
+  invalidateCache('global:');
   return response.data;
 };
 
 export const deleteLoanType = async (id: string): Promise<void> => {
   await axios.delete(API_URL + '/types/' + id, { headers: authHeader() });
+  invalidateCache('global:');
 };
 
 // ── Loan Applications ─────────────────────────────────────────────────────────
@@ -98,15 +106,19 @@ export const getLoans = async (): Promise<Loan[]> => {
   const user = getCurrentUser();
   
   if (user?.role === 'LOAN_COMMITTEE') {
-    const response = await axios.get(API_URL, { headers: authHeader() });
-    return response.data;
+    return cachedFetch('branch:committee:loans', async () => {
+      const response = await axios.get(API_URL, { headers: authHeader() });
+      return response.data;
+    });
   }
 
   const overrideBranchId = localStorage.getItem('overrideBranchId');
   const bId = ((user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'AUDITOR') && overrideBranchId) ? overrideBranchId : user?.branchId;
   const url = bId ? `${API_URL}?branchId=${bId}` : API_URL;
-  const response = await axios.get(url, { headers: authHeader() });
-  return response.data;
+  return cachedFetch(`branch:${getActiveBranchCacheKey()}:loans`, async () => {
+    const response = await axios.get(url, { headers: authHeader() });
+    return response.data;
+  });
 };
 
 // Returns ALL loans (cross-branch)
@@ -116,8 +128,10 @@ export const getGlobalLoans = async (): Promise<Loan[]> => {
 };
 
 export const getBranchLoans = async (branchId: number): Promise<Loan[]> => {
-  const response = await axios.get(`${API_URL}?branchId=${branchId}`, { headers: authHeader() });
-  return response.data;
+  return cachedFetch(`branch:${getActiveBranchCacheKey()}:loans:${branchId}`, async () => {
+    const response = await axios.get(`${API_URL}?branchId=${branchId}`, { headers: authHeader() });
+    return response.data;
+  });
 };
 
 export const getLoanById = async (id: string): Promise<Loan> => {
@@ -127,6 +141,7 @@ export const getLoanById = async (id: string): Promise<Loan> => {
 
 export const deleteLoan = async (id: string): Promise<void> => {
   await axios.delete(API_URL + '/' + id, { headers: authHeader() });
+  invalidateCache('branch:');
 };
 
 export const getLoansByStatus = async (status: string): Promise<Loan[]> => {
@@ -144,6 +159,7 @@ export const getInsuranceReportLoans = async (month: string, branchId?: number):
 
 export const applyForLoan = async (loanTypeId: string, payload: any): Promise<Loan> => {
   const response = await axios.post(API_URL + '/apply/' + loanTypeId, payload, { headers: authHeader() });
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -160,6 +176,7 @@ export const advanceLoanStage = async (
     { actorUsername, actorRole, comments },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -174,6 +191,7 @@ export const rejectLoan = async (
     { actorUsername, actorRole, comments },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -195,6 +213,7 @@ export const disburseLoan = async (
     { amount, actorUsername, paymentMethod, savingsAccountNumber, loanAccountNumber },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -261,6 +280,7 @@ export const repayInstallment = async (
     { amount, paymentMethod, reference, actorUsername, paymentBranchId, paymentDate },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -276,6 +296,7 @@ export const recordFieldCollection = async (
     { loanId, amount, username, branchId, date },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -316,6 +337,7 @@ export const assignEvaluator = async (loanId: string, evaluatorId: string): Prom
     { evaluatorId },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
@@ -325,6 +347,7 @@ export const submitEvaluation = async (loanId: string, evaluationStatus: string,
     { evaluationStatus, evaluationNotes },
     { headers: authHeader() }
   );
+  invalidateCache('branch:');
   return response.data;
 };
 
