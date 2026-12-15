@@ -28,7 +28,9 @@ Thumbs.db
 hmcs_logs.txt
 hmcs-logs/
 
-# Scratch scripts and new DB
+# Backups & Scratch scripts and new DB
+backups/
+*.sql.gz
 postgres-data-new/
 node_modules/
 node_modules_win/

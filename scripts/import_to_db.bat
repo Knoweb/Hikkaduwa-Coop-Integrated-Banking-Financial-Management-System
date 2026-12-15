@@ -7,7 +7,7 @@ echo This will import the new database into your Docker PostgreSQL.
 echo It might take a few seconds...
 echo.
 
-docker exec -i hmcs-postgres psql -U hmcs_app -d hmcs_db < hikkaduwa_db_latest_for_friend.sql
+docker exec -i hmcs-postgres psql -U hmcs_app -d hmcs_db < "%~dp0..\backups\hikkaduwa_db_latest_for_friend.sql"
 
 echo.
 echo ========================================================
