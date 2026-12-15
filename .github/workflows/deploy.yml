@@ -33,5 +33,44 @@ jobs:
           ssh root@143.198.211.244 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=143-198-211-244.sslip.io RAW_IP=143.198.211.244 docker compose -f docker-compose.yml -f docker-compose.ssl.yml up -d --build --remove-orphans"
 
       - name: Deploy to DR Server (Bangalore)
+        continue-on-error: true
         run: |
-          ssh root@168.144.216.11 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=168-144-216-11.sslip.io RAW_IP=168.144.216.11 docker compose -f docker-compose.yml -f docker-compose.ssl.yml up -d --build --remove-orphans" || true
+          ssh root@168.144.216.11 bash -s << 'EOF'
+          set -e
+          if ! command -v git >/dev/null 2>&1; then
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -y
+            apt-get install -y git
+          fi
+          if ! command -v docker >/dev/null 2>&1; then
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -y
+            apt-get install -y ca-certificates curl gnupg git
+            install -m 0755 -d /etc/apt/keyrings
+            curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+            chmod a+r /etc/apt/keyrings/docker.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" > /etc/apt/sources.list.d/docker.list
+            apt-get update -y
+            apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+          fi
+          if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
+            ufw allow 80/tcp
+            ufw allow 443/tcp
+          fi
+          EOF
+
+          if ! ssh root@168.144.216.11 "test -d /root/hmcs/.git"; then
+            ssh root@168.144.216.11 "rm -rf /root/hmcs && git clone 'https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git' /root/hmcs && cd /root/hmcs && git remote set-url origin 'https://github.com/${{ github.repository }}.git'"
+          fi
+
+          ssh root@168.144.216.11 "mkdir -p /root/hmcs/hmcs-backend"
+          ssh root@168.144.216.11 "test -f /root/hmcs/hmcs-backend/.env" || scp hmcs-backend/.env root@168.144.216.11:/root/hmcs/hmcs-backend/.env
+
+          if ! ssh root@168.144.216.11 "test -s /root/hmcs/init_db.sql"; then
+            ssh root@143.198.211.244 "set -a && . /root/hmcs/.env && set +a && docker exec -e PGPASSWORD=\"\$DB_PASSWORD\" hmcs-postgres pg_dump -U hmcs_app hmcs_db" > /tmp/dr_init_db.sql || scp root@143.198.211.244:/root/hmcs/init_db.sql /tmp/dr_init_db.sql
+            scp /tmp/dr_init_db.sql root@168.144.216.11:/root/hmcs/init_db.sql
+            ssh root@168.144.216.11 "chmod 644 /root/hmcs/init_db.sql"
+            rm -f /tmp/dr_init_db.sql
+          fi
+
+          ssh root@168.144.216.11 "cd /root/hmcs && git remote set-url origin 'https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git' && git fetch origin && git reset --hard origin/main && git clean -fd && git remote set-url origin 'https://github.com/${{ github.repository }}.git' && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=168-144-216-11.sslip.io RAW_IP=168.144.216.11 docker compose -f docker-compose.yml -f docker-compose.ssl.yml up -d --build --remove-orphans"
