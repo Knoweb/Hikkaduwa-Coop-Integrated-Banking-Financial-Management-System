@@ -1612,7 +1612,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   const [search, setSearch] = useState('');
   const [ageFilter, setAgeFilter] = useState('ALL');
   const [membersPage, setMembersPage] = useState(1);
-  const MEMBERS_PAGE_SIZE = 50;
+  const MEMBERS_PAGE_SIZE = 100;
   const [showRegModal, setShowRegModal] = useState(false);
   const [memberTypeFilter, setMemberTypeFilter] = useState<'ALL' | 'MEMBERS' | 'NON_MEMBERS'>('ALL');
   const [showMemberChoiceModal, setShowMemberChoiceModal] = useState(false);
@@ -3629,14 +3629,14 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   }
 
   return (
-    <div className="flex flex-col gap-6 flex-1 min-h-0">
+    <div className="flex flex-col gap-6">
       <div className="grid grid-cols-3 gap-4 shrink-0">
         <StatCard icon={Users}        label={t('මුළු සාමාජිකයින්')}    value={membersLoading ? '...' : members.filter(m => m.isMember !== false).length.toString()} color="text-green-600" />
         <StatCard icon={CreditCard}   label={t('Total Accounts')}   value={accountsLoading ? '...' : accounts.length.toString()} color="text-blue-600" />
         <StatCard icon={UserPlus}     label={t('සාමාජික නොවන අය')}   value={membersLoading ? '...' : members.filter(m => m.isMember === false).length.toString()} color="text-purple-600" />
       </div>
 
-      <div className="bg-white rounded-2xl p-6 pb-4 shadow-sm border border-slate-100 flex flex-col flex-1 min-h-0">
+      <div className="bg-white rounded-2xl p-6 pb-4 shadow-sm border border-slate-100 flex flex-col">
         <div className="flex items-center justify-between mb-4 shrink-0">
           <h3 className="font-semibold text-slate-800 flex items-center gap-2"><Users size={16} /> {t('සාමාජිකයින් සහ ගනුදෙනුකරුවන්')}</h3>
           {!readOnly && (
@@ -3665,7 +3665,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             <option value="CHILD">{t('Children Only')}</option>
           </select>
         </div>
-        <div className="overflow-auto border border-slate-100 rounded-xl flex-1 min-h-0">
+        <div className="overflow-x-auto border border-slate-100 rounded-xl">
           <table className="w-full text-left text-sm text-slate-600">
             <thead className="bg-slate-50 text-xs uppercase font-semibold text-slate-500 sticky top-0 z-10">
               <tr>

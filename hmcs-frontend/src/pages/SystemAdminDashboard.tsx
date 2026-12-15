@@ -1627,7 +1627,7 @@ export default function SystemAdminDashboard() {
       </aside>
 
       {/* Main */}
-      <main className="flex-1 md:ml-64 flex flex-col h-screen">
+      <main className={`flex-1 md:ml-64 flex flex-col ${mainTab === 'auditor_comments' ? 'h-screen' : 'min-h-screen'}`}>
         <header className="h-16 shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="text-lg font-bold text-slate-800">{activeBranch ? t(activeBranch.branchName) : (user?.tenantId === 0 ? t('SaaS Administration Panel') : `${user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`)}</h1>
@@ -1681,8 +1681,8 @@ export default function SystemAdminDashboard() {
               (activeTab === 'staff' || activeTab === 'config') ? (
                 <BranchDetail branch={activeBranch} allUsers={allUsers} onRefresh={fetchUsers} onBack={() => handleClearBranch()} innerTab={activeTab === 'staff' ? 'users' : 'config'} navigate={navigate} />
               ) : (
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex-1 flex flex-col min-h-0">
-                  <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex-1 flex flex-col">
+                  <div className="flex-1 flex flex-col">
                     <BranchDashboard key={activeBranch.branchId} overrideActiveTab={activeTab} hideSidebar={true} overrideRole="SENIOR_OFFICER" readOnly={true} />
                   </div>
                 </div>
