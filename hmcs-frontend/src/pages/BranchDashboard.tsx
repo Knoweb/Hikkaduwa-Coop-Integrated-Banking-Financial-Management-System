@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -1566,6 +1566,16 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   const user = AuthService.getCurrentUser();
   const navigate = useNavigate();
   const [initialLoading, setInitialLoading] = useState(true);
+  const [membersLoading, setMembersLoading] = useState(true);
+  const [accountsLoading, setAccountsLoading] = useState(true);
+  const loadedSlicesRef = useRef({
+    members: false,
+    accounts: false,
+    savingsTypes: false,
+    fds: false,
+    loans: false,
+    activities: false,
+  });
   const [members, setMembers] = useState<AccountService.MemberData[]>([]);
 
   const getMemberName = (memberId: string, accNo?: string) => {
@@ -1759,26 +1769,84 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
       .finally(() => setLoadingActivity(false));
   };
 
-  useEffect(() => {
-    fetchActivities();
-  }, [activityDate]);
+  const loadMembersSlice = () => {
+    setMembersLoading(true);
+    return AccountService.getBranchMembers()
+      .then(setMembers)
+      .catch(() => {})
+      .finally(() => setMembersLoading(false));
+  };
+
+  const loadAccountsSlice = () => {
+    setAccountsLoading(true);
+    return AccountService.getBranchAccounts()
+      .then(setAccounts)
+      .catch(() => {})
+      .finally(() => setAccountsLoading(false));
+  };
+
+  const loadSavingsTypesSlice = () =>
+    AccountService.getSavingsAccountTypes().then(setSavingsTypes).catch(() => {});
+
+  const loadFdsSlice = () => {
+    setFdLoading(true);
+    return Promise.all([
+      AccountService.getFixedDepositTypes().then(setFdTypes).catch(() => {}),
+      AccountService.getFixedDeposits().then(setFixedDeposits).catch(() => {}),
+    ]).finally(() => setFdLoading(false));
+  };
+
+  const loadLoansSlice = () =>
+    Promise.all([
+      LoanService.getLoans().then(setLoans).catch(() => {}),
+      LoanService.getBranchLedger(AuthService.getCurrentUser()?.branchId || 1).then(setLoanLedgers).catch(() => {}),
+    ]);
 
   useEffect(() => {
-    AccountService.getBranchMembers().then(setMembers).catch(() => {});
-  }, []);
+    if (activeTab === 'transactions') {
+      loadedSlicesRef.current.activities = true;
+      fetchActivities();
+    }
+  }, [activityDate, activeTab]);
+
+  useEffect(() => {
+    const loaded = loadedSlicesRef.current;
+    const needMembers = ['members', 'savings', 'fds', 'loans', 'customer-loans', 'handovers', 'summary-ledger'].includes(activeTab);
+    const needAccounts = ['members', 'savings', 'fds', 'loans', 'customer-loans'].includes(activeTab);
+
+    if (needMembers && !loaded.members) {
+      loaded.members = true;
+      loadMembersSlice();
+    }
+    if (needAccounts && !loaded.accounts) {
+      loaded.accounts = true;
+      loadAccountsSlice();
+    }
+    if (activeTab === 'savings' && !loaded.savingsTypes) {
+      loaded.savingsTypes = true;
+      loadSavingsTypesSlice();
+    }
+    if (activeTab === 'fds' && !loaded.fds) {
+      loaded.fds = true;
+      loadFdsSlice();
+    }
+    if (['loans', 'customer-loans', 'handovers'].includes(activeTab) && !loaded.loans) {
+      loaded.loans = true;
+      loadLoansSlice();
+    }
+    setInitialLoading(false);
+  }, [activeTab]);
 
   const fetchData = () => {
-    AccountService.getBranchMembers().then(setMembers).catch(() => {});
-    AccountService.getBranchAccounts().then(setAccounts).catch(() => {});
-    LoanService.getLoans().then(setLoans).catch(() => {});
-    LoanService.getBranchLedger(AuthService.getCurrentUser()?.branchId || 1).then(setLoanLedgers).catch(() => {});
-    AccountService.getSavingsAccountTypes().then(setSavingsTypes).catch(() => {});
-    AccountService.getFixedDepositTypes().then(setFdTypes).catch(() => {});
-    AccountService.getFixedDeposits().then(setFixedDeposits).catch(() => {});
+    const loaded = loadedSlicesRef.current;
+    if (loaded.members) loadMembersSlice();
+    if (loaded.accounts) loadAccountsSlice();
+    if (loaded.savingsTypes) loadSavingsTypesSlice();
+    if (loaded.fds) loadFdsSlice();
+    if (loaded.loans) loadLoansSlice();
+    if (loaded.activities) fetchActivities();
     setInitialLoading(false);
-    setFdLoading(false);
   };
-  useEffect(() => { fetchData(); }, []);
 
   const handleGuardianSearch = (q: string) => {
     setGuardianSearch(q);
@@ -3541,9 +3609,9 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   return (
     <div className="flex flex-col gap-6 flex-1 min-h-0">
       <div className="grid grid-cols-3 gap-4 shrink-0">
-        <StatCard icon={Users}        label={t('මුළු සාමාජිකයින්')}    value={members.filter(m => m.isMember !== false).length.toString()} color="text-green-600" />
-        <StatCard icon={CreditCard}   label={t('Total Accounts')}   value={accounts.length.toString()} color="text-blue-600" />
-        <StatCard icon={UserPlus}     label={t('සාමාජික නොවන අය')}   value={members.filter(m => m.isMember === false).length.toString()} color="text-purple-600" />
+        <StatCard icon={Users}        label={t('මුළු සාමාජිකයින්')}    value={membersLoading ? '...' : members.filter(m => m.isMember !== false).length.toString()} color="text-green-600" />
+        <StatCard icon={CreditCard}   label={t('Total Accounts')}   value={accountsLoading ? '...' : accounts.length.toString()} color="text-blue-600" />
+        <StatCard icon={UserPlus}     label={t('සාමාජික නොවන අය')}   value={membersLoading ? '...' : members.filter(m => m.isMember === false).length.toString()} color="text-purple-600" />
       </div>
 
       <div className="bg-white rounded-2xl p-6 pb-4 shadow-sm border border-slate-100 flex flex-col flex-1 min-h-0">
@@ -3589,7 +3657,16 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filtered.length === 0 ? (
+              {membersLoading ? (
+                <tr>
+                  <td colSpan={7} className="text-center py-12 text-slate-500">
+                    <div className="flex flex-col items-center justify-center gap-3">
+                      <Loader2 className="animate-spin text-green-600" size={28} />
+                      <span className="font-medium animate-pulse">{t('Loading members...')}</span>
+                    </div>
+                  </td>
+                </tr>
+              ) : filtered.length === 0 ? (
                 <tr><td colSpan={7} className="text-center py-8 text-slate-400">{t('කිසිදු සාමාජිකයෙකු හෝ ගනුදෙනුකරුවෙකු හමු නොවීය.')}</td></tr>
               ) : filtered.map(m => (
                 <tr key={m.memberId} className="hover:bg-slate-50 transition">

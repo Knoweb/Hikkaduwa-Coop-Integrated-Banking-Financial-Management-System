@@ -384,6 +384,7 @@ const translations: Translations = {
   'NIC / Birth Cert. No.': { en: 'NIC / Birth Cert. No.', si: 'හැඳුනුම්පත් / උප්පැන්න අංකය' },
   'වර්ගය': { en: 'Type', si: 'වර්ගය' },
   'කිසිදු සාමාජිකයෙකු හෝ ගනුදෙනුකරුවෙකු හමු නොවීය.': { en: 'No members or customers found.', si: 'කිසිදු සාමාජිකයෙකු හෝ ගනුදෙනුකරුවෙකු හමු නොවීය.' },
+  'Loading members...': { en: 'Loading members...', si: 'සාමාජිකයින් පූරණය වෙමින්...' },
   'සාමාජික': { en: 'Member', si: 'සාමාජික' },
   'සාමාජික නොවන': { en: 'Non-Member', si: 'සාමාජික නොවන' },
   'ADULT': { en: 'ADULT', si: 'වැඩිහිටි' },
