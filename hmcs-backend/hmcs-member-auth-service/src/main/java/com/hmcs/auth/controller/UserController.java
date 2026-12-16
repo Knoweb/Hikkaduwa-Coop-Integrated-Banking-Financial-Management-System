@@ -42,6 +42,7 @@ public class UserController {
             dto.setFullName(u.getFullName());
             dto.setRole(u.getRole().getRoleName());
             dto.setBranchId(u.getBranch() != null ? u.getBranch().getBranchId() : null);
+            dto.setFederationId(u.getFederationId());
             dto.setStatus(u.getStatus());
             dto.setEmail(u.getEmail());
             dto.setMfaType(u.getMfaType());
@@ -96,6 +97,7 @@ public class UserController {
         user.setFullName(dto.getFullName());
         user.setRole(role);
         user.setBranch(branch);
+        user.setFederationId(dto.getFederationId());
         user.setStatus(dto.getStatus() != null ? dto.getStatus() : "ACTIVE");
         user.setEmail(dto.getEmail());
         user.setMfaType(dto.getMfaType() != null ? dto.getMfaType() : "NONE");
@@ -138,6 +140,7 @@ public class UserController {
         user.setFullName(dto.getFullName());
         user.setRole(role);
         user.setBranch(branch);
+        user.setFederationId(dto.getFederationId());
         user.setStatus(dto.getStatus());
         user.setEmail(dto.getEmail());
         

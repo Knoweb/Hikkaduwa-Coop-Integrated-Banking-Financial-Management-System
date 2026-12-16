@@ -31,6 +31,9 @@ public class User {
     @JoinColumn(name = "branch_id")
     private Branch branch;
 
+    @Column(name = "federation_id")
+    private Integer federationId;
+
     @Column(nullable = false, length = 100)
     private String fullName;
 

@@ -101,11 +101,12 @@ public class AuthController {
         try {
             // Find user globally across all tenants using native query
             java.util.List<Object[]> users = entityManager.createNativeQuery(
-                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.locked_until, u.failed_login_attempts, u.email, u.mfa_type, u.totp_secret, u.full_name " +
+                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.locked_until, u.failed_login_attempts, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name " +
                 "FROM auth_service.users u " +
                 "JOIN auth_service.roles r ON u.role_id = r.role_id " +
                 "LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id " +
                 "LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id " +
+                "LEFT JOIN auth_service.federations f ON u.federation_id = f.federation_id " +
                 "WHERE u.username = :username AND u.status = 'ACTIVE'"
             ).setParameter("username", request.getUsername()).getResultList();
 
@@ -206,6 +207,8 @@ public class AuthController {
             String mfaType = userRow.length > 11 && userRow[11] != null ? (String) userRow[11] : "NONE";
             String totpSecret = userRow.length > 12 && userRow[12] != null ? (String) userRow[12] : null;
             String fullName = userRow.length > 13 && userRow[13] != null ? (String) userRow[13] : null;
+            Integer federationId = userRow.length > 14 && userRow[14] != null ? ((Number) userRow[14]).intValue() : null;
+            String federationName = userRow.length > 15 && userRow[15] != null ? (String) userRow[15] : null;
 
             if ("ENABLED".equals(mfaType) || "PENDING_SETUP".equals(mfaType) || "EMAIL".equals(mfaType) || "TOTP".equals(mfaType)) {
                 // If MFA is required at all, let the user choose their method
@@ -253,6 +256,8 @@ public class AuthController {
             res.setBranchName(branchName);
             res.setTenantId(tenantId);
             res.setOrganizationName(orgName);
+            res.setFederationId(federationId);
+            res.setFederationName(federationName);
             
             return ResponseEntity.ok()
                     .header(HttpHeaders.SET_COOKIE, cookie.toString())
@@ -383,8 +388,8 @@ public class AuthController {
         
         try {
             java.util.List<Object[]> users = entityManager.createNativeQuery(
-                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.email, u.mfa_type, u.totp_secret, u.full_name " +
-                "FROM auth_service.users u JOIN auth_service.roles r ON u.role_id = r.role_id LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id WHERE u.username = :uname AND u.status = 'ACTIVE'")
+                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name " +
+                "FROM auth_service.users u JOIN auth_service.roles r ON u.role_id = r.role_id LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id LEFT JOIN auth_service.federations f ON u.federation_id = f.federation_id WHERE u.username = :uname AND u.status = 'ACTIVE'")
                 .setParameter("uname", username)
                 .getResultList();
                 
@@ -429,6 +434,8 @@ public class AuthController {
             String branchName = userRow[6] != null ? (String) userRow[6] : "System-wide";
             String orgName = userRow[7] != null ? (String) userRow[7] : "HMCS Platform";
             String fullName = userRow.length > 11 && userRow[11] != null ? (String) userRow[11] : null;
+            Integer federationId = userRow.length > 12 && userRow[12] != null ? ((Number) userRow[12]).intValue() : null;
+            String federationName = userRow.length > 13 && userRow[13] != null ? (String) userRow[13] : null;
 
             String token = jwtUtil.generateToken(username, roleName, branchId, tenantId);
             
@@ -447,6 +454,8 @@ public class AuthController {
             res.setBranchName(branchName);
             res.setTenantId(tenantId);
             res.setOrganizationName(orgName);
+            res.setFederationId(federationId);
+            res.setFederationName(federationName);
 
             ResponseCookie cookie = ResponseCookie.from("jwt", token)
                     .httpOnly(true)

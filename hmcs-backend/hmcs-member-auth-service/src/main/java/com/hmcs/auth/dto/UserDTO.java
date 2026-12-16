@@ -20,6 +20,8 @@ public class UserDTO {
 
     private Integer branchId;
 
+    private Integer federationId;
+
     private String status;
 
     private String email;

@@ -12,6 +12,8 @@ public class LoginResponse {
     private String branchName;
     private Integer tenantId;
     private String organizationName;
+    private Integer federationId;
+    private String federationName;
     private boolean requireOtp;
     private String tempToken;
     private String mfaType;

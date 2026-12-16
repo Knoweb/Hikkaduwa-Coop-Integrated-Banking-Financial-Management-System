@@ -47,6 +47,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/auth/users/**").hasAnyAuthority("ROLE_ORGANIZATION_ADMIN", "ROLE_PLATFORM_ADMIN", "ROLE_FED_ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/branches", "/api/v1/auth/branches/**").authenticated()
                 .requestMatchers("/api/v1/auth/branches", "/api/v1/auth/branches/**").hasAnyAuthority("ROLE_ORGANIZATION_ADMIN", "ROLE_PLATFORM_ADMIN", "ROLE_FED_ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/v1/auth/federations", "/api/v1/auth/federations/**").authenticated()
+                .requestMatchers("/api/v1/auth/federations", "/api/v1/auth/federations/**").hasAuthority("ROLE_PLATFORM_ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterAfter(new org.springframework.web.filter.OncePerRequestFilter() {

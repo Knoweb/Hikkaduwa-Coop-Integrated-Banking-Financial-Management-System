@@ -6,7 +6,11 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "branches", schema = "auth_service")
+@Table(
+    name = "branches",
+    schema = "auth_service",
+    uniqueConstraints = @UniqueConstraint(name = "uk_branches_tenant_branch_name", columnNames = {"tenant_id", "branch_name"})
+)
 public class Branch {
     @TenantId
     private Integer tenantId;
@@ -15,7 +19,7 @@ public class Branch {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer branchId;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, length = 100)
     private String branchName;
 
     @Column(length = 255)

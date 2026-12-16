@@ -22,7 +22,12 @@ public class OrganizationController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Organization>> getAllOrganizations() {
+    public ResponseEntity<List<Organization>> getAllOrganizations(@RequestParam(value = "federationId", required = false) Integer federationId) {
+        Integer scopedFedId = FederationController.resolveCallerFederationScope(jdbcTemplate);
+        Integer effectiveFederationId = scopedFedId != null ? scopedFedId : federationId;
+        if (effectiveFederationId != null) {
+            return ResponseEntity.ok(organizationRepository.findByFederationIdAndOrganizationIdGreaterThan(effectiveFederationId, 0));
+        }
         return ResponseEntity.ok(organizationRepository.findByOrganizationIdGreaterThan(0));
     }
 
@@ -33,6 +38,7 @@ public class OrganizationController {
         String branchName = request.get("branchName");
         String adminUsername = request.get("adminUsername");
         String adminPassword = request.get("adminPassword");
+        String federationIdRaw = request.get("federationId");
 
         if (subdomain == null || subdomain.trim().isEmpty()) {
             return ResponseEntity.badRequest().body("Subdomain is required");
@@ -47,11 +53,33 @@ public class OrganizationController {
             return ResponseEntity.badRequest().body("Subdomain already exists");
         }
 
+        Integer federationId = null;
+        if (federationIdRaw != null && !federationIdRaw.trim().isEmpty()) {
+            try {
+                federationId = Integer.parseInt(federationIdRaw.trim());
+            } catch (NumberFormatException e) {
+                return ResponseEntity.badRequest().body("Invalid federationId");
+            }
+        } else {
+            List<Integer> mainIds = jdbcTemplate.queryForList(
+                "SELECT federation_id FROM auth_service.federations WHERE code = 'main' LIMIT 1",
+                Integer.class);
+            if (!mainIds.isEmpty()) {
+                federationId = mainIds.get(0);
+            } else {
+                List<Integer> fallbackIds = jdbcTemplate.queryForList(
+                    "SELECT federation_id FROM auth_service.federations ORDER BY federation_id ASC LIMIT 1",
+                    Integer.class);
+                federationId = fallbackIds.isEmpty() ? null : fallbackIds.get(0);
+            }
+        }
+
         // Save Organization
         Organization org = new Organization();
         org.setName(name);
         org.setSubdomain(subdomain.toLowerCase().trim());
         org.setStatus("ACTIVE");
+        org.setFederationId(federationId);
         org.setCreatedAt(LocalDateTime.now());
         Organization saved = organizationRepository.save(org);
         
@@ -110,6 +138,32 @@ public class OrganizationController {
 
         return organizationRepository.findById(id).map(org -> {
             org.setStatus(newStatus.toUpperCase());
+            organizationRepository.save(org);
+            return ResponseEntity.ok(org);
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}/federation")
+    public ResponseEntity<?> updateFederation(@PathVariable Integer id, @RequestBody java.util.Map<String, Integer> body) {
+        Integer currentTenantId = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
+        if (currentTenantId != null && currentTenantId != 0) {
+            return ResponseEntity.status(403).body("Only PLATFORM_ADMIN can reassign organization federation");
+        }
+
+        Integer federationId = body.get("federationId");
+        if (federationId == null) {
+            return ResponseEntity.badRequest().body("federationId is required");
+        }
+
+        Integer count = jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM auth_service.federations WHERE federation_id = ?",
+            Integer.class, federationId);
+        if (count == null || count == 0) {
+            return ResponseEntity.badRequest().body("Federation not found");
+        }
+
+        return organizationRepository.findById(id).map(org -> {
+            org.setFederationId(federationId);
             organizationRepository.save(org);
             return ResponseEntity.ok(org);
         }).orElse(ResponseEntity.notFound().build());

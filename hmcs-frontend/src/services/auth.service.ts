@@ -44,7 +44,7 @@ export const authHeader = (overrideTenantId?: number) => {
 axios.interceptors.request.use((config) => {
   const activeTenantId = getActiveTenantOverrideId();
   const url = config.url || '';
-  const isAuthBootstrap = url.includes('/auth/login') || url.includes('/auth/verify-otp') || url.includes('/auth/setup-mfa') || url.includes('/auth/organizations');
+  const isAuthBootstrap = url.includes('/auth/login') || url.includes('/auth/verify-otp') || url.includes('/auth/setup-mfa') || url.includes('/auth/organizations') || url.includes('/auth/federations');
   if (activeTenantId !== null && !isAuthBootstrap && config.headers && !config.headers['X-Tenant-ID']) {
     config.headers['X-Tenant-ID'] = activeTenantId.toString();
   }
@@ -55,6 +55,7 @@ const clearTabAndAuthState = () => {
   localStorage.removeItem('user');
   localStorage.removeItem('hmcs_active_tab');
   localStorage.removeItem('overrideBranchId');
+  sessionStorage.removeItem('sa_activeFederation');
   sessionStorage.removeItem('sa_activeTenant');
   sessionStorage.removeItem('sa_activeBranch');
 };
@@ -97,6 +98,7 @@ export const login = async (username: string, password: string) => {
     localStorage.setItem('user', JSON.stringify(userObj));
     localStorage.removeItem('hmcs_active_tab');
     localStorage.removeItem('overrideBranchId');
+    sessionStorage.removeItem('sa_activeFederation');
     sessionStorage.removeItem('sa_activeTenant');
     sessionStorage.removeItem('sa_activeBranch');
   }
@@ -117,6 +119,7 @@ export const verifyOtp = async (tempToken: string, otp: string) => {
     localStorage.setItem('user', JSON.stringify(userObj));
     localStorage.removeItem('hmcs_active_tab');
     localStorage.removeItem('overrideBranchId');
+    sessionStorage.removeItem('sa_activeFederation');
     sessionStorage.removeItem('sa_activeTenant');
     sessionStorage.removeItem('sa_activeBranch');
   }
@@ -181,12 +184,37 @@ export interface UserDTO {
   fullName: string;
   role: string;
   branchId: number;
+  federationId?: number | null;
   status: string;
   password?: string;
   email?: string;
   mfaType?: string;
   totpSecret?: string;
 }
+
+export interface FederationDTO {
+  federationId: number;
+  name: string;
+  code: string;
+  status: string;
+  createdAt?: string;
+  organizationCount?: number;
+}
+
+export const getFederations = async (): Promise<FederationDTO[]> => {
+  const response = await axios.get(API_URL + 'federations', { headers: authHeader(0) });
+  return response.data;
+};
+
+export const createFederation = async (data: { name: string; code?: string }): Promise<FederationDTO> => {
+  const response = await axios.post(API_URL + 'federations', data, { headers: authHeader(0) });
+  return response.data;
+};
+
+export const updateOrganizationFederation = async (organizationId: number, federationId: number): Promise<any> => {
+  const response = await axios.put(API_URL + `organizations/${organizationId}/federation`, { federationId }, { headers: authHeader(0) });
+  return response.data;
+};
 
 export const getUsers = async (overrideTenantId?: number): Promise<UserDTO[]> => {
   const response = await axios.get(API_URL + 'users', { headers: authHeader(overrideTenantId) });

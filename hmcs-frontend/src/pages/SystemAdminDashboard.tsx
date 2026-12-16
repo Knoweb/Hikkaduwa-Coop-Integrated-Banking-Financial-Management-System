@@ -6,7 +6,7 @@ import {
   LogOut, LayoutDashboard, Building, Plus, Edit, Trash2,
   CheckCircle, Server, Database, Clock, Shield, Key, Users, UserMinus,
   Settings, ChevronRight, ChevronDown, ChevronUp, Save, ArrowLeft, X, Eye, EyeOff, Percent, PiggyBank,
-  Lock, Briefcase, Scale, AlertTriangle, FileText, Banknote, ClipboardList, MapPin, MessageSquare, Search, MoreVertical, ExternalLink, Activity, Smartphone, Mail
+  Lock, Briefcase, Scale, AlertTriangle, FileText, Banknote, ClipboardList, MapPin, MessageSquare, Search, MoreVertical, ExternalLink, Activity, Smartphone, Mail, Layers
 } from 'lucide-react';
 import * as AuthService from '../services/auth.service';
 import * as AccountService from '../services/account.service';
@@ -523,16 +523,35 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
 function TenantsTab() {
   const { t } = useLanguage();
   const [tenants, setTenants] = useState<any[]>([]);
+  const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
+  const [selectedFederationFilter, setSelectedFederationFilter] = useState<string>('ALL');
   const [loading, setLoading] = useState(false);
   const [viewTenantId, setViewTenantId] = useState<number | null>(null);
   const [viewTenantName, setViewTenantName] = useState('');
   const [showAdd, setShowAdd] = useState(false);
+  const [showAddFed, setShowAddFed] = useState(false);
+  const [newFedForm, setNewFedForm] = useState({ name: '', code: '' });
+  const [newFedError, setNewFedError] = useState('');
+  const [savingNewFed, setSavingNewFed] = useState(false);
   const [showAddFedAdmin, setShowAddFedAdmin] = useState(false);
-  const [fedForm, setFedForm] = useState({ fullName: '', username: '', password: '', email: '' });
+  const [fedForm, setFedForm] = useState({ fullName: '', username: '', password: '', email: '', federationId: '' });
   const [fedError, setFedError] = useState('');
   const [savingFed, setSavingFed] = useState(false);
-  const [form, setForm] = useState({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '' });
+  const [form, setForm] = useState({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: '' });
   const [error, setError] = useState('');
+
+  const fetchFederations = async () => {
+    try {
+      const feds = await AuthService.getFederations();
+      setFederations(Array.isArray(feds) ? feds : []);
+      const defaultMain = (feds || []).find(f => f.code === 'main') || (feds || [])[0];
+      if (defaultMain) {
+        setForm(prev => prev.federationId ? prev : { ...prev, federationId: String(defaultMain.federationId) });
+      }
+    } catch (e) {
+      console.error('Failed to fetch federations', e);
+    }
+  };
 
   const fetchTenants = async () => {
     setLoading(true);
@@ -551,6 +570,7 @@ function TenantsTab() {
   };
 
   useEffect(() => {
+    fetchFederations();
     fetchTenants();
   }, []);
 
@@ -565,9 +585,11 @@ function TenantsTab() {
       
       const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
       await axios.post(`${baseUrl}/organizations`, form, { headers });
-      setForm({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '' });
+      const defaultMain = federations.find(f => f.code === 'main') || federations[0];
+      setForm({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: defaultMain ? String(defaultMain.federationId) : '' });
       setShowAdd(false);
       fetchTenants();
+      fetchFederations();
     } catch (err: any) {
       const errMsg = typeof err.response?.data === 'string' 
         ? err.response.data 
@@ -575,6 +597,42 @@ function TenantsTab() {
       setError(errMsg);
     }
   };
+
+  const handleCreateFederation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFedForm.name.trim()) return;
+    setNewFedError('');
+    setSavingNewFed(true);
+    try {
+      await AuthService.createFederation({
+        name: newFedForm.name.trim(),
+        code: newFedForm.code.trim() || undefined,
+      });
+      setNewFedForm({ name: '', code: '' });
+      setShowAddFed(false);
+      await fetchFederations();
+      Swal.fire('Success', 'Federation created successfully!', 'success');
+    } catch (err: any) {
+      setNewFedError(typeof err?.response?.data === 'string' ? err.response.data : (err?.response?.data?.message || 'Failed to create federation'));
+    } finally {
+      setSavingNewFed(false);
+    }
+  };
+
+  const handleReassignFederation = async (orgId: number, federationId: number) => {
+    try {
+      await AuthService.updateOrganizationFederation(orgId, federationId);
+      fetchTenants();
+      fetchFederations();
+    } catch (err) {
+      console.error('Error reassigning federation', err);
+      Swal.fire('Error', 'Failed to update federation assignment', 'error');
+    }
+  };
+
+  const filteredTenants = selectedFederationFilter === 'ALL'
+    ? tenants
+    : tenants.filter(org => String(org.federationId || '') === selectedFederationFilter);
 
 
 
@@ -594,20 +652,68 @@ function TenantsTab() {
 
   return (
     <div className="p-8">
-      <div className="flex justify-between items-end mb-8">
+      <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-slate-800 mb-1">Organizations (SaaS Tenants)</h2>
-          <p className="text-slate-500 text-sm">Manage all registered banking societies on the platform.</p>
+          <p className="text-slate-500 text-sm">Manage federations and registered cooperative societies on the platform.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <Layers size={16} /> Add Federation
+          </button>
           <button onClick={() => { setFedError(''); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
             <Users size={16} /> Add Federation Admin
           </button>
-          <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition">
+          <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
             <Plus size={18} /> Add Organization
           </button>
         </div>
       </div>
+
+      {/* Federation Filter Bar */}
+      <div className="flex flex-wrap items-center gap-2 mb-6">
+        <button
+          onClick={() => setSelectedFederationFilter('ALL')}
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${selectedFederationFilter === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+        >
+          All Federations ({tenants.length})
+        </button>
+        {federations.map(fed => (
+          <button
+            key={fed.federationId}
+            onClick={() => setSelectedFederationFilter(String(fed.federationId))}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${selectedFederationFilter === String(fed.federationId) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+          >
+            {fed.name} ({tenants.filter(org => org.federationId === fed.federationId).length})
+          </button>
+        ))}
+      </div>
+
+      {showAddFed && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-slate-800">Create Federation</h3>
+              <button onClick={() => setShowAddFed(false)} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            </div>
+            {newFedError && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{newFedError}</div>}
+            <form onSubmit={handleCreateFederation} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation Name</label>
+                <input type="text" value={newFedForm.name} onChange={e => setNewFedForm({ ...newFedForm, name: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="e.g. Southern Province Cooperative Federation" required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Code (Optional Slug)</label>
+                <input type="text" value={newFedForm.code} onChange={e => setNewFedForm({ ...newFedForm, code: e.target.value.toLowerCase() })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="e.g. southern-prov" />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setShowAddFed(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Cancel</button>
+                <button type="submit" disabled={savingNewFed} className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold disabled:opacity-50">{savingNewFed ? 'Creating...' : 'Create Federation'}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {showAddFedAdmin && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
@@ -628,26 +734,40 @@ function TenantsTab() {
                   password: fedForm.password,
                   role: 'FED_ADMIN',
                   branchId: undefined as any,
+                  federationId: fedForm.federationId ? Number(fedForm.federationId) : null,
                   status: 'ACTIVE',
                   email: fedForm.email,
                   mfaType: 'NONE',
                 }, 0);
                 setShowAddFedAdmin(false);
-                setFedForm({ fullName: '', username: '', password: '', email: '' });
+                setFedForm({ fullName: '', username: '', password: '', email: '', federationId: '' });
                 Swal.fire('Success', 'Federation Admin created successfully!', 'success');
               } catch (err: any) {
-                setFedError(typeof err?.response?.data === 'string' ? err.response.data : 'Failed to create Federation Admin');
+                const data = err?.response?.data;
+                const msg = typeof data === 'string'
+                  ? data
+                  : (data?.message || data?.error || (data && typeof data === 'object' ? Object.values(data).join(', ') : 'Failed to create Federation Admin'));
+                setFedError(msg);
               } finally {
                 setSavingFed(false);
               }
             }} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Full Name</label>
-                <input type="text" value={fedForm.fullName} onChange={e => setFedForm({ ...fedForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="Federation Administrator" required />
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Full Name (Letters & Spaces Only)</label>
+                <input type="text" value={fedForm.fullName} onChange={e => setFedForm({ ...fedForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="Federation Administrator" required pattern="^[a-zA-Z.\s]{3,100}$" title="Use letters, dots, and spaces only (no underscores)" />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Username</label>
                 <input type="text" value={fedForm.username} onChange={e => setFedForm({ ...fedForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fed_admin" required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation Scope</label>
+                <select value={fedForm.federationId} onChange={e => setFedForm({ ...fedForm, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white">
+                  <option value="">All Federations (Global Access)</option>
+                  {federations.map(f => (
+                    <option key={f.federationId} value={f.federationId}>{f.name}</option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Password (8+ chars, upper, lower, number, @$#&*)</label>
@@ -677,6 +797,14 @@ function TenantsTab() {
             </div>
             {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
             <form onSubmit={handleAddTenant} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
+                <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
+                  {federations.map(f => (
+                    <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
+                  ))}
+                </select>
+              </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
@@ -723,6 +851,7 @@ function TenantsTab() {
             <tr className="bg-slate-50 border-b border-slate-100">
               <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
               <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Organization Name</th>
+              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation</th>
               <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Subdomain</th>
               <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
               <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
@@ -730,27 +859,38 @@ function TenantsTab() {
           </thead>
           <tbody className="text-sm">
             {loading ? (
-              <tr><td colSpan={5} className="py-8 text-center text-slate-500">Loading tenants...</td></tr>
-            ) : tenants.length === 0 ? (
-              <tr><td colSpan={5} className="py-8 text-center text-slate-500">No organizations found.</td></tr>
+              <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading tenants...</td></tr>
+            ) : filteredTenants.length === 0 ? (
+              <tr><td colSpan={6} className="py-8 text-center text-slate-500">No organizations found.</td></tr>
             ) : (
-              tenants.map(t => (
-                <tr key={t.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
-                  <td className="py-4 px-6 font-semibold text-slate-400">#{t.organizationId}</td>
-                  <td className="py-4 px-6 font-bold text-slate-800">{t.name}</td>
+              filteredTenants.map(org => (
+                <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
+                  <td className="py-4 px-6 font-semibold text-slate-400">#{org.organizationId}</td>
+                  <td className="py-4 px-6 font-bold text-slate-800">{org.name}</td>
                   <td className="py-4 px-6">
-                    <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{t.subdomain}.cooperation.com</span>
+                    <select
+                      value={org.federationId || ''}
+                      onChange={e => handleReassignFederation(org.organizationId, Number(e.target.value))}
+                      className="text-xs font-semibold border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700 hover:border-indigo-300 focus:outline-none"
+                    >
+                      {federations.map(f => (
+                        <option key={f.federationId} value={f.federationId}>{f.name}</option>
+                      ))}
+                    </select>
                   </td>
                   <td className="py-4 px-6">
-                    <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${t.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                      {t.status}
+                    <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
+                  </td>
+                  <td className="py-4 px-6">
+                    <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${org.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                      {org.status}
                     </span>
                   </td>
                   <td className="py-4 px-6 flex gap-2">
-                    <button onClick={() => toggleStatus(t.organizationId, t.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${t.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
-                      {t.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                    <button onClick={() => toggleStatus(org.organizationId, org.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${org.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
+                      {org.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
                     </button>
-                    <button onClick={() => { setViewTenantId(t.organizationId); setViewTenantName(t.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                    <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
                       <Eye size={14} /> View
                     </button>
                   </td>
@@ -766,22 +906,142 @@ function TenantsTab() {
   );
 }
 
-// ── Federation Overview Tab (Society Cards for FED_ADMIN) ───────────────────
-function FederationOverviewTab({ onSelectTenant }: { onSelectTenant: (org: any) => void }) {
+// ── Federation Overview Tab (Level 1: Federations -> Level 2: Societies) ────
+function FederationOverviewTab({
+  activeFederation,
+  scopedFederationId,
+  onSelectFederation,
+  onClearFederation,
+  onSelectTenant,
+}: {
+  activeFederation: AuthService.FederationDTO | null;
+  scopedFederationId?: number | null;
+  onSelectFederation: (fed: AuthService.FederationDTO) => void;
+  onClearFederation: () => void;
+  onSelectTenant: (org: any) => void;
+}) {
   const { t } = useLanguage();
+  const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
   const [societies, setSocieties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const effectiveFedId = scopedFederationId ?? activeFederation?.federationId ?? null;
+
   useEffect(() => {
-    const baseUrl = import.meta.env.VITE_API_URL || '/api/v1';
-    axios.get(`${baseUrl}/auth/organizations`, {
-      headers: AuthService.authHeader(0),
-      withCredentials: true,
-    })
-      .then(res => setSocieties(Array.isArray(res.data) ? res.data : []))
-      .catch(err => console.error('Failed to load societies', err))
-      .finally(() => setLoading(false));
-  }, []);
+    let active = true;
+    setLoading(true);
+    if (!effectiveFedId) {
+      AuthService.getFederations()
+        .then(data => { if (active) setFederations(Array.isArray(data) ? data : []); })
+        .catch(err => console.error('Failed to load federations', err))
+        .finally(() => { if (active) setLoading(false); });
+    } else {
+      const baseUrl = import.meta.env.VITE_API_URL || '/api/v1';
+      axios.get(`${baseUrl}/auth/organizations`, {
+        params: { federationId: effectiveFedId },
+        headers: AuthService.authHeader(0),
+        withCredentials: true,
+      })
+        .then(res => { if (active) setSocieties(Array.isArray(res.data) ? res.data : []); })
+        .catch(err => console.error('Failed to load societies', err))
+        .finally(() => { if (active) setLoading(false); });
+    }
+    return () => { active = false; };
+  }, [effectiveFedId]);
+
+  if (!effectiveFedId) {
+    const activeFedCount = federations.filter(f => f.status === 'ACTIVE').length;
+    const totalSocietyCount = federations.reduce((sum, f) => sum + Number(f.organizationCount || 0), 0);
+
+    return (
+      <div className="space-y-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { icon: Layers,      label: t('Total Federations'),  value: loading ? '...' : federations.length.toString(), sub: t('Federations'), color: 'text-indigo-600', bg: 'bg-indigo-50' },
+            { icon: CheckCircle, label: t('Active Federations'), value: loading ? '...' : `${activeFedCount} / ${federations.length}`, sub: t('All online'), color: 'text-green-600', bg: 'bg-green-50' },
+            { icon: Building,    label: t('Total Societies'),    value: loading ? '...' : totalSocietyCount.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600', bg: 'bg-blue-50' },
+            { icon: Server,      label: t('System Uptime'),      value: '99.9%', sub: t('Last 45 days'), color: 'text-purple-600', bg: 'bg-purple-50' },
+          ].map(c => (
+            <div key={c.label} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+              <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0`}>
+                <c.icon size={18} className={c.color} />
+              </div>
+              <div>
+                <p className="text-[11px] font-medium text-slate-400 uppercase">{c.label}</p>
+                <p className="text-xl font-bold text-slate-800">{c.value}</p>
+                <p className="text-[11px] text-slate-400">{c.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">
+            {t('Federations Network - Click to Manage')}
+          </p>
+          {loading ? (
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
+              {t('Loading federations...')}
+            </div>
+          ) : federations.length === 0 ? (
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
+              {t('No federations found.')}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {federations.map((fed, idx) => {
+                const g = BRANCH_GLOWS[idx % BRANCH_GLOWS.length];
+                const isActive = fed.status === 'ACTIVE';
+                return (
+                  <button
+                    key={fed.federationId}
+                    onClick={() => onSelectFederation(fed)}
+                    style={{
+                      background: g.bg,
+                      border: `1.5px solid ${g.border}`,
+                      boxShadow: `0 0 18px ${g.glow}, 0 4px 20px rgba(0,0,0,0.06)`,
+                      transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+                      width: '100%',
+                    }}
+                    onMouseEnter={e => {
+                      (e.currentTarget as HTMLElement).style.boxShadow = `0 0 32px ${g.glow}, 0 8px 32px rgba(0,0,0,0.12)`;
+                      (e.currentTarget as HTMLElement).style.transform = 'translateY(-5px)';
+                    }}
+                    onMouseLeave={e => {
+                      (e.currentTarget as HTMLElement).style.boxShadow = `0 0 18px ${g.glow}, 0 4px 20px rgba(0,0,0,0.06)`;
+                      (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                    }}
+                    className="rounded-2xl p-6 text-left cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold"
+                        style={{ background: g.badge }}
+                      >
+                        F{fed.federationId}
+                      </div>
+                      <span className="flex items-center gap-1 text-xs font-bold" style={{ color: isActive ? g.badge : '#dc2626' }}>
+                        <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: isActive ? g.badge : '#dc2626' }} />
+                        {isActive ? t('Online') : fed.status}
+                      </span>
+                    </div>
+                    <p className="font-bold text-slate-800 text-base mb-1">{t(fed.name)}</p>
+                    <p className="text-xs text-slate-400 mb-4 font-mono">{fed.code}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/80 text-slate-700">
+                        {fed.organizationCount ?? 0} {t('Societies')}
+                      </span>
+                      <ChevronRight size={15} style={{ color: g.badge }} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   const activeCount = societies.filter(s => s.status === 'ACTIVE').length;
 
@@ -808,9 +1068,19 @@ function FederationOverviewTab({ onSelectTenant }: { onSelectTenant: (org: any) 
       </div>
 
       <div>
-        <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">
-          {t('Cooperative Societies Network - Click to Manage')}
-        </p>
+        <div className="flex items-center justify-between mb-4">
+          <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">
+            {activeFederation?.name ? `${activeFederation.name} — ` : ''}{t('Cooperative Societies Network - Click to Manage')}
+          </p>
+          {!scopedFederationId && (
+            <button
+              onClick={onClearFederation}
+              className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition"
+            >
+              <ArrowLeft size={14} /> {t('Back to Federations')}
+            </button>
+          )}
+        </div>
         {loading ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
             {t('Loading societies...')}
@@ -1519,7 +1789,14 @@ export default function SystemAdminDashboard() {
   const navigate  = useNavigate();
   const user      = AuthService.getCurrentUser();
   const isFedAdmin = user?.role === 'FED_ADMIN';
+  const scopedFederationId: number | null = user?.federationId ?? null;
   const isPlatformAdmin = user?.tenantId === 0 && !isFedAdmin;
+  const [activeFederation, setActiveFederation] = useState<AuthService.FederationDTO | null>(() => {
+    try {
+      const saved = sessionStorage.getItem('sa_activeFederation');
+      return saved ? JSON.parse(saved) : null;
+    } catch { return null; }
+  });
   const [activeTenant, setActiveTenant] = useState<any | null>(() => {
     try {
       const saved = sessionStorage.getItem('sa_activeTenant');
@@ -1656,6 +1933,27 @@ export default function SystemAdminDashboard() {
     setActiveBranch(null);
   };
 
+  const handleSelectFederation = (fed: AuthService.FederationDTO) => {
+    sessionStorage.setItem('sa_activeFederation', JSON.stringify(fed));
+    setActiveFederation(fed);
+  };
+
+  const handleClearFederation = () => {
+    sessionStorage.removeItem('sa_activeFederation');
+    sessionStorage.removeItem('sa_activeTenant');
+    sessionStorage.removeItem('sa_activeBranch');
+    localStorage.removeItem('overrideBranchId');
+    invalidateCache();
+    setActiveFederation(null);
+    setActiveTenant(null);
+    setActiveBranch(null);
+    setBranches([]);
+    setAllUsers([]);
+    setActivities([]);
+    setPendingAuditorCommentsCount(0);
+    setMainTab('overview');
+  };
+
   const handleSelectTenant = (org: any) => {
     sessionStorage.setItem('sa_activeTenant', JSON.stringify(org));
     sessionStorage.removeItem('sa_activeBranch');
@@ -1717,10 +2015,20 @@ export default function SystemAdminDashboard() {
           <img src={logo} alt="HMCS" className="w-8 h-8 rounded-lg object-cover mr-3 shadow-sm ring-1 ring-white/10" />
           <div>
             <p className="font-bold text-white text-sm tracking-wide">
-              {activeTenant ? activeTenant.name : (isPlatformAdmin ? t('HMCS SaaS Platform') : (isFedAdmin ? t('Federation Admin') : (user?.organizationName || t('HMCS Bank'))))}
+              {activeTenant
+                ? activeTenant.name
+                : (isPlatformAdmin
+                  ? t('HMCS SaaS Platform')
+                  : (isFedAdmin
+                    ? (activeFederation?.name || user?.federationName || t('Federation Admin'))
+                    : (user?.organizationName || t('HMCS Bank'))))}
             </p>
             <p className="text-slate-400 text-[10px] uppercase tracking-widest mt-0.5">
-              {isPlatformAdmin ? t('Global Administration') : (isFedAdmin && !activeTenant ? t('All Cooperative Societies') : t('System Administration'))}
+              {isPlatformAdmin
+                ? t('Global Administration')
+                : (isFedAdmin && !activeTenant
+                  ? ((activeFederation || scopedFederationId) ? t('All Cooperative Societies') : t('All Cooperative Federations'))
+                  : t('System Administration'))}
             </p>
           </div>
         </div>
@@ -1747,12 +2055,29 @@ export default function SystemAdminDashboard() {
                   </a>
                 </>
               ) : (isFedAdmin && !activeTenant) ? (
-                // Federation Admin Top-Level Tab (Society Cards Grid)
+                // Federation Admin Top-Level Tabs (Level 1: Federations -> Level 2: Societies)
                 <>
-                  <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
-                    className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
-                    <Building size={18} className="mr-3" />{t('Societies')}
-                  </button>
+                  {(!activeFederation && !scopedFederationId) ? (
+                    <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
+                      className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
+                      <Layers size={18} className="mr-3" />{t('Federations')}
+                    </button>
+                  ) : (
+                    <>
+                      <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
+                        className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
+                        <Building size={18} className="mr-3" />{t('Societies')}
+                      </button>
+                      {!scopedFederationId && (
+                        <div className="pt-3 mt-3 border-t border-slate-800/80">
+                          <button onClick={handleClearFederation}
+                            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-[13px] font-bold transition shadow-sm border border-slate-700 group">
+                            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" /> {t('Back to Federations')}
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </>
               ) : (
                 // Society Admin Tabs (e.g. Tenant 1, or FED_ADMIN drilled into a Society)
@@ -1872,13 +2197,19 @@ export default function SystemAdminDashboard() {
         <header className="h-16 shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="text-lg font-bold text-slate-800">
-              {activeBranch ? t(activeBranch.branchName) : (isPlatformAdmin ? t('SaaS Administration Panel') : (isFedAdmin && !activeTenant ? t('Federation Administration Panel') : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`))}
+              {activeBranch
+                ? t(activeBranch.branchName)
+                : (isPlatformAdmin
+                  ? t('SaaS Administration Panel')
+                  : (isFedAdmin && !activeTenant
+                    ? (activeFederation?.name || user?.federationName || t('Federation Administration Panel'))
+                    : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`))}
             </h1>
             <p className="text-xs text-slate-400">
               {isPlatformAdmin
                 ? t('Managing All Organizations')
                 : (isFedAdmin && !activeTenant
-                  ? t('Select a Society to Manage')
+                  ? ((activeFederation || scopedFederationId) ? t('Select a Society to Manage') : t('Select a Federation to Manage'))
                   : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} · ${t('All')} ${branches.length} ${t('Branches')}`)}
             </p>
           </div>
@@ -1916,7 +2247,13 @@ export default function SystemAdminDashboard() {
 
         <div className="flex-1 flex flex-col min-h-0 px-8 pt-8 pb-6">
           {(isFedAdmin && !activeTenant) ? (
-            <FederationOverviewTab onSelectTenant={handleSelectTenant} />
+            <FederationOverviewTab
+              activeFederation={activeFederation}
+              scopedFederationId={scopedFederationId}
+              onSelectFederation={handleSelectFederation}
+              onClearFederation={handleClearFederation}
+              onSelectTenant={handleSelectTenant}
+            />
           ) : (
             <>
               {mainTab === 'tenants' && <TenantsTab />}

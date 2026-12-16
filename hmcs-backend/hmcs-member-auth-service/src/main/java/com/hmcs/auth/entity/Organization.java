@@ -22,6 +22,9 @@ public class Organization {
     @Column(length = 20)
     private String status = "ACTIVE";
 
+    @Column(name = "federation_id")
+    private Integer federationId;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 }

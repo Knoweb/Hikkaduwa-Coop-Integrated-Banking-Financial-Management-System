@@ -420,6 +420,16 @@ const translations: Translations = {
   'Select a Society to Manage': { en: 'Select a Society to Manage', si: 'කළමනාකරණය සඳහා සමිතියක් තෝරන්න' },
   'Back to Societies': { en: 'Back to Societies', si: 'සමිති වෙත ආපසු' },
   'Societies': { en: 'Societies', si: 'සමිති' },
+  'Federation': { en: 'Federation', si: 'සම්මේලනය' },
+  'Federations': { en: 'Federations', si: 'සම්මේලන' },
+  'Total Federations': { en: 'Total Federations', si: 'මුළු සම්මේලන ගණන' },
+  'Active Federations': { en: 'Active Federations', si: 'සක්‍රිය සම්මේලන' },
+  'All Cooperative Federations': { en: 'All Cooperative Federations', si: 'සියලුම සමුපකාර සම්මේලන' },
+  'Select a Federation to Manage': { en: 'Select a Federation to Manage', si: 'කළමනාකරණය සඳහා සම්මේලනයක් තෝරන්න' },
+  'Back to Federations': { en: 'Back to Federations', si: 'සම්මේලන වෙත ආපසු' },
+  'Federations Network - Click to Manage': { en: 'Federations Network - Click to Manage', si: 'සම්මේලන ජාලය - කළමනාකරණයට ක්ලික් කරන්න' },
+  'Loading federations...': { en: 'Loading federations...', si: 'සම්මේලන පූරණය වෙමින් පවතී...' },
+  'No federations found.': { en: 'No federations found.', si: 'සම්මේලන හමු නොවීය.' },
 };
 
 
@@ -1332,7 +1342,17 @@ const tamilDict: Record<string, string> = {
   "Select a Society to Manage": "நிர்வகிக்க ஒரு சங்கத்தைத் தேர்ந்தெடுக்கவும்",
   "Back to Societies": "சங்கங்களுக்குத் திரும்பு",
   "Societies": "சங்கங்கள் (Societies)",
-  "Society Admin": "சங்க நிர்வாகி (Society Admin)"
+  "Society Admin": "சங்க நிர்வாகி (Society Admin)",
+  "Federation": "சம்மேளனம் (Federation)",
+  "Federations": "சம்மேளனங்கள் (Federations)",
+  "Total Federations": "மொத்த சம்மேளனங்கள் (Total Federations)",
+  "Active Federations": "செயலில் உள்ள சம்மேளனங்கள் (Active Federations)",
+  "All Cooperative Federations": "அனைத்து கூட்டுறவு சம்மேளனங்களும்",
+  "Select a Federation to Manage": "நிர்வகிக்க ஒரு சம்மேளனத்தைத் தேர்ந்தெடுக்கவும்",
+  "Back to Federations": "சம்மேளனங்களுக்குத் திரும்பு",
+  "Federations Network - Click to Manage": "சம்மேளன வலையமைப்பு - நிர்வகிக்க கிளிக் செய்க",
+  "Loading federations...": "சம்மேளனங்கள் ஏற்றப்படுகின்றன...",
+  "No federations found.": "சம்மேளனங்கள் எதுவும் கிடைக்கவில்லை."
 };
 
 interface LanguageContextType {

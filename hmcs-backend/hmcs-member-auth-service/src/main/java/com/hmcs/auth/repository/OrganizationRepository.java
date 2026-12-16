@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface OrganizationRepository extends JpaRepository<Organization, Integer> {
     Optional<Organization> findBySubdomain(String subdomain);
     java.util.List<Organization> findByOrganizationIdGreaterThan(Integer organizationId);
+    java.util.List<Organization> findByFederationIdAndOrganizationIdGreaterThan(Integer federationId, Integer organizationId);
 }
