@@ -113,7 +113,7 @@ export const getLoans = async (): Promise<Loan[]> => {
   }
 
   const overrideBranchId = localStorage.getItem('overrideBranchId');
-  const bId = ((user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'AUDITOR') && overrideBranchId) ? overrideBranchId : user?.branchId;
+  const bId = ((user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'FED_ADMIN' || user?.role === 'PLATFORM_ADMIN' || user?.role === 'AUDITOR') && overrideBranchId) ? overrideBranchId : user?.branchId;
   const url = bId ? `${API_URL}/summary?branchId=${bId}` : `${API_URL}/summary`;
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:loans`, async () => {
     const response = await axios.get(url, { headers: authHeader() });

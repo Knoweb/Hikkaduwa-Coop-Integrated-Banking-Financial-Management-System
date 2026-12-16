@@ -106,7 +106,7 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
     <div className="space-y-6">
       
       {/* Pending Actions Alert */}
-      {(pendingLoans > 0 || pendingPawning > 0) && (userRole === 'BRANCH_MANAGER' || userRole === 'ORGANIZATION_ADMIN' || userRole === 'PLATFORM_ADMIN') && (
+      {(pendingLoans > 0 || pendingPawning > 0) && (userRole === 'BRANCH_MANAGER' || userRole === 'ORGANIZATION_ADMIN' || userRole === 'PLATFORM_ADMIN' || userRole === 'FED_ADMIN') && (
         <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-lg flex items-start justify-between shadow-sm animate-fade-in">
           <div className="flex items-start gap-3">
             <AlertCircle className="text-orange-500 mt-0.5" size={20} />

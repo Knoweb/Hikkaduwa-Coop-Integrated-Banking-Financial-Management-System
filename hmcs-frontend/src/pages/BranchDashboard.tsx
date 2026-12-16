@@ -350,7 +350,7 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
   useEffect(() => {
     const currentUser = AuthService.getCurrentUser();
     const userRole = currentUser?.role?.replace('ROLE_', '') || 'BRANCH_MANAGER';
-    if (['ADMIN', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN'].includes(userRole)) {
+    if (['ADMIN', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'FED_ADMIN', 'PLATFORM_ADMIN'].includes(userRole)) {
       setDebugMsg('Fetching users...');
       import('../services/auth.service').then(Auth => {
         Auth.getUsers().then(users => {
@@ -7347,7 +7347,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
   useEffect(() => {
     let intervalId: any;
     const userRole = AuthService.getCurrentUser()?.role?.replace('ROLE_', '');
-    if (['ORGANIZATION_ADMIN', 'BRANCH_MANAGER', 'AUDITOR'].includes(userRole || '')) {
+    if (['ORGANIZATION_ADMIN', 'BRANCH_MANAGER', 'AUDITOR', 'FED_ADMIN'].includes(userRole || '')) {
       const fetchAudits = () => {
         import('../services/audit.service').then(m => {
           m.default.getComments().then(comments => {
