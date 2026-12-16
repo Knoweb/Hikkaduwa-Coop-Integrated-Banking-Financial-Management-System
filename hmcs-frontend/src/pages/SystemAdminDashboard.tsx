@@ -524,7 +524,7 @@ function TenantsTab() {
   const { t } = useLanguage();
   const [tenants, setTenants] = useState<any[]>([]);
   const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
-  const [selectedFederationFilter, setSelectedFederationFilter] = useState<string>('ALL');
+  const [selectedFederation, setSelectedFederation] = useState<AuthService.FederationDTO | null>(null);
   const [loading, setLoading] = useState(false);
   const [viewTenantId, setViewTenantId] = useState<number | null>(null);
   const [viewTenantName, setViewTenantName] = useState('');
@@ -541,15 +541,19 @@ function TenantsTab() {
   const [error, setError] = useState('');
 
   const fetchFederations = async () => {
+    setLoading(true);
     try {
       const feds = await AuthService.getFederations();
-      setFederations(Array.isArray(feds) ? feds : []);
-      const defaultMain = (feds || []).find(f => f.code === 'main') || (feds || [])[0];
+      const list = Array.isArray(feds) ? feds : [];
+      setFederations(list);
+      const defaultMain = list.find(f => f.code === 'main') || list[0];
       if (defaultMain) {
         setForm(prev => prev.federationId ? prev : { ...prev, federationId: String(defaultMain.federationId) });
       }
     } catch (e) {
       console.error('Failed to fetch federations', e);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -585,8 +589,10 @@ function TenantsTab() {
       
       const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
       await axios.post(`${baseUrl}/organizations`, form, { headers });
-      const defaultMain = federations.find(f => f.code === 'main') || federations[0];
-      setForm({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: defaultMain ? String(defaultMain.federationId) : '' });
+      const fallbackFedId = selectedFederation
+        ? String(selectedFederation.federationId)
+        : String((federations.find(f => f.code === 'main') || federations[0])?.federationId || '');
+      setForm({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: fallbackFedId });
       setShowAdd(false);
       fetchTenants();
       fetchFederations();
@@ -619,6 +625,16 @@ function TenantsTab() {
     }
   };
 
+  const toggleFederationStatus = async (fedId: number, currentStatus: string) => {
+    try {
+      const newStatus = currentStatus === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
+      await AuthService.updateFederationStatus(fedId, newStatus);
+      fetchFederations();
+    } catch (err) {
+      console.error('Error updating federation status', err);
+    }
+  };
+
   const handleReassignFederation = async (orgId: number, federationId: number) => {
     try {
       await AuthService.updateOrganizationFederation(orgId, federationId);
@@ -630,11 +646,9 @@ function TenantsTab() {
     }
   };
 
-  const filteredTenants = selectedFederationFilter === 'ALL'
-    ? tenants
-    : tenants.filter(org => String(org.federationId || '') === selectedFederationFilter);
-
-
+  const filteredTenants = selectedFederation
+    ? tenants.filter(org => org.federationId === selectedFederation.federationId)
+    : tenants;
 
   const toggleStatus = async (id: number, currentStatus: string) => {
     try {
@@ -652,42 +666,40 @@ function TenantsTab() {
 
   return (
     <div className="p-8">
-      <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-slate-800 mb-1">Organizations (SaaS Tenants)</h2>
-          <p className="text-slate-500 text-sm">Manage federations and registered cooperative societies on the platform.</p>
+      {!selectedFederation ? (
+        <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-800 mb-1">Federations (SaaS Hierarchy)</h2>
+            <p className="text-slate-500 text-sm">Select a federation via View to manage its cooperative societies and branches.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={() => { setFedError(''); setFedForm(prev => ({ ...prev, federationId: '' })); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              <Users size={16} /> Add Federation Admin
+            </button>
+            <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              <Plus size={18} /> Add Federation
+            </button>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-            <Layers size={16} /> Add Federation
-          </button>
-          <button onClick={() => { setFedError(''); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-            <Users size={16} /> Add Federation Admin
-          </button>
-          <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-            <Plus size={18} /> Add Organization
-          </button>
+      ) : (
+        <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
+          <div>
+            <button onClick={() => setSelectedFederation(null)} className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 mb-2">
+              <ArrowLeft size={14} /> Back to Federations
+            </button>
+            <h2 className="text-2xl font-bold text-slate-800 mb-1">{selectedFederation.name} — Societies</h2>
+            <p className="text-slate-500 text-sm">Cooperative societies registered under this federation. Click View to inspect branches.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={() => { setFedError(''); setFedForm(prev => ({ ...prev, federationId: String(selectedFederation.federationId) })); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              <Users size={16} /> Add Federation Admin
+            </button>
+            <button onClick={() => { setError(''); setForm(prev => ({ ...prev, federationId: String(selectedFederation.federationId) })); setShowAdd(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              <Plus size={18} /> Add Organization
+            </button>
+          </div>
         </div>
-      </div>
-
-      {/* Federation Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 mb-6">
-        <button
-          onClick={() => setSelectedFederationFilter('ALL')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${selectedFederationFilter === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
-        >
-          All Federations ({tenants.length})
-        </button>
-        {federations.map(fed => (
-          <button
-            key={fed.federationId}
-            onClick={() => setSelectedFederationFilter(String(fed.federationId))}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${selectedFederationFilter === String(fed.federationId) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
-          >
-            {fed.name} ({tenants.filter(org => org.federationId === fed.federationId).length})
-          </button>
-        ))}
-      </div>
+      )}
 
       {showAddFed && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
@@ -845,61 +857,114 @@ function TenantsTab() {
 
 
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-slate-50 border-b border-slate-100">
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Organization Name</th>
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation</th>
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Subdomain</th>
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
-              <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="text-sm">
-            {loading ? (
-              <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading tenants...</td></tr>
-            ) : filteredTenants.length === 0 ? (
-              <tr><td colSpan={6} className="py-8 text-center text-slate-500">No organizations found.</td></tr>
-            ) : (
-              filteredTenants.map(org => (
-                <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
-                  <td className="py-4 px-6 font-semibold text-slate-400">#{org.organizationId}</td>
-                  <td className="py-4 px-6 font-bold text-slate-800">{org.name}</td>
-                  <td className="py-4 px-6">
-                    <select
-                      value={org.federationId || ''}
-                      onChange={e => handleReassignFederation(org.organizationId, Number(e.target.value))}
-                      className="text-xs font-semibold border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700 hover:border-indigo-300 focus:outline-none"
-                    >
-                      {federations.map(f => (
-                        <option key={f.federationId} value={f.federationId}>{f.name}</option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="py-4 px-6">
-                    <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
-                  </td>
-                  <td className="py-4 px-6">
-                    <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${org.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                      {org.status}
-                    </span>
-                  </td>
-                  <td className="py-4 px-6 flex gap-2">
-                    <button onClick={() => toggleStatus(org.organizationId, org.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${org.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
-                      {org.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
-                    </button>
-                    <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
-                      <Eye size={14} /> View
-                    </button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      {!selectedFederation ? (
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-100">
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation Name</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Code</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Societies</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {loading && federations.length === 0 ? (
+                <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading federations...</td></tr>
+              ) : federations.length === 0 ? (
+                <tr><td colSpan={6} className="py-8 text-center text-slate-500">No federations found.</td></tr>
+              ) : (
+                federations.map(fed => {
+                  const societyCount = tenants.filter(org => org.federationId === fed.federationId).length || Number(fed.organizationCount || 0);
+                  return (
+                    <tr key={fed.federationId} className="border-b border-slate-50 hover:bg-slate-50/50">
+                      <td className="py-4 px-6 font-semibold text-slate-400">#{fed.federationId}</td>
+                      <td className="py-4 px-6 font-bold text-slate-800">{fed.name}</td>
+                      <td className="py-4 px-6">
+                        <span className="font-mono text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md text-xs font-semibold">{fed.code}</span>
+                      </td>
+                      <td className="py-4 px-6">
+                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">{societyCount} Societies</span>
+                      </td>
+                      <td className="py-4 px-6">
+                        <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${fed.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                          {fed.status}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6 flex gap-2">
+                        <button onClick={() => toggleFederationStatus(fed.federationId, fed.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${fed.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
+                          {fed.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                        </button>
+                        <button onClick={() => setSelectedFederation(fed)} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                          <Eye size={14} /> View
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-100">
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Organization Name</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Subdomain</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {loading ? (
+                <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading societies...</td></tr>
+              ) : filteredTenants.length === 0 ? (
+                <tr><td colSpan={6} className="py-8 text-center text-slate-500">No societies found in {selectedFederation.name}. Click "+ Add Organization" to create one.</td></tr>
+              ) : (
+                filteredTenants.map(org => (
+                  <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
+                    <td className="py-4 px-6 font-semibold text-slate-400">#{org.organizationId}</td>
+                    <td className="py-4 px-6 font-bold text-slate-800">{org.name}</td>
+                    <td className="py-4 px-6">
+                      <select
+                        value={org.federationId || ''}
+                        onChange={e => handleReassignFederation(org.organizationId, Number(e.target.value))}
+                        className="text-xs font-semibold border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700 hover:border-indigo-300 focus:outline-none"
+                      >
+                        {federations.map(f => (
+                          <option key={f.federationId} value={f.federationId}>{f.name}</option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="py-4 px-6">
+                      <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
+                    </td>
+                    <td className="py-4 px-6">
+                      <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${org.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                        {org.status}
+                      </span>
+                    </td>
+                    <td className="py-4 px-6 flex gap-2">
+                      <button onClick={() => toggleStatus(org.organizationId, org.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${org.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
+                        {org.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                      </button>
+                      <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                        <Eye size={14} /> View
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
 
 
     </div>

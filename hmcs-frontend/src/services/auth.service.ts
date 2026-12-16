@@ -211,6 +211,11 @@ export const createFederation = async (data: { name: string; code?: string }): P
   return response.data;
 };
 
+export const updateFederationStatus = async (federationId: number, status: string): Promise<any> => {
+  const response = await axios.put(API_URL + `federations/${federationId}/status`, { status }, { headers: authHeader(0) });
+  return response.data;
+};
+
 export const updateOrganizationFederation = async (organizationId: number, federationId: number): Promise<any> => {
   const response = await axios.put(API_URL + `organizations/${organizationId}/federation`, { federationId }, { headers: authHeader(0) });
   return response.data;
