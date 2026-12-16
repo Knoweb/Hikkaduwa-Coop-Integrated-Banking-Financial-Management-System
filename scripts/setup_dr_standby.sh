@@ -76,6 +76,10 @@ if ! systemctl is-active --quiet hmcs-dr-tunnel.service; then
   exit 1
 fi
 
+if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
+  ufw allow from 172.16.0.0/12 to any port "${LOCAL_TUNNEL_PORT}" proto tcp >/dev/null || true
+fi
+
 echo "[3/5] Stopping Bangalore containers and backing up existing postgres-data..."
 docker compose -f docker-compose.yml -f docker-compose.ssl.yml -f docker-compose.replication.yml down || true
 if [ -d "$HMCS_DIR/postgres-data" ] && [ "$(ls -A "$HMCS_DIR/postgres-data" 2>/dev/null || true)" ]; then
@@ -91,6 +95,7 @@ docker run --rm \
   -e PGPASSWORD="$REPLICATOR_PASSWORD" \
   -v "$HMCS_DIR/postgres-data:/var/lib/postgresql/data" \
   postgres:15-alpine sh -c "
+    set -e
     rm -rf /var/lib/postgresql/data/*
     pg_basebackup -h host.docker.internal -p ${LOCAL_TUNNEL_PORT} -U ${REPL_USER} \
       -D /var/lib/postgresql/data -Fp -Xs -P -R -C -S ${SLOT_NAME} || \

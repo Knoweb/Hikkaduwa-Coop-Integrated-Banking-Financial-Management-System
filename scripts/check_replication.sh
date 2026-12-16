@@ -14,7 +14,7 @@ if [ "$IN_RECOVERY" = "f" ]; then
 elif [ "$IN_RECOVERY" = "t" ]; then
   echo "Role: HOT STANDBY REPLICA (Read-Only)"
   docker exec hmcs-postgres psql -U hmcs_app -d hmcs_db -x -c \
-    "SELECT status, sender_host, sender_port, slot_name, received_lsn, latest_end_lsn, last_msg_receipt_time FROM pg_stat_wal_receiver;"
+    "SELECT status, sender_host, sender_port, slot_name, received_tli, written_lsn, flushed_lsn, latest_end_lsn, last_msg_receipt_time FROM pg_stat_wal_receiver;"
   docker exec hmcs-postgres psql -U hmcs_app -d hmcs_db -c \
     "SELECT now() AS current_time, pg_last_xact_replay_timestamp() AS last_replayed_tx, now() - pg_last_xact_replay_timestamp() AS replication_lag;"
 else
