@@ -7437,20 +7437,20 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
     switch (role) {
       case 'BRANCH_MANAGER':
         if (['overview', 'approvals', 'loans', 'manager-approved', 'committee-approved', 'pawning_approvals'].includes(tab)) {
-          return <BranchManagerView activeTab={tab} setTab={setTabState} readOnly={readOnly} />;
+          return <BranchManagerView activeTab={tab} setTab={setTab} readOnly={readOnly} />;
         }
         return <CustomerServiceView activeTab={tab} onTabChange={setTab} readOnly={readOnly} confirmDialog={confirmDialog} setConfirmDialog={setConfirmDialog} />;
       case 'LOAN_COMMITTEE':       return <LoanCommitteeView activeTab={tab} />;
       case 'TELLER':               return <TellerView />;
       case 'VALUER':               return <ValuerView />;
-      case 'FIELD_OFFICER':        return <FieldOfficerView activeTab={tab} setTab={setTabState} />;
+      case 'FIELD_OFFICER':        return <FieldOfficerView activeTab={tab} setTab={setTab} />;
       case 'SENIOR_OFFICER':
         if (tab === 'overview') {
-          return <BranchManagerView activeTab="overview" setTab={setTabState} readOnly={readOnly} />;
+          return <BranchManagerView activeTab="overview" setTab={setTab} readOnly={readOnly} />;
         }
         return <CustomerServiceView activeTab={tab} onTabChange={setTab} readOnly={readOnly} confirmDialog={confirmDialog} setConfirmDialog={setConfirmDialog} />;
       case 'BANK_SERVICE_MANAGER': return <BankServiceManagerView />;
-      default:                     return <BranchManagerView activeTab={tab} setTab={setTabState} readOnly={readOnly} />;
+      default:                     return <BranchManagerView activeTab={tab} setTab={setTab} readOnly={readOnly} />;
     }
   };
 

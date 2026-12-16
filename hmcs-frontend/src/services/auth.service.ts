@@ -24,6 +24,11 @@ export const authHeader = (overrideTenantId?: number) => {
   return headers;
 };
 
+const clearTabAndAuthState = () => {
+  localStorage.removeItem('user');
+  localStorage.removeItem('hmcs_active_tab');
+};
+
 // Add a global interceptor to handle expired tokens
 axios.interceptors.response.use(
   (response) => response,
@@ -32,7 +37,7 @@ axios.interceptors.response.use(
       // If we get an unauthorized response, the token is likely expired.
       const currentUrl = window.location.pathname;
       if (currentUrl !== '/' && currentUrl !== '/login') {
-        localStorage.removeItem('user');
+        clearTabAndAuthState();
         window.location.href = '/login?expired=true';
       }
     }
@@ -58,7 +63,9 @@ export const login = async (username: string, password: string) => {
       ...response.data,
       tenantId: response.data.tenantId
     };
-    delete userObj.token; localStorage.setItem('user', JSON.stringify(userObj));
+    delete userObj.token;
+    localStorage.setItem('user', JSON.stringify(userObj));
+    localStorage.removeItem('hmcs_active_tab');
   }
   return response.data;
 };
@@ -73,7 +80,9 @@ export const verifyOtp = async (tempToken: string, otp: string) => {
       ...response.data,
       tenantId: response.data.tenantId
     };
-    delete userObj.token; localStorage.setItem('user', JSON.stringify(userObj));
+    delete userObj.token;
+    localStorage.setItem('user', JSON.stringify(userObj));
+    localStorage.removeItem('hmcs_active_tab');
   }
   return response.data;
 };
@@ -93,7 +102,7 @@ export const logout = async () => {
     // Ignore errors during logout
   }
   invalidateCache();
-  localStorage.removeItem('user');
+  clearTabAndAuthState();
   sessionStorage.clear();
 };
 
