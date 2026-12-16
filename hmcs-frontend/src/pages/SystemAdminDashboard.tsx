@@ -717,7 +717,7 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
         })
         .catch(err => console.error("Failed to fetch scheduler status", err));
     }
-  }, [user]);
+  }, [user?.tenantId]);
 
   const formatDateTime = (dateStr: string) => {
     return new Date(dateStr).toLocaleString('en-US', { 

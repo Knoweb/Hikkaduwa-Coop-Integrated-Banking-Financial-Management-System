@@ -7265,7 +7265,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
     if (currentRole === 'BRANCH_MANAGER') {
       import('../services/loan.service').then(LoanService => {
         LoanService.getLoans().then(loans => {
-          const myLoans = loans.filter((l: any) => Number(l.branchId) === Number(user.branchId));
+          const myLoans = loans.filter((l: any) => Number(l.branchId) === Number(user?.branchId));
           
           const pending = myLoans.filter((l: any) => l.currentStage === 'STAGE_1_MANAGER_APPROVAL' && l.status === 'PENDING');
           setPendingApprovalsCount(pending.length);
@@ -7342,7 +7342,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
         }).catch(() => {});
       });
     }
-  }, [user]);
+  }, [user?.userId, user?.username, user?.role, user?.branchId]);
 
   useEffect(() => {
     let intervalId: any;
@@ -7358,7 +7358,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
       
       // Fetch immediately and set up polling
       fetchAudits();
-      intervalId = setInterval(fetchAudits, 5000);
+      intervalId = setInterval(fetchAudits, 30000);
     }
     
     return () => {
@@ -7367,7 +7367,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
   }, []);
 
   useEffect(() => {
-    if (hideSidebar) return;
+    if (hideSidebar || !user?.branchId) return;
     AccountService.getBranchNotifications().then(async (notifs) => {
       // Fetch Pawning Tickets to check for nearing maturity
       try {
@@ -7392,7 +7392,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
         setNotifications(notifs);
       }
     }).catch(() => {});
-  }, [user.branchId, hideSidebar]);
+  }, [user?.branchId, hideSidebar]);
 
   const setTab = (newTab: string) => {
     localStorage.setItem('hmcs_active_tab', newTab);
