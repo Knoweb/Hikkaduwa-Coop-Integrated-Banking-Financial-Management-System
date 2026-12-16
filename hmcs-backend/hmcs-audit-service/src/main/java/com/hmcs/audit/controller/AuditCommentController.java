@@ -50,7 +50,7 @@ public class AuditCommentController {
     }
 
             @GetMapping
-    public ResponseEntity<List<AuditComment>> getComments() {
+    public ResponseEntity<List<AuditComment>> getComments(jakarta.servlet.http.HttpServletRequest request) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String username = auth.getName();
         User user = userRepository.findByUsername(username).orElse(null);
@@ -68,6 +68,16 @@ public class AuditCommentController {
                     branchId = 13; // Force Balapitiya branch ID if lazy loading fails
                 }
                 return ResponseEntity.ok(auditCommentRepository.findByBranchIdOrderByCreatedAtDesc(branchId));
+            } else if ("FED_ADMIN".equalsIgnoreCase(roleName) || "PLATFORM_ADMIN".equalsIgnoreCase(roleName) || (user.getTenantId() != null && user.getTenantId() == 0)) {
+                String xTenantId = request.getHeader("X-Tenant-ID");
+                if (xTenantId != null && !xTenantId.isBlank()) {
+                    try {
+                        Integer targetTenant = Integer.parseInt(xTenantId.trim());
+                        if (targetTenant > 0) {
+                            return ResponseEntity.ok(auditCommentRepository.findByTenantIdOrderByCreatedAtDesc(targetTenant));
+                        }
+                    } catch (NumberFormatException ignored) {}
+                }
             } else if (user.getTenantId() != null) {
                 return ResponseEntity.ok(auditCommentRepository.findByTenantIdOrderByCreatedAtDesc(user.getTenantId()));
             }
@@ -82,7 +92,7 @@ public class AuditCommentController {
         String username = auth.getName();
         User user = userRepository.findByUsername(username).orElse(null);
         
-        if (user == null || (!user.getRole().getRoleName().equals("ORGANIZATION_ADMIN") && !user.getRole().getRoleName().equals("BRANCH_MANAGER"))) {
+        if (user == null || (!user.getRole().getRoleName().equals("ORGANIZATION_ADMIN") && !user.getRole().getRoleName().equals("FED_ADMIN") && !user.getRole().getRoleName().equals("BRANCH_MANAGER"))) {
             return ResponseEntity.status(403).body("Only Admins can mark comments as read.");
         }
 
@@ -108,7 +118,7 @@ public class AuditCommentController {
         String username = auth.getName();
         User user = userRepository.findByUsername(username).orElse(null);
         
-        if (user == null || (!user.getRole().getRoleName().equals("ORGANIZATION_ADMIN") && !user.getRole().getRoleName().equals("BRANCH_MANAGER"))) {
+        if (user == null || (!user.getRole().getRoleName().equals("ORGANIZATION_ADMIN") && !user.getRole().getRoleName().equals("FED_ADMIN") && !user.getRole().getRoleName().equals("BRANCH_MANAGER"))) {
             return ResponseEntity.status(403).body("Only Admins can resolve comments.");
         }
 

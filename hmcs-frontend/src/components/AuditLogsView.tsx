@@ -110,10 +110,11 @@ export default function AuditLogsView() {
       };
       
       const user = AuthService.getCurrentUser();
-      let tid = user?.branchId || user?.tenantId || 1;
+      const activeTenantId = AuthService.getActiveTenantOverrideId();
+      let tid = user?.branchId || activeTenantId || user?.tenantId || 1;
       
       const overrideBranchId = localStorage.getItem('overrideBranchId');
-      if (overrideBranchId && (user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'AUDITOR')) {
+      if (overrideBranchId && (user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'AUDITOR' || user?.role === 'FED_ADMIN' || user?.role === 'PLATFORM_ADMIN')) {
          tid = overrideBranchId.includes(':') ? parseInt(overrideBranchId.split(':').pop() || '1', 10) : parseInt(overrideBranchId, 10);
       } else if (typeof user?.branchId === 'string' && user.branchId.includes(':')) {
          tid = parseInt(user.branchId.split(':').pop() || '1', 10);

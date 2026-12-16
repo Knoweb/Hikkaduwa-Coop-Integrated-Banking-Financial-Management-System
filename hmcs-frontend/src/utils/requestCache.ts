@@ -68,10 +68,17 @@ export function getActiveBranchCacheKey(): string {
   try {
     const userStr = localStorage.getItem('user');
     const overrideBranchId = localStorage.getItem('overrideBranchId');
+    let tenantOverride: string | number | null = null;
+    try {
+      const savedTenant = sessionStorage.getItem('sa_activeTenant');
+      if (savedTenant) tenantOverride = JSON.parse(savedTenant)?.organizationId ?? null;
+    } catch {
+      // ignore storage errors
+    }
     if (userStr) {
       const user = JSON.parse(userStr);
-      const tenant = user.tenantId ?? 't';
-      if (overrideBranchId && (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR')) {
+      const tenant = tenantOverride ?? user.tenantId ?? 't';
+      if (overrideBranchId && (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR' || user.role === 'FED_ADMIN' || user.role === 'PLATFORM_ADMIN')) {
         const bId = overrideBranchId.includes(':')
           ? overrideBranchId.split(':').pop()
           : overrideBranchId;

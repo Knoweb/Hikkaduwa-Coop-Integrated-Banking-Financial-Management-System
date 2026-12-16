@@ -66,7 +66,7 @@ export default function Login() {
   }, [location]);
 
   const redirectBasedOnRole = (role: string) => {
-    if (role === 'ORGANIZATION_ADMIN' || role === 'PLATFORM_ADMIN' || role === 'AUDITOR') {
+    if (role === 'ORGANIZATION_ADMIN' || role === 'PLATFORM_ADMIN' || role === 'FED_ADMIN' || role === 'AUDITOR') {
       navigate('/dashboard');
     } else if (role === 'BRANCH_MANAGER') {
       navigate('/branch/dashboard');

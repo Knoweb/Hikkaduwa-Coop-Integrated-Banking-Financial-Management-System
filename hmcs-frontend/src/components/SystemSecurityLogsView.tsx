@@ -42,7 +42,8 @@ export default function SystemSecurityLogsView({ branchId }: { branchId?: number
     setLoadingSystem(true);
     try {
       const user = AuthService.getCurrentUser();
-      let tid = user?.tenantId;
+      const activeTenantId = AuthService.getActiveTenantOverrideId();
+      let tid = activeTenantId !== null ? activeTenantId : user?.tenantId;
       if (tid === undefined || tid === null) {
           tid = 1;
       }

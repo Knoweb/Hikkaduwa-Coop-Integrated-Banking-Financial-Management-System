@@ -19,6 +19,12 @@ public class HmcsMemberAuthServiceApplication {
 	@Bean
 	public org.springframework.boot.CommandLineRunner syncDefaultsOnStartup(OrganizationRepository organizationRepository, JdbcTemplate jdbcTemplate) {
 		return args -> {
+			// Ensure FED_ADMIN role exists (tenant_id = 0 for cross-society access)
+			jdbcTemplate.update(
+				"INSERT INTO auth_service.roles (role_name, description, tenant_id) " +
+				"SELECT 'FED_ADMIN', 'Federation Administrator with cross-society access', 0 " +
+				"WHERE NOT EXISTS (SELECT 1 FROM auth_service.roles WHERE role_name = 'FED_ADMIN')");
+
 			List<Organization> orgs = organizationRepository.findByOrganizationIdGreaterThan(1);
 			for (Organization o : orgs) {
 				Integer tenantId = o.getOrganizationId();

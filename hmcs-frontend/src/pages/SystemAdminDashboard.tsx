@@ -12,6 +12,7 @@ import * as AuthService from '../services/auth.service';
 import * as AccountService from '../services/account.service';
 import * as LoanService from '../services/loan.service';
 import * as BranchService from '../services/branch.service';
+import { invalidateCache } from '../utils/requestCache';
 import { useLanguage } from '../context/LanguageContext';
 import AuditLogsView from '../components/AuditLogsView';
 import SystemSecurityLogsView from '../components/SystemSecurityLogsView';
@@ -30,7 +31,8 @@ const ROLE_COLORS: Record<string, string> = {
   FIELD_OFFICER:        'bg-green-100 text-green-700 border border-green-200',
   TELLER:               'bg-red-100 text-red-700 border border-red-200',
   VALUER:               'bg-yellow-100 text-yellow-700 border border-yellow-200',
-  ORGANIZATION_ADMIN:         'bg-slate-100 text-slate-700 border border-slate-200',
+  ORGANIZATION_ADMIN:   'bg-slate-100 text-slate-700 border border-slate-200',
+  FED_ADMIN:            'bg-purple-100 text-purple-700 border border-purple-200',
 };
 
 const ROLE_AVATARS: Record<string, string> = {
@@ -41,7 +43,8 @@ const ROLE_AVATARS: Record<string, string> = {
   FIELD_OFFICER:        'bg-gradient-to-tr from-emerald-500 to-teal-500 text-white',
   TELLER:               'bg-gradient-to-tr from-rose-500 to-orange-500 text-white',
   VALUER:               'bg-gradient-to-tr from-yellow-500 to-amber-500 text-white',
-  ORGANIZATION_ADMIN:         'bg-gradient-to-tr from-slate-600 to-slate-800 text-white',
+  ORGANIZATION_ADMIN:   'bg-gradient-to-tr from-slate-600 to-slate-800 text-white',
+  FED_ADMIN:            'bg-gradient-to-tr from-purple-600 to-indigo-600 text-white',
 };
 
 const DEMO_USERS = [
@@ -524,6 +527,10 @@ function TenantsTab() {
   const [viewTenantId, setViewTenantId] = useState<number | null>(null);
   const [viewTenantName, setViewTenantName] = useState('');
   const [showAdd, setShowAdd] = useState(false);
+  const [showAddFedAdmin, setShowAddFedAdmin] = useState(false);
+  const [fedForm, setFedForm] = useState({ fullName: '', username: '', password: '', email: '' });
+  const [fedError, setFedError] = useState('');
+  const [savingFed, setSavingFed] = useState(false);
   const [form, setForm] = useState({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '' });
   const [error, setError] = useState('');
 
@@ -592,10 +599,72 @@ function TenantsTab() {
           <h2 className="text-2xl font-bold text-slate-800 mb-1">Organizations (SaaS Tenants)</h2>
           <p className="text-slate-500 text-sm">Manage all registered banking societies on the platform.</p>
         </div>
-        <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition">
-          <Plus size={18} /> Add Organization
-        </button>
+        <div className="flex items-center gap-3">
+          <button onClick={() => { setFedError(''); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <Users size={16} /> Add Federation Admin
+          </button>
+          <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition">
+            <Plus size={18} /> Add Organization
+          </button>
+        </div>
       </div>
+
+      {showAddFedAdmin && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-slate-800">Register Federation Admin (FED_ADMIN)</h3>
+              <button onClick={() => setShowAddFedAdmin(false)} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            </div>
+            {fedError && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{fedError}</div>}
+            <form onSubmit={async (e) => {
+              e.preventDefault();
+              setFedError('');
+              setSavingFed(true);
+              try {
+                await AuthService.createUser({
+                  fullName: fedForm.fullName,
+                  username: fedForm.username,
+                  password: fedForm.password,
+                  role: 'FED_ADMIN',
+                  branchId: undefined as any,
+                  status: 'ACTIVE',
+                  email: fedForm.email,
+                  mfaType: 'NONE',
+                }, 0);
+                setShowAddFedAdmin(false);
+                setFedForm({ fullName: '', username: '', password: '', email: '' });
+                Swal.fire('Success', 'Federation Admin created successfully!', 'success');
+              } catch (err: any) {
+                setFedError(typeof err?.response?.data === 'string' ? err.response.data : 'Failed to create Federation Admin');
+              } finally {
+                setSavingFed(false);
+              }
+            }} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Full Name</label>
+                <input type="text" value={fedForm.fullName} onChange={e => setFedForm({ ...fedForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="Federation Administrator" required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Username</label>
+                <input type="text" value={fedForm.username} onChange={e => setFedForm({ ...fedForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fed_admin" required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Password (8+ chars, upper, lower, number, @$#&*)</label>
+                <input type="password" value={fedForm.password} onChange={e => setFedForm({ ...fedForm, password: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Email (Optional)</label>
+                <input type="email" value={fedForm.email} onChange={e => setFedForm({ ...fedForm, email: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fedadmin@hmcs.lk" />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setShowAddFedAdmin(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Cancel</button>
+                <button type="submit" disabled={savingFed} className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold disabled:opacity-50">{savingFed ? 'Creating...' : 'Create FED_ADMIN'}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {showAdd && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
@@ -697,27 +766,139 @@ function TenantsTab() {
   );
 }
 
+// ── Federation Overview Tab (Society Cards for FED_ADMIN) ───────────────────
+function FederationOverviewTab({ onSelectTenant }: { onSelectTenant: (org: any) => void }) {
+  const { t } = useLanguage();
+  const [societies, setSocieties] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const baseUrl = import.meta.env.VITE_API_URL || '/api/v1';
+    axios.get(`${baseUrl}/auth/organizations`, {
+      headers: AuthService.authHeader(0),
+      withCredentials: true,
+    })
+      .then(res => setSocieties(Array.isArray(res.data) ? res.data : []))
+      .catch(err => console.error('Failed to load societies', err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const activeCount = societies.filter(s => s.status === 'ACTIVE').length;
+
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { icon: Building, label: t('Total Societies'),  value: loading ? '...' : societies.length.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600',    bg: 'bg-blue-50' },
+          { icon: CheckCircle, label: t('Active Societies'), value: loading ? '...' : `${activeCount} / ${societies.length}`, sub: t('All online'), color: 'text-green-600',   bg: 'bg-green-50' },
+          { icon: Server,   label: t('System Uptime'),    value: '99.9%',   sub: t('Last 45 days'),         color: 'text-purple-600',  bg: 'bg-purple-50' },
+          { icon: Database, label: t('Daily Backup'),     value: 'Success', sub: t('Today 02:00 AM'),       color: 'text-emerald-600', bg: 'bg-emerald-50' },
+        ].map(c => (
+          <div key={c.label} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+            <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0`}>
+              <c.icon size={18} className={c.color} />
+            </div>
+            <div>
+              <p className="text-[11px] font-medium text-slate-400 uppercase">{c.label}</p>
+              <p className="text-xl font-bold text-slate-800">{c.value}</p>
+              <p className="text-[11px] text-slate-400">{c.sub}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">
+          {t('Cooperative Societies Network - Click to Manage')}
+        </p>
+        {loading ? (
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
+            {t('Loading societies...')}
+          </div>
+        ) : societies.length === 0 ? (
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
+            {t('No societies found.')}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {societies.map((org, idx) => {
+              const g = BRANCH_GLOWS[idx % BRANCH_GLOWS.length];
+              const isActive = org.status === 'ACTIVE';
+              return (
+                <button
+                  key={org.organizationId}
+                  onClick={() => onSelectTenant(org)}
+                  style={{
+                    background: g.bg,
+                    border: `1.5px solid ${g.border}`,
+                    boxShadow: `0 0 18px ${g.glow}, 0 4px 20px rgba(0,0,0,0.06)`,
+                    transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+                    width: '100%',
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 0 32px ${g.glow}, 0 8px 32px rgba(0,0,0,0.12)`;
+                    (e.currentTarget as HTMLElement).style.transform = 'translateY(-5px)';
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 0 18px ${g.glow}, 0 4px 20px rgba(0,0,0,0.06)`;
+                    (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                  }}
+                  className="rounded-2xl p-5 text-left cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold"
+                      style={{ background: g.badge }}
+                    >
+                      S{org.organizationId}
+                    </div>
+                    <span className="flex items-center gap-1 text-xs font-bold" style={{ color: isActive ? g.badge : '#dc2626' }}>
+                      <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: isActive ? g.badge : '#dc2626' }} />
+                      {isActive ? t('Online') : org.status}
+                    </span>
+                  </div>
+                  <p className="font-semibold text-slate-800 text-sm mb-0.5">{t(org.name)}</p>
+                  <p className="text-xs text-slate-400 mb-3 font-mono">{org.subdomain}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold px-2 py-1 rounded-lg bg-white/70 text-slate-600">
+                      {t('Society Admin')}
+                    </span>
+                    <ChevronRight size={14} style={{ color: g.badge }} />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── Overview Tab ──────────────────────────────────────────────────────────────
-function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activities, user }: {
+function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activities, user, effectiveTenantId }: {
   allUsers: AuthService.UserDTO[];
   onSelectBranch: (b: BranchService.BranchDTO) => void;
   branches: BranchService.BranchDTO[];
   onAddBranch: () => void;
+  onDeleteBranch?: (b: BranchService.BranchDTO) => void;
   activities: any[];
   user: any;
+  effectiveTenantId?: number | null;
 }) {
   const { t } = useLanguage();
   const [schedulerStatus, setSchedulerStatus] = useState<Record<string, AccountService.SchedulerLog> | null>(null);
+  const resolvedTenantId = effectiveTenantId ?? user?.tenantId;
 
   useEffect(() => {
-    if (user?.tenantId !== 0) {
+    if (resolvedTenantId && resolvedTenantId !== 0) {
       AccountService.getSchedulerStatus()
         .then(res => {
           if (res.data) setSchedulerStatus(res.data);
         })
         .catch(err => console.error("Failed to fetch scheduler status", err));
     }
-  }, [user?.tenantId]);
+  }, [resolvedTenantId]);
 
   const formatDateTime = (dateStr: string) => {
     return new Date(dateStr).toLocaleString('en-US', { 
@@ -728,13 +909,13 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
 
   return (
     <div className="space-y-8">
-      <div className={`grid grid-cols-2 ${user?.tenantId !== 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-4'} gap-4`}>
+      <div className={`grid grid-cols-2 ${resolvedTenantId && resolvedTenantId !== 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-4'} gap-4`}>
         {[
           { icon: Users,    label: t('Total System Users'), value: allUsers.length.toString(),      sub: t('Across all branches'), color: 'text-blue-600',    bg: 'bg-blue-50' },
           { icon: Building, label: t('Active Branches'),    value: `${branches.filter(b => b.status === 'ACTIVE').length} / ${branches.length}`,   sub: t('All online'),           color: 'text-green-600',   bg: 'bg-green-50' },
           { icon: Server,   label: t('System Uptime'),      value: '99.9%',   sub: t('Last 45 days'),         color: 'text-purple-600',  bg: 'bg-purple-50' },
           { icon: Database, label: t('Daily Backup'),       value: 'Success', sub: t('Today 02:00 AM'),       color: 'text-emerald-600', bg: 'bg-emerald-50' },
-          ...(user?.tenantId !== 0 ? [{ 
+          ...(resolvedTenantId && resolvedTenantId !== 0 ? [{ 
             icon: Clock, 
             label: 'Savings EOD', 
             value: schedulerStatus?.['EOD_SAVINGS'] ? schedulerStatus['EOD_SAVINGS'].status : 'Pending', 
@@ -1335,15 +1516,25 @@ import AuditorCommentsView from '../components/AuditorCommentsView';
 
 export default function SystemAdminDashboard() {
   const [showCommentModal, setShowCommentModal] = useState(false);
+  const navigate  = useNavigate();
+  const user      = AuthService.getCurrentUser();
+  const isFedAdmin = user?.role === 'FED_ADMIN';
+  const isPlatformAdmin = user?.tenantId === 0 && !isFedAdmin;
+  const [activeTenant, setActiveTenant] = useState<any | null>(() => {
+    try {
+      const saved = sessionStorage.getItem('sa_activeTenant');
+      return saved ? JSON.parse(saved) : null;
+    } catch { return null; }
+  });
+  const effectiveTenantId = isFedAdmin ? (activeTenant?.organizationId ?? null) : (user?.tenantId !== 0 ? user?.tenantId : null);
+
   const [mainTab, setMainTab] = useState<'overview' | 'rates' | 'account_types' | 'settings' | 'tenants' | 'auditor_comments' | 'audit_logs'>(() => {
       const saved = sessionStorage.getItem('sa_mainTab');
       if (saved) return saved as any;
       const u = AuthService.getCurrentUser();
-      return (u && u.tenantId === 0) ? 'tenants' : 'overview';
+      return (u && u.tenantId === 0 && u.role !== 'FED_ADMIN') ? 'tenants' : 'overview';
     }
   );
-  const navigate  = useNavigate();
-  const user      = AuthService.getCurrentUser();
   const { t, language, setLanguage } = useLanguage();
   const [allUsers, setAllUsers] = useState<AuthService.UserDTO[]>([]);
   const [branches, setBranches] = useState<BranchService.BranchDTO[]>([]);
@@ -1414,7 +1605,7 @@ export default function SystemAdminDashboard() {
 
   useEffect(() => {
     let intervalId: any;
-    if (user && user.tenantId !== 0) {
+    if (user && effectiveTenantId && effectiveTenantId !== 0) {
       fetchBranches();
       AccountService.getBranchActivities().then(setActivities).catch(console.error);
       
@@ -1428,12 +1619,16 @@ export default function SystemAdminDashboard() {
       
       fetchAudits(); // Initial fetch
       intervalId = setInterval(fetchAudits, 30000); // Poll every 30 seconds
+    } else {
+      setBranches([]);
+      setActivities([]);
+      setPendingAuditorCommentsCount(0);
     }
     
     return () => {
       if (intervalId) clearInterval(intervalId);
     };
-  }, [user?.token]);
+  }, [effectiveTenantId]);
   const [activeBranch, setActiveBranch] = useState<BranchService.BranchDTO | null>(() => {
     const saved = sessionStorage.getItem('sa_activeBranch');
     if (saved) {
@@ -1461,6 +1656,30 @@ export default function SystemAdminDashboard() {
     setActiveBranch(null);
   };
 
+  const handleSelectTenant = (org: any) => {
+    sessionStorage.setItem('sa_activeTenant', JSON.stringify(org));
+    sessionStorage.removeItem('sa_activeBranch');
+    localStorage.removeItem('overrideBranchId');
+    invalidateCache();
+    setActiveBranch(null);
+    setActiveTenant(org);
+    setMainTab('overview');
+  };
+
+  const handleClearTenant = () => {
+    sessionStorage.removeItem('sa_activeTenant');
+    sessionStorage.removeItem('sa_activeBranch');
+    localStorage.removeItem('overrideBranchId');
+    invalidateCache();
+    setActiveBranch(null);
+    setActiveTenant(null);
+    setBranches([]);
+    setAllUsers([]);
+    setActivities([]);
+    setPendingAuditorCommentsCount(0);
+    setMainTab('overview');
+  };
+
   const fetchUsers = async () => {
     try {
       const data = await AuthService.getUsers();
@@ -1474,17 +1693,19 @@ export default function SystemAdminDashboard() {
     if (!user) {
       navigate('/login');
     } else {
-      if (user.tenantId === 0) {
+      if (isPlatformAdmin) {
         // SaaS Platform Admin should not be trapped in a society's branch view
         sessionStorage.removeItem('sa_activeBranch');
         localStorage.removeItem('overrideBranchId');
         setActiveBranch(null);
         setMainTab('tenants');
-      } else {
+      } else if (effectiveTenantId) {
         fetchUsers();
+      } else {
+        setAllUsers([]);
       }
     }
-  }, [user?.token]);
+  }, [isPlatformAdmin, effectiveTenantId]);
 
   if (!user) { navigate('/login'); return null; }
 
@@ -1495,8 +1716,12 @@ export default function SystemAdminDashboard() {
         <div className="h-20 flex items-center px-6">
           <img src={logo} alt="HMCS" className="w-8 h-8 rounded-lg object-cover mr-3 shadow-sm ring-1 ring-white/10" />
           <div>
-            <p className="font-bold text-white text-sm tracking-wide">{user?.tenantId === 0 ? t('HMCS SaaS Platform') : (user?.organizationName || t('HMCS Bank'))}</p>
-            <p className="text-slate-400 text-[10px] uppercase tracking-widest mt-0.5">{user?.tenantId === 0 ? t('Global Administration') : t('System Administration')}</p>
+            <p className="font-bold text-white text-sm tracking-wide">
+              {activeTenant ? activeTenant.name : (isPlatformAdmin ? t('HMCS SaaS Platform') : (isFedAdmin ? t('Federation Admin') : (user?.organizationName || t('HMCS Bank'))))}
+            </p>
+            <p className="text-slate-400 text-[10px] uppercase tracking-widest mt-0.5">
+              {isPlatformAdmin ? t('Global Administration') : (isFedAdmin && !activeTenant ? t('All Cooperative Societies') : t('System Administration'))}
+            </p>
           </div>
         </div>
 
@@ -1504,7 +1729,7 @@ export default function SystemAdminDashboard() {
           {/* Main System Tabs */}
           {!activeBranch && (
             <div className="space-y-1">
-              {user.tenantId === 0 ? (
+              {isPlatformAdmin ? (
                 // Platform Admin Tabs (Tenant 0)
                 <>
                   <button onClick={() => { handleClearBranch(); setMainTab('tenants'); }}
@@ -1521,8 +1746,16 @@ export default function SystemAdminDashboard() {
                     <span className="text-orange-500 font-bold">{t('Grafana Dashboard')}</span>
                   </a>
                 </>
+              ) : (isFedAdmin && !activeTenant) ? (
+                // Federation Admin Top-Level Tab (Society Cards Grid)
+                <>
+                  <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
+                    className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
+                    <Building size={18} className="mr-3" />{t('Societies')}
+                  </button>
+                </>
               ) : (
-                // Society Admin Tabs (e.g. Tenant 1)
+                // Society Admin Tabs (e.g. Tenant 1, or FED_ADMIN drilled into a Society)
                 <>
                   <button onClick={() => { setActiveBranch(null); setMainTab('overview'); }}
                     className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'overview' && !activeBranch ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
@@ -1549,6 +1782,14 @@ export default function SystemAdminDashboard() {
                       </span>
                     )}
                   </button>
+                  {isFedAdmin && activeTenant && (
+                    <div className="pt-3 mt-3 border-t border-slate-800/80">
+                      <button onClick={handleClearTenant}
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-[13px] font-bold transition shadow-sm border border-slate-700 group">
+                        <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" /> {t('Back to Societies')}
+                      </button>
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -1614,7 +1855,7 @@ export default function SystemAdminDashboard() {
               <div className="truncate">
                 <p className="text-slate-200 text-sm font-semibold truncate leading-tight">{user.username}</p>
                 <p className="text-slate-500 text-[10px] uppercase tracking-wider truncate mt-0.5">
-                  {user?.role === 'AUDITOR' ? t('Internal Auditor') : (user?.tenantId === 0 ? t('SaaS Platform Admin') : t('Society Admin'))}
+                  {user?.role === 'AUDITOR' ? t('Internal Auditor') : (user?.role === 'FED_ADMIN' ? t('Federation Admin') : (user?.tenantId === 0 ? t('SaaS Platform Admin') : t('Society Admin')))}
                 </p>
               </div>
             </div>
@@ -1630,11 +1871,15 @@ export default function SystemAdminDashboard() {
       <main className={`flex-1 md:ml-64 flex flex-col ${mainTab === 'auditor_comments' ? 'h-screen' : 'min-h-screen'}`}>
         <header className="h-16 shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
           <div>
-            <h1 className="text-lg font-bold text-slate-800">{activeBranch ? t(activeBranch.branchName) : (user?.tenantId === 0 ? t('SaaS Administration Panel') : `${user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`)}</h1>
+            <h1 className="text-lg font-bold text-slate-800">
+              {activeBranch ? t(activeBranch.branchName) : (isPlatformAdmin ? t('SaaS Administration Panel') : (isFedAdmin && !activeTenant ? t('Federation Administration Panel') : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`))}
+            </h1>
             <p className="text-xs text-slate-400">
-              {user?.tenantId === 0
+              {isPlatformAdmin
                 ? t('Managing All Organizations')
-                : `${user?.organizationName || t('HMCS Bank')} · ${t('All')} ${branches.length} ${t('Branches')}`}
+                : (isFedAdmin && !activeTenant
+                  ? t('Select a Society to Manage')
+                  : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} · ${t('All')} ${branches.length} ${t('Branches')}`)}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -1645,7 +1890,7 @@ export default function SystemAdminDashboard() {
               <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
               <button onClick={() => setLanguage('ta')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'ta' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>தமிழ்</button>
             </div>
-            {user?.role !== 'AUDITOR' && (
+            {user?.role !== 'AUDITOR' && !isPlatformAdmin && (!isFedAdmin || activeTenant) && (
               <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> {`${branches.filter(b => b.status === 'ACTIVE').length} / ${branches.length} ${t('Branches')} ${t('Online')}`}
               </span>
@@ -1670,26 +1915,32 @@ export default function SystemAdminDashboard() {
         </header>
 
         <div className="flex-1 flex flex-col min-h-0 px-8 pt-8 pb-6">
-          {mainTab === 'tenants' && <TenantsTab />}
-          {mainTab === 'rates' && <GlobalSettings currentTab='rates' />}
-          {mainTab === 'account_types' && <GlobalSettings currentTab='account_types' />}
-          {mainTab === 'settings' && <GlobalSettings currentTab='settings' />}
-          {mainTab === 'auditor_comments' && <AuditorCommentsView />}
-          {mainTab === 'audit_logs' && <div className="p-8"><SystemSecurityLogsView /></div>}
-          {mainTab === 'overview' && (
-            activeBranch ? (
-              (activeTab === 'staff' || activeTab === 'config') ? (
-                <BranchDetail branch={activeBranch} allUsers={allUsers} onRefresh={fetchUsers} onBack={() => handleClearBranch()} innerTab={activeTab === 'staff' ? 'users' : 'config'} navigate={navigate} />
-              ) : (
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex-1 flex flex-col">
-                  <div className="flex-1 flex flex-col">
-                    <BranchDashboard key={activeBranch.branchId} overrideActiveTab={activeTab} hideSidebar={true} overrideRole="SENIOR_OFFICER" readOnly={true} />
-                  </div>
-                </div>
-              )
-            ) : (
-              <OverviewTab allUsers={allUsers} onSelectBranch={handleSelectBranch} branches={branches} onAddBranch={() => setShowAddBranch(true)} onDeleteBranch={handleDeleteBranch} activities={activities} user={user} />
-            )
+          {(isFedAdmin && !activeTenant) ? (
+            <FederationOverviewTab onSelectTenant={handleSelectTenant} />
+          ) : (
+            <>
+              {mainTab === 'tenants' && <TenantsTab />}
+              {mainTab === 'rates' && <GlobalSettings key={`rates-${effectiveTenantId || '0'}`} currentTab='rates' />}
+              {mainTab === 'account_types' && <GlobalSettings key={`types-${effectiveTenantId || '0'}`} currentTab='account_types' />}
+              {mainTab === 'settings' && <GlobalSettings key={`settings-${effectiveTenantId || '0'}`} currentTab='settings' />}
+              {mainTab === 'auditor_comments' && <AuditorCommentsView key={`audits-${effectiveTenantId || '0'}`} />}
+              {mainTab === 'audit_logs' && <div className="p-8"><SystemSecurityLogsView key={`seclogs-${effectiveTenantId || '0'}`} /></div>}
+              {mainTab === 'overview' && (
+                activeBranch ? (
+                  (activeTab === 'staff' || activeTab === 'config') ? (
+                    <BranchDetail branch={activeBranch} allUsers={allUsers} onRefresh={fetchUsers} onBack={() => handleClearBranch()} innerTab={activeTab === 'staff' ? 'users' : 'config'} navigate={navigate} />
+                  ) : (
+                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex-1 flex flex-col">
+                      <div className="flex-1 flex flex-col">
+                        <BranchDashboard key={`${effectiveTenantId || '0'}-${activeBranch.branchId}`} overrideActiveTab={activeTab} hideSidebar={true} overrideRole="SENIOR_OFFICER" readOnly={true} />
+                      </div>
+                    </div>
+                  )
+                ) : (
+                  <OverviewTab allUsers={allUsers} onSelectBranch={handleSelectBranch} branches={branches} onAddBranch={() => setShowAddBranch(true)} onDeleteBranch={handleDeleteBranch} activities={activities} user={user} effectiveTenantId={effectiveTenantId} />
+                )
+              )}
+            </>
           )}
         </div>
       {showAddBranch && (

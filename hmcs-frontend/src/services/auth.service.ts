@@ -9,10 +9,26 @@ axios.defaults.withCredentials = true;
 axios.defaults.xsrfCookieName = 'XSRF-TOKEN';
 axios.defaults.xsrfHeaderName = 'X-XSRF-TOKEN';
 
+export const getActiveTenantOverrideId = (): number | null => {
+  try {
+    const saved = sessionStorage.getItem('sa_activeTenant');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.organizationId !== undefined && parsed.organizationId !== null) {
+        return Number(parsed.organizationId);
+      }
+    }
+  } catch {
+    // ignore storage parse error
+  }
+  return null;
+};
+
 export const authHeader = (overrideTenantId?: number) => {
   const headers: Record<string, string> = {};
-  if (overrideTenantId !== undefined) {
-    headers['X-Tenant-ID'] = overrideTenantId.toString();
+  const effectiveTenantId = overrideTenantId !== undefined ? overrideTenantId : getActiveTenantOverrideId();
+  if (effectiveTenantId !== null && effectiveTenantId !== undefined) {
+    headers['X-Tenant-ID'] = effectiveTenantId.toString();
   }
   
   // Axios drops auto CSRF headers for cross-origin (even different ports on localhost)
@@ -24,9 +40,23 @@ export const authHeader = (overrideTenantId?: number) => {
   return headers;
 };
 
+// Automatically attach active society override header (for FED_ADMIN / PLATFORM_ADMIN drill-down)
+axios.interceptors.request.use((config) => {
+  const activeTenantId = getActiveTenantOverrideId();
+  const url = config.url || '';
+  const isAuthBootstrap = url.includes('/auth/login') || url.includes('/auth/verify-otp') || url.includes('/auth/setup-mfa') || url.includes('/auth/organizations');
+  if (activeTenantId !== null && !isAuthBootstrap && config.headers && !config.headers['X-Tenant-ID']) {
+    config.headers['X-Tenant-ID'] = activeTenantId.toString();
+  }
+  return config;
+});
+
 const clearTabAndAuthState = () => {
   localStorage.removeItem('user');
   localStorage.removeItem('hmcs_active_tab');
+  localStorage.removeItem('overrideBranchId');
+  sessionStorage.removeItem('sa_activeTenant');
+  sessionStorage.removeItem('sa_activeBranch');
 };
 
 // Add a global interceptor to handle expired tokens
@@ -66,6 +96,9 @@ export const login = async (username: string, password: string) => {
     delete userObj.token;
     localStorage.setItem('user', JSON.stringify(userObj));
     localStorage.removeItem('hmcs_active_tab');
+    localStorage.removeItem('overrideBranchId');
+    sessionStorage.removeItem('sa_activeTenant');
+    sessionStorage.removeItem('sa_activeBranch');
   }
   return response.data;
 };
@@ -83,6 +116,9 @@ export const verifyOtp = async (tempToken: string, otp: string) => {
     delete userObj.token;
     localStorage.setItem('user', JSON.stringify(userObj));
     localStorage.removeItem('hmcs_active_tab');
+    localStorage.removeItem('overrideBranchId');
+    sessionStorage.removeItem('sa_activeTenant');
+    sessionStorage.removeItem('sa_activeBranch');
   }
   return response.data;
 };
@@ -111,7 +147,7 @@ export const getCurrentUser = () => {
   if (userStr) {
     const user = JSON.parse(userStr);
     const overrideBranchId = localStorage.getItem('overrideBranchId');
-    if (overrideBranchId && (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR')) {
+    if (overrideBranchId && (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR' || user.role === 'FED_ADMIN' || user.role === 'PLATFORM_ADMIN')) {
       user.branchId = overrideBranchId.includes(':') ? parseInt(overrideBranchId.split(':').pop() || '1', 10) : parseInt(overrideBranchId, 10);
     } else if (typeof user.branchId === 'string' && user.branchId.includes(':')) {
       user.branchId = parseInt(user.branchId.split(':').pop() || '1', 10);
@@ -128,7 +164,7 @@ export const filterByBranch = (data: any[]) => {
   const overrideBranchId = localStorage.getItem('overrideBranchId');
   if (userStr && overrideBranchId) {
     const user = JSON.parse(userStr);
-    if (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR') {
+    if (user.role === 'ORGANIZATION_ADMIN' || user.role === 'AUDITOR' || user.role === 'FED_ADMIN' || user.role === 'PLATFORM_ADMIN') {
       const bId = parseInt(overrideBranchId, 10);
       return data.filter(item => {
         const itemBranchId = item.branchId !== undefined ? item.branchId : item.registeredBranchId;

@@ -171,8 +171,11 @@ public class UserController {
     // GET /api/v1/auth/users/roles - Fetch all roles from DB dynamically
     @GetMapping("/roles")
     public ResponseEntity<List<java.util.Map<String, Object>>> getAllRoles() {
+        Integer currentTenantId = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
+        boolean isRootTenant = currentTenantId == null || currentTenantId == 0;
         List<java.util.Map<String, Object>> roles = roleRepository.findAll().stream()
             .filter(r -> !r.getRoleName().equalsIgnoreCase("SYSTEM_ADMIN")) // exclude super-admin from assignment
+            .filter(r -> isRootTenant || (!r.getRoleName().equalsIgnoreCase("PLATFORM_ADMIN") && !r.getRoleName().equalsIgnoreCase("FED_ADMIN")))
             .map(r -> {
                 java.util.Map<String, Object> map = new java.util.LinkedHashMap<>();
                 map.put("roleId", r.getRoleId());

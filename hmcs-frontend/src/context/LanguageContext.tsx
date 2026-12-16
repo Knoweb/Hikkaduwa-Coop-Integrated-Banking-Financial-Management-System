@@ -408,6 +408,18 @@ const translations: Translations = {
   'Back': { en: 'Back', si: 'ආපසු' },
   'Society Admin': { en: 'Society Admin', si: 'සමිති පරිපාලක' },
   'Branches': { en: 'Branches', si: 'ශාඛා' },
+  'Total Societies': { en: 'Total Societies', si: 'මුළු සමිති ගණන' },
+  'Active Societies': { en: 'Active Societies', si: 'සක්‍රිය සමිති' },
+  'Cooperative Societies': { en: 'Cooperative Societies', si: 'සමුපකාර සමිති' },
+  'Cooperative Societies Network - Click to Manage': { en: 'Cooperative Societies Network - Click to Manage', si: 'සමුපකාර සමිති ජාලය - කළමනාකරණයට ක්ලික් කරන්න' },
+  'Loading societies...': { en: 'Loading societies...', si: 'සමිති පූරණය වෙමින් පවතී...' },
+  'No societies found.': { en: 'No societies found.', si: 'සමිති හමු නොවීය.' },
+  'Federation Admin': { en: 'Federation Admin', si: 'සම්මේලන පරිපාලක' },
+  'Federation Administration Panel': { en: 'Federation Administration Panel', si: 'සම්මේලන පරිපාලන පුවරුව' },
+  'All Cooperative Societies': { en: 'All Cooperative Societies', si: 'සියලුම සමුපකාර සමිති' },
+  'Select a Society to Manage': { en: 'Select a Society to Manage', si: 'කළමනාකරණය සඳහා සමිතියක් තෝරන්න' },
+  'Back to Societies': { en: 'Back to Societies', si: 'සමිති වෙත ආපසු' },
+  'Societies': { en: 'Societies', si: 'සමිති' },
 };
 
 
@@ -1307,7 +1319,20 @@ const tamilDict: Record<string, string> = {
   "+ මාසික පොලිය (ඇස්ත.)": "+ மாதாந்திர வட்டி (மதிப்பீடு) (+ Monthly Interest (Est.))",
   "= මාසික වාරිකය": "= மாதாந்திர தவணை (= Monthly Installment)",
   "සූත්‍රය: පොලිය = (මූලික මුදල × දින ගණන × අනුපාතය%) ÷ 36,500": "சூத்திரம்: வட்டி = (அசல் × நாட்கள் × வீதம்%) ÷ 36,500",
-  "රු.": "ரூ. (Rs.)"
+  "රු.": "ரூ. (Rs.)",
+  "Total Societies": "மொத்த சங்கங்கள் (Total Societies)",
+  "Active Societies": "செயலில் உள்ள சங்கங்கள் (Active Societies)",
+  "Cooperative Societies": "கூட்டுறவு சங்கங்கள் (Cooperative Societies)",
+  "Cooperative Societies Network - Click to Manage": "கூட்டுறவு சங்க வலையமைப்பு - நிர்வகிக்க கிளிக் செய்க",
+  "Loading societies...": "சங்கங்கள் ஏற்றப்படுகின்றன...",
+  "No societies found.": "சங்கங்கள் எதுவும் கிடைக்கவில்லை.",
+  "Federation Admin": "சம்மேளன நிர்வாகி (Federation Admin)",
+  "Federation Administration Panel": "சம்மேளன நிர்வாகப் பலகம்",
+  "All Cooperative Societies": "அனைத்து கூட்டுறவு சங்கங்களும்",
+  "Select a Society to Manage": "நிர்வகிக்க ஒரு சங்கத்தைத் தேர்ந்தெடுக்கவும்",
+  "Back to Societies": "சங்கங்களுக்குத் திரும்பு",
+  "Societies": "சங்கங்கள் (Societies)",
+  "Society Admin": "சங்க நிர்வாகி (Society Admin)"
 };
 
 interface LanguageContextType {
