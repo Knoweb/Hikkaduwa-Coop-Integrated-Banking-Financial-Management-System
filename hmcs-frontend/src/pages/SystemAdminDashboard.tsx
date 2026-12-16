@@ -69,12 +69,23 @@ const BRANCH_GLOWS = [
 
 import axios from 'axios';
 
-// ── Tenant Insights View ────────────────────────────────────────────────────────
-function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number, tenantName: string, onBack: () => void }) {
-  const [branches, setBranches] = useState<any[]>([]);
-  const [users, setUsers] = useState<any[]>([]);
+// ── Reusable Society Users Panel (LOAN_COMMITTEE, ORGANIZATION_ADMIN, AUDITOR) ──
+function SocietyUsersPanel({
+  tenantId,
+  tenantName,
+  users,
+  loading = false,
+  onRefresh,
+  title = 'Users',
+}: {
+  tenantId: number;
+  tenantName: string;
+  users: any[];
+  loading?: boolean;
+  onRefresh: () => void;
+  title?: string;
+}) {
   const [roles, setRoles] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
   const [showAddUser, setShowAddUser] = useState(false);
   const [showEditUser, setShowEditUser] = useState(false);
   const [showAddPassword, setShowAddPassword] = useState(false);
@@ -83,26 +94,22 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
   const [userForm, setUserForm] = useState({ fullName: '', username: '', password: '', role: '', branchId: '', email: '', mfaType: 'NONE' });
   const [editUserForm, setEditUserForm] = useState({ fullName: '', username: '', role: '', status: '', password: '', email: '', mfaType: 'NONE' });
   const [error, setError] = useState('');
-  const [qrModal, setQrModal] = useState<{show: boolean, username: string, secret: string}>({show: false, username: '', secret: ''});
+  const [qrModal, setQrModal] = useState<{ show: boolean; username: string; secret: string }>({ show: false, username: '', secret: '' });
 
   useEffect(() => {
-    fetchInsights();
+    AuthService.getRoles()
+      .then(fetchedRoles => setRoles(Array.isArray(fetchedRoles) ? fetchedRoles : []))
+      .catch(e => console.error('Failed to fetch roles', e));
   }, [tenantId]);
 
-  const fetchInsights = async () => {
-    setLoading(true);
-    try {
-      const fetchedBranches = await BranchService.getBranches(tenantId);
-      const fetchedUsers = await AuthService.getUsers(tenantId);
-      const fetchedRoles = await AuthService.getRoles();
-      setBranches(fetchedBranches);
-      setUsers(fetchedUsers);
-      setRoles(fetchedRoles);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
+  const extractErr = (err: any, fallback: string) => {
+    const respData = err.response?.data;
+    if (typeof respData === 'string') return respData;
+    if (respData && typeof respData === 'object') {
+      const vals = Object.values(respData);
+      return vals.length > 0 ? String(vals[0]) : JSON.stringify(respData);
     }
+    return fallback;
   };
 
   const handleAddUser = async (e: React.FormEvent) => {
@@ -114,38 +121,26 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
         username: userForm.username,
         password: userForm.password,
         role: userForm.role,
-        branchId: parseInt(userForm.branchId, 10),
+        branchId: userForm.branchId ? parseInt(userForm.branchId, 10) : (undefined as any),
         status: 'ACTIVE',
         email: userForm.email,
         mfaType: userForm.mfaType
       }, tenantId);
       setShowAddUser(false);
       setUserForm({ fullName: '', username: '', password: '', role: '', branchId: '', email: '', mfaType: 'NONE' });
-      fetchInsights();
+      onRefresh();
       if (createdUser.totpSecret) {
-         setQrModal({ show: true, username: createdUser.username, secret: createdUser.totpSecret });
+        setQrModal({ show: true, username: createdUser.username, secret: createdUser.totpSecret });
       } else {
-         Swal.fire({
-           title: 'Success!',
-           text: 'User added successfully!',
-           icon: 'success',
-           confirmButtonColor: '#2563eb'
-         });
+        Swal.fire({ title: 'Success!', text: 'User added successfully!', icon: 'success', confirmButtonColor: '#2563eb' });
       }
     } catch (err: any) {
-      const respData = err.response?.data;
-        if (typeof respData === 'string') {
-          setError(respData);
-        } else if (respData && typeof respData === 'object') {
-          const vals = Object.values(respData);
-          setError(vals.length > 0 ? String(vals[0]) : JSON.stringify(respData));
-        } else {
-          setError('Failed to add user');
-        }
+      setError(extractErr(err, 'Failed to add user'));
     }
   };
 
   const handleEditClick = (user: any) => {
+    setError('');
     setSelectedUser(user);
     setEditUserForm({
       fullName: user.fullName,
@@ -174,27 +169,14 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
         mfaType: editUserForm.mfaType
       }, tenantId);
       setShowEditUser(false);
-      fetchInsights();
+      onRefresh();
       if (updatedUser.totpSecret) {
-         setQrModal({ show: true, username: updatedUser.username, secret: updatedUser.totpSecret });
+        setQrModal({ show: true, username: updatedUser.username, secret: updatedUser.totpSecret });
       } else {
-        Swal.fire({
-          title: 'Success!',
-          text: 'User updated successfully!',
-          icon: 'success',
-          confirmButtonColor: '#2563eb'
-        });
+        Swal.fire({ title: 'Success!', text: 'User updated successfully!', icon: 'success', confirmButtonColor: '#2563eb' });
       }
     } catch (err: any) {
-      const respData = err.response?.data;
-        if (typeof respData === 'string') {
-          setError(respData);
-        } else if (respData && typeof respData === 'object') {
-          const vals = Object.values(respData);
-          setError(vals.length > 0 ? String(vals[0]) : JSON.stringify(respData));
-        } else {
-          setError('Failed to update user');
-        }
+      setError(extractErr(err, 'Failed to update user'));
     }
   };
 
@@ -213,23 +195,259 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
     try {
       await AuthService.deleteUser(selectedUser.userId, tenantId);
       setShowEditUser(false);
-      fetchInsights();
-      Swal.fire({
-        title: 'Deleted!',
-        text: 'User has been deleted.',
-        icon: 'success',
-        confirmButtonColor: '#2563eb'
-      });
+      onRefresh();
+      Swal.fire({ title: 'Deleted!', text: 'User has been deleted.', icon: 'success', confirmButtonColor: '#2563eb' });
     } catch (err: any) {
-      const respData = err.response?.data;
-        if (typeof respData === 'string') {
-          setError(respData);
-        } else if (respData && typeof respData === 'object') {
-          const vals = Object.values(respData);
-          setError(vals.length > 0 ? String(vals[0]) : JSON.stringify(respData));
-        } else {
-          setError('Failed to delete user');
-        }
+      setError(extractErr(err, 'Failed to delete user'));
+    }
+  };
+
+  const societyUsers = users.filter(u => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(u.role));
+  const isAuditor = AuthService.getCurrentUser()?.role === 'AUDITOR';
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="font-bold text-slate-800 flex items-center gap-2">
+          <Users size={18} className="text-blue-600" />
+          {title}
+        </h3>
+        {!isAuditor && (
+          <button onClick={() => { setError(''); setShowAddUser(true); }} className="text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg flex items-center gap-1 transition">
+            <Plus size={14} /> Add User
+          </button>
+        )}
+      </div>
+
+      {loading ? <p className="text-slate-500 text-sm">Loading users...</p> : (
+        <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+          {societyUsers.length === 0 && <p className="text-slate-400 text-sm italic">No users found.</p>}
+          {societyUsers.map(u => (
+            <div key={u.userId} onClick={() => { if (!isAuditor) handleEditClick(u); }} className={`flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 transition ${!isAuditor ? 'cursor-pointer hover:border-blue-300' : ''}`}>
+              <div className="flex items-center gap-3">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${ROLE_AVATARS[u.role] || 'bg-slate-200 text-slate-600'}`}>
+                  {(u.fullName || u.username || 'U').charAt(0)}
+                </div>
+                <div>
+                  <p className="font-bold text-slate-700 text-sm">{u.fullName}</p>
+                  <p className="text-xs font-mono text-slate-400">{u.username}</p>
+                </div>
+              </div>
+              <div className="text-right flex flex-col items-end gap-1">
+                <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${ROLE_COLORS[u.role] || 'bg-slate-100 text-slate-600'}`}>
+                  {u.role.replace(/_/g, ' ')}
+                </span>
+                <span className="text-[10px] text-slate-400 font-medium truncate max-w-[140px]">
+                  Head Office / All Branches
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {showAddUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-slate-800">Add User to {tenantName}</h3>
+              <button onClick={() => setShowAddUser(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={20} />
+              </button>
+            </div>
+            {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
+            <form onSubmit={handleAddUser} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name (Letters & Spaces Only)</label>
+                <input type="text" value={userForm.fullName} onChange={e => setUserForm({ ...userForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required pattern="^[a-zA-Z.\s]{3,100}$" title="Use letters, dots, and spaces only" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Username</label>
+                  <input type="text" autoComplete="off" value={userForm.username} onChange={e => setUserForm({ ...userForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Password</label>
+                  <div className="relative">
+                    <input type={showAddPassword ? 'text' : 'password'} autoComplete="new-password" value={userForm.password} onChange={e => setUserForm({ ...userForm, password: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
+                    <button type="button" onClick={() => setShowAddPassword(!showAddPassword)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
+                      {showAddPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Role</label>
+                  <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
+                    <option value="">Select Role</option>
+                    {roles.filter(r => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(r.roleName)).map(r => (
+                      <option key={r.roleId} value={r.roleName}>{r.roleName.replace(/_/g, ' ')}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Email Address</label>
+                  <input type="email" value={userForm.email} onChange={e => setUserForm({ ...userForm, email: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" placeholder="Optional" />
+                </div>
+              </div>
+              <div className="flex items-center gap-3 pt-1">
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="sr-only peer"
+                    checked={userForm.mfaType !== 'NONE'}
+                    onChange={e => setUserForm({ ...userForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE' })}
+                  />
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                </label>
+                <div>
+                  <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
+                  <p className="text-[10px] text-slate-500">If disabled, the user can log in with just their password.</p>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                <button type="button" onClick={() => setShowAddUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
+                <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Add User</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showEditUser && selectedUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                <Edit size={18} className="text-blue-600" />
+                Edit User
+              </h3>
+              <button onClick={() => setShowEditUser(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={20} />
+              </button>
+            </div>
+            {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
+            <form onSubmit={handleUpdateUser} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name</label>
+                <input type="text" value={editUserForm.fullName} onChange={e => setEditUserForm({ ...editUserForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Username</label>
+                  <input type="text" value={editUserForm.username} onChange={e => setEditUserForm({ ...editUserForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50" readOnly />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">New Password</label>
+                  <div className="relative">
+                    <input type={showEditPassword ? 'text' : 'password'} value={editUserForm.password} onChange={e => setEditUserForm({ ...editUserForm, password: e.target.value })} placeholder="Leave blank to keep current" className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
+                    <button type="button" onClick={() => setShowEditPassword(!showEditPassword)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
+                      {showEditPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Status</label>
+                  <select value={editUserForm.status} onChange={e => setEditUserForm({ ...editUserForm, status: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                    <option value="SUSPENDED">SUSPENDED</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Role</label>
+                  <select value={editUserForm.role} onChange={e => setEditUserForm({ ...editUserForm, role: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
+                    {roles.filter(r => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(r.roleName)).map(r => (
+                      <option key={r.roleId} value={r.roleName}>{r.roleName.replace(/_/g, ' ')}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Email Address</label>
+                <input type="email" value={editUserForm.email} onChange={e => setEditUserForm({ ...editUserForm, email: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" placeholder="Optional" />
+              </div>
+              <div className="flex items-center gap-3 pt-1">
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="sr-only peer"
+                    checked={editUserForm.mfaType !== 'NONE'}
+                    onChange={e => setEditUserForm({ ...editUserForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE' })}
+                  />
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                </label>
+                <div>
+                  <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
+                  <p className="text-[10px] text-slate-500">If disabled, the user can log in with just their password.</p>
+                </div>
+              </div>
+
+              <div className="flex justify-between items-center pt-4 border-t border-slate-100">
+                <button type="button" onClick={handleDeleteUser} className="px-3 py-2 text-red-500 hover:bg-red-50 font-semibold rounded-xl transition flex items-center gap-1">
+                  <Trash2 size={16} /> Delete
+                </button>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => setShowEditUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
+                  <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Save</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {qrModal.show && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 w-full max-w-sm text-center">
+            <div className="mb-4 text-center">
+              <h3 className="font-bold text-slate-800 text-lg">Google Authenticator Setup</h3>
+              <p className="text-slate-500 text-sm mt-1">Scan this QR Code using the Google Authenticator app for user <strong>{qrModal.username}</strong>.</p>
+            </div>
+            <div className="flex justify-center p-4 bg-white border border-slate-100 rounded-xl inline-block mx-auto mb-4 shadow-sm">
+              <QRCodeSVG value={`otpauth://totp/HMCS:${qrModal.username}?secret=${qrModal.secret}&issuer=HMCS`} size={200} />
+            </div>
+            <div className="bg-slate-50 p-3 rounded-lg border border-slate-100 mb-6 text-left">
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Manual Entry Secret</p>
+              <p className="font-mono text-sm text-slate-800 select-all">{qrModal.secret}</p>
+            </div>
+            <button onClick={() => setQrModal({ show: false, username: '', secret: '' })} className="w-full px-4 py-3 bg-indigo-600 text-white font-bold rounded-xl transition hover:bg-indigo-700">
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Tenant Insights View ────────────────────────────────────────────────────────
+function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number, tenantName: string, onBack: () => void }) {
+  const [branches, setBranches] = useState<any[]>([]);
+  const [users, setUsers] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetchInsights();
+  }, [tenantId]);
+
+  const fetchInsights = async () => {
+    setLoading(true);
+    try {
+      const [fetchedBranches, fetchedUsers] = await Promise.all([
+        BranchService.getBranches(tenantId),
+        AuthService.getUsers(tenantId),
+      ]);
+      setBranches(fetchedBranches);
+      setUsers(fetchedUsers);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -271,250 +489,14 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
         </div>
 
         {/* Users */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <Users size={18} className="text-blue-600" />
-              Users
-            </h3>
-            {AuthService.getCurrentUser()?.role !== 'AUDITOR' && (
-              <button onClick={() => setShowAddUser(true)} className="text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg flex items-center gap-1 transition">
-                <Plus size={14} /> Add User
-              </button>
-            )}
-          </div>
-          {loading ? <p className="text-slate-500 text-sm">Loading users...</p> : (
-            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
-              {users.filter(u => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(u.role)).length === 0 && <p className="text-slate-400 text-sm italic">No users found.</p>}
-              {users.filter(u => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(u.role)).map(u => (
-                <div key={u.userId} onClick={() => { if(AuthService.getCurrentUser()?.role !== 'AUDITOR') handleEditClick(u); }} className={`flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 transition ${AuthService.getCurrentUser()?.role !== 'AUDITOR' ? 'cursor-pointer hover:border-blue-300' : ''}`}>
-                  <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${ROLE_AVATARS[u.role] || 'bg-slate-200 text-slate-600'}`}>
-                      {u.fullName.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-700 text-sm">{u.fullName}</p>
-                      <p className="text-xs font-mono text-slate-400">{u.username}</p>
-                    </div>
-                  </div>
-                  <div className="text-right flex flex-col items-end gap-1">
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${ROLE_COLORS[u.role] || 'bg-slate-100 text-slate-600'}`}>
-                      {u.role.replace(/_/g, ' ')}
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">
-                      Head Office / All Branches
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* QR Modal for Branch Staff */}
-          {qrModal.show && (
-            <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-              <div className="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 w-full max-w-sm text-center transform transition-all animate-in fade-in zoom-in-95 duration-200">
-                <div className="mb-4 text-center">
-                  <h3 className="font-bold text-slate-800 text-lg">Google Authenticator Setup</h3>
-                  <p className="text-slate-500 text-sm mt-1">Scan this QR Code using the Google Authenticator app for user <strong>{qrModal.username}</strong>.</p>
-                </div>
-                <div className="flex justify-center p-4 bg-white border border-slate-100 rounded-xl inline-block mx-auto mb-4 shadow-sm">
-                  <QRCodeSVG value={`otpauth://totp/HMCS:${qrModal.username}?secret=${qrModal.secret}&issuer=HMCS`} size={200} />
-                </div>
-                <div className="bg-slate-50 p-3 rounded-lg border border-slate-100 mb-6 text-left">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Manual Entry Secret</p>
-                  <p className="font-mono text-sm text-slate-800 select-all">{qrModal.secret}</p>
-                </div>
-                <button onClick={() => setQrModal({show: false, username: '', secret: ''})} className="w-full px-4 py-3 bg-slate-900 text-white font-bold rounded-xl transition hover:bg-slate-800">
-                  Done
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+        <SocietyUsersPanel
+          tenantId={tenantId}
+          tenantName={tenantName}
+          users={users}
+          loading={loading}
+          onRefresh={fetchInsights}
+        />
       </div>
-
-      {/* Add User Modal */}
-      {showAddUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-slate-800">Add User to {tenantName}</h3>
-              <button onClick={() => setShowAddUser(false)} className="text-slate-400 hover:text-slate-600">
-                <X size={20} />
-              </button>
-            </div>
-            {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
-            <form onSubmit={handleAddUser} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name</label>
-                <input type="text" value={userForm.fullName} onChange={e => setUserForm({...userForm, fullName: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Username</label>
-                  <input type="text" value={userForm.username} onChange={e => setUserForm({...userForm, username: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Password</label>
-                  <div className="relative">
-                    <input type={showAddPassword ? "text" : "password"} value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
-                    <button type="button" onClick={() => setShowAddPassword(!showAddPassword)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
-                      {showAddPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Role</label>
-                  <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
-                    <option value="">Select Role</option>
-                    {roles.filter(r => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(r.roleName)).map(r => (
-                      <option key={r.roleId} value={r.roleName}>{r.roleName.replace(/_/g, ' ')}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Email Address</label>
-                  <input type="email" value={userForm.email} onChange={e => setUserForm({...userForm, email: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" placeholder="Optional" />
-                </div>
-                <div className="flex flex-col gap-3 mt-6">
-                  <div className="flex items-center gap-3">
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input 
-                        type="checkbox" 
-                        className="sr-only peer" 
-                        checked={userForm.mfaType !== 'NONE'}
-                        onChange={e => setUserForm({...userForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE'})}
-                      />
-                      <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                    </label>
-                    <div>
-                      <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
-                      <p className="text-[10px] text-slate-500">If disabled, the user can log in with just their password.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                <button type="button" onClick={() => setShowAddUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Add User</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Edit User Modal */}
-      {showEditUser && selectedUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                <Edit size={18} className="text-blue-600" />
-                Edit User
-              </h3>
-              <button onClick={() => setShowEditUser(false)} className="text-slate-400 hover:text-slate-600">
-                <X size={20} />
-              </button>
-            </div>
-            {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
-            <form onSubmit={handleUpdateUser} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name</label>
-                <input type="text" value={editUserForm.fullName} onChange={e => setEditUserForm({...editUserForm, fullName: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Username</label>
-                  <input type="text" value={editUserForm.username} onChange={e => setEditUserForm({...editUserForm, username: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50" readOnly />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">New Password</label>
-                  <div className="relative">
-                    <input type={showEditPassword ? "text" : "password"} value={editUserForm.password} onChange={e => setEditUserForm({...editUserForm, password: e.target.value})} placeholder="Leave blank to keep current" className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
-                    <button type="button" onClick={() => setShowEditPassword(!showEditPassword)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
-                      {showEditPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Status</label>
-                  <select value={editUserForm.status} onChange={e => setEditUserForm({...editUserForm, status: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
-                    <option value="ACTIVE">ACTIVE</option>
-                    <option value="INACTIVE">INACTIVE</option>
-                    <option value="SUSPENDED">SUSPENDED</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Role</label>
-                  <select value={editUserForm.role} onChange={e => setEditUserForm({...editUserForm, role: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
-                    {roles.filter(r => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(r.roleName)).map(r => (
-                      <option key={r.roleId} value={r.roleName}>{r.roleName.replace(/_/g, ' ')}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Email Address</label>
-                  <input type="email" value={editUserForm.email} onChange={e => setEditUserForm({...editUserForm, email: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" placeholder="Optional" />
-                </div>
-                <div className="flex flex-col gap-3 mt-6">
-                  <div className="flex items-center gap-3">
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input 
-                        type="checkbox" 
-                        className="sr-only peer" 
-                        checked={editUserForm.mfaType !== 'NONE'}
-                        onChange={e => setEditUserForm({...editUserForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE'})}
-                      />
-                      <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                    </label>
-                    <div>
-                      <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
-                      <p className="text-[10px] text-slate-500">If disabled, the user can log in with just their password.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-between items-center pt-4 border-t border-slate-100">
-                <button type="button" onClick={handleDeleteUser} className="px-3 py-2 text-red-500 hover:bg-red-50 font-semibold rounded-xl transition flex items-center gap-1">
-                  <Trash2 size={16} /> Delete
-                </button>
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => setShowEditUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
-                  <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Save</button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-      {/* QR Code Modal for TOTP Setup */}
-      {qrModal.show && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 w-full max-w-sm text-center">
-            <div className="mb-4 text-center">
-              <h3 className="font-bold text-slate-800 text-lg">Google Authenticator Setup</h3>
-              <p className="text-slate-500 text-sm mt-1">Scan this QR Code using the Google Authenticator app for user <strong>{qrModal.username}</strong>.</p>
-            </div>
-            <div className="flex justify-center p-4 bg-white border border-slate-100 rounded-xl inline-block mx-auto mb-4 shadow-sm">
-              <QRCodeSVG value={`otpauth://totp/HMCS:${qrModal.username}?secret=${qrModal.secret}&issuer=HMCS`} size={200} />
-            </div>
-            <div className="bg-slate-50 p-3 rounded-lg border border-slate-100 mb-6 text-left">
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Manual Entry Secret</p>
-              <p className="font-mono text-sm text-slate-800 select-all">{qrModal.secret}</p>
-            </div>
-            <button onClick={() => setQrModal({show: false, username: '', secret: ''})} className="w-full px-4 py-3 bg-indigo-600 text-white font-bold rounded-xl transition hover:bg-indigo-700">
-              Done
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -524,6 +506,7 @@ function TenantsTab() {
   const { t } = useLanguage();
   const [tenants, setTenants] = useState<any[]>([]);
   const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
+  const [fedAdmins, setFedAdmins] = useState<AuthService.UserDTO[]>([]);
   const [selectedFederation, setSelectedFederation] = useState<AuthService.FederationDTO | null>(null);
   const [loading, setLoading] = useState(false);
   const [viewTenantId, setViewTenantId] = useState<number | null>(null);
@@ -573,9 +556,19 @@ function TenantsTab() {
     }
   };
 
+  const fetchFedAdmins = async () => {
+    try {
+      const users = await AuthService.getUsers(0);
+      setFedAdmins((Array.isArray(users) ? users : []).filter(u => u.role === 'FED_ADMIN'));
+    } catch (e) {
+      console.error('Failed to fetch federation admins', e);
+    }
+  };
+
   useEffect(() => {
     fetchFederations();
     fetchTenants();
+    fetchFedAdmins();
   }, []);
 
   const handleAddTenant = async (e: React.FormEvent) => {
@@ -643,6 +636,39 @@ function TenantsTab() {
     } catch (err) {
       console.error('Error reassigning federation', err);
       Swal.fire('Error', 'Failed to update federation assignment', 'error');
+    }
+  };
+
+  const toggleFedAdminStatus = async (admin: AuthService.UserDTO) => {
+    if (!admin.userId) return;
+    try {
+      const nextStatus = admin.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
+      await AuthService.updateUser(admin.userId, { ...admin, password: '', status: nextStatus }, 0);
+      fetchFedAdmins();
+    } catch (err) {
+      console.error('Error updating federation admin status', err);
+      Swal.fire('Error', 'Failed to update admin status', 'error');
+    }
+  };
+
+  const handleDeleteFedAdmin = async (admin: AuthService.UserDTO) => {
+    if (!admin.userId) return;
+    const confirm = await Swal.fire({
+      title: 'Delete Federation Admin?',
+      text: `${admin.fullName} (@${admin.username}) will be removed.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626',
+      confirmButtonText: 'Delete',
+    });
+    if (!confirm.isConfirmed) return;
+    try {
+      await AuthService.deleteUser(admin.userId, 0);
+      fetchFedAdmins();
+      Swal.fire('Deleted', 'Federation Admin removed.', 'success');
+    } catch (err) {
+      console.error('Error deleting federation admin', err);
+      Swal.fire('Error', 'Failed to delete Federation Admin', 'error');
     }
   };
 
@@ -762,6 +788,7 @@ function TenantsTab() {
                 }, 0);
                 setShowAddFedAdmin(false);
                 setFedForm({ fullName: '', username: '', password: '', email: '', federationId: '' });
+                fetchFedAdmins();
                 Swal.fire('Success', 'Federation Admin created successfully!', 'success');
               } catch (err: any) {
                 const data = err?.response?.data;
@@ -874,6 +901,7 @@ function TenantsTab() {
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation Name</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Code</th>
+                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation Admins</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Societies</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
@@ -881,18 +909,32 @@ function TenantsTab() {
             </thead>
             <tbody className="text-sm">
               {loading && federations.length === 0 ? (
-                <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading federations...</td></tr>
+                <tr><td colSpan={7} className="py-8 text-center text-slate-500">Loading federations...</td></tr>
               ) : federations.length === 0 ? (
-                <tr><td colSpan={6} className="py-8 text-center text-slate-500">No federations found.</td></tr>
+                <tr><td colSpan={7} className="py-8 text-center text-slate-500">No federations found.</td></tr>
               ) : (
                 federations.map(fed => {
                   const societyCount = tenants.filter(org => org.federationId === fed.federationId).length || Number(fed.organizationCount || 0);
+                  const adminsForFed = fedAdmins.filter(a => a.federationId === fed.federationId);
                   return (
                     <tr key={fed.federationId} className="border-b border-slate-50 hover:bg-slate-50/50">
                       <td className="py-4 px-6 font-semibold text-slate-400">#{fed.federationId}</td>
                       <td className="py-4 px-6 font-bold text-slate-800">{fed.name}</td>
                       <td className="py-4 px-6">
                         <span className="font-mono text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md text-xs font-semibold">{fed.code}</span>
+                      </td>
+                      <td className="py-4 px-6">
+                        {adminsForFed.length === 0 ? (
+                          <span className="text-xs text-slate-400 italic">None</span>
+                        ) : (
+                          <div className="flex flex-wrap gap-1.5">
+                            {adminsForFed.map(a => (
+                              <span key={a.userId || a.username} className={`px-2 py-0.5 rounded-md text-xs font-semibold ${a.status === 'ACTIVE' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-slate-100 text-slate-500 line-through'}`}>
+                                {a.username}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </td>
                       <td className="py-4 px-6">
                         <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">{societyCount} Societies</span>
@@ -918,7 +960,64 @@ function TenantsTab() {
           </table>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="space-y-6">
+          {/* Federation Admins Section for Selected Federation */}
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div className="px-6 py-3.5 bg-purple-50/50 border-b border-purple-100 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Users size={16} className="text-purple-600" />
+                <h3 className="text-sm font-bold text-slate-800">
+                  Federation Administrators ({fedAdmins.filter(a => a.federationId === selectedFederation.federationId).length})
+                </h3>
+              </div>
+              <span className="text-xs text-slate-500">{selectedFederation.name}</span>
+            </div>
+            {fedAdmins.filter(a => a.federationId === selectedFederation.federationId).length === 0 ? (
+              <div className="px-6 py-4 text-xs text-slate-500">
+                No Federation Admins assigned to {selectedFederation.name} yet. Click <span className="font-semibold text-purple-700">Add Federation Admin</span> above to create one.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {fedAdmins
+                  .filter(a => a.federationId === selectedFederation.federationId)
+                  .map(admin => (
+                    <div key={admin.userId || admin.username} className="px-6 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/60">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs flex items-center justify-center">
+                          {(admin.fullName || admin.username || 'F').charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-sm text-slate-800">{admin.fullName}</span>
+                            <span className="font-mono text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md font-semibold">@{admin.username}</span>
+                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${admin.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                              {admin.status}
+                            </span>
+                          </div>
+                          {admin.email && <p className="text-xs text-slate-400">{admin.email}</p>}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => toggleFedAdminStatus(admin)}
+                          className={`text-xs font-bold px-3 py-1 rounded-lg border transition ${admin.status === 'ACTIVE' ? 'border-amber-200 text-amber-700 hover:bg-amber-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}
+                        >
+                          {admin.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                        </button>
+                        <button
+                          onClick={() => handleDeleteFedAdmin(admin)}
+                          className="text-xs font-bold px-3 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-100">
@@ -972,6 +1071,7 @@ function TenantsTab() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -1220,7 +1320,7 @@ function FederationOverviewTab({
 }
 
 // ── Overview Tab ──────────────────────────────────────────────────────────────
-function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activities, user, effectiveTenantId }: {
+function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activities, user, effectiveTenantId, tenantName, onRefreshUsers }: {
   allUsers: AuthService.UserDTO[];
   onSelectBranch: (b: BranchService.BranchDTO) => void;
   branches: BranchService.BranchDTO[];
@@ -1229,6 +1329,8 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
   activities: any[];
   user: any;
   effectiveTenantId?: number | null;
+  tenantName?: string;
+  onRefreshUsers?: () => void;
 }) {
   const { t } = useLanguage();
   const [schedulerStatus, setSchedulerStatus] = useState<Record<string, AccountService.SchedulerLog> | null>(null);
@@ -1384,6 +1486,17 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
           )}
         </div>
       </div>
+
+      {/* Society-Wide Users (Organization Admin, Loan Committee, Auditor) */}
+      {resolvedTenantId && resolvedTenantId !== 0 && onRefreshUsers && (
+        <SocietyUsersPanel
+          tenantId={resolvedTenantId}
+          tenantName={tenantName || user?.organizationName || 'Society'}
+          users={allUsers}
+          onRefresh={onRefreshUsers}
+          title={t('Society Users (Head Office / All Branches)')}
+        />
+      )}
 
       {/* Activity Log */}
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
@@ -2348,7 +2461,7 @@ export default function SystemAdminDashboard() {
                     </div>
                   )
                 ) : (
-                  <OverviewTab allUsers={allUsers} onSelectBranch={handleSelectBranch} branches={branches} onAddBranch={() => setShowAddBranch(true)} onDeleteBranch={handleDeleteBranch} activities={activities} user={user} effectiveTenantId={effectiveTenantId} />
+                  <OverviewTab allUsers={allUsers} onSelectBranch={handleSelectBranch} branches={branches} onAddBranch={() => setShowAddBranch(true)} onDeleteBranch={handleDeleteBranch} activities={activities} user={user} effectiveTenantId={effectiveTenantId} tenantName={activeTenant?.name || user?.organizationName} onRefreshUsers={fetchUsers} />
                 )
               )}
             </>
