@@ -1,0 +1,17 @@
+# Async PostgreSQL Streaming Replication override for Primary (SG) & DR Standby (BLR).
+# Safety guarantees:
+# - synchronous_commit=local: Primary commits locally and never blocks if DR is offline/destroyed.
+# - max_slot_wal_keep_size=2048MB: Bounds WAL retention so Primary disk never fills up if DR disappears.
+services:
+  postgres:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: >
+      postgres
+      -c wal_level=replica
+      -c max_wal_senders=5
+      -c max_replication_slots=5
+      -c wal_keep_size=1024MB
+      -c max_slot_wal_keep_size=2048MB
+      -c synchronous_commit=local
+      -c hot_standby=on
