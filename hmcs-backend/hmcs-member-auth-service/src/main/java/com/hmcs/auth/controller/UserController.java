@@ -85,6 +85,10 @@ public class UserController {
         Role role = roleRepository.findByRoleName(dto.getRole())
                 .orElseThrow(() -> new RuntimeException("Role not found"));
 
+        if ("FED_ADMIN".equalsIgnoreCase(role.getRoleName()) && dto.getFederationId() == null) {
+            return ResponseEntity.badRequest().body("Federation is required for FED_ADMIN");
+        }
+
         User user = new User();
         user.setUsername(dto.getUsername());
         
@@ -136,6 +140,10 @@ public class UserController {
         }
         Role role = roleRepository.findByRoleName(dto.getRole())
                 .orElseThrow(() -> new RuntimeException("Role not found"));
+
+        if ("FED_ADMIN".equalsIgnoreCase(role.getRoleName()) && dto.getFederationId() == null) {
+            return ResponseEntity.badRequest().body("Federation is required for FED_ADMIN");
+        }
 
         user.setFullName(dto.getFullName());
         user.setRole(role);

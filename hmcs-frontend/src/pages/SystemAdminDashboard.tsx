@@ -673,7 +673,12 @@ function TenantsTab() {
             <p className="text-slate-500 text-sm">Select a federation via View to manage its cooperative societies and branches.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button onClick={() => { setFedError(''); setFedForm(prev => ({ ...prev, federationId: '' })); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <button onClick={() => {
+              setFedError('');
+              const defaultFedId = String((federations.find(f => f.code === 'main') || federations[0])?.federationId || '');
+              setFedForm({ fullName: '', username: '', password: '', email: '', federationId: defaultFedId });
+              setShowAddFedAdmin(true);
+            }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
               <Users size={16} /> Add Federation Admin
             </button>
             <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
@@ -691,7 +696,11 @@ function TenantsTab() {
             <p className="text-slate-500 text-sm">Cooperative societies registered under this federation. Click View to inspect branches.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button onClick={() => { setFedError(''); setFedForm(prev => ({ ...prev, federationId: String(selectedFederation.federationId) })); setShowAddFedAdmin(true); }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <button onClick={() => {
+              setFedError('');
+              setFedForm({ fullName: '', username: '', password: '', email: '', federationId: String(selectedFederation.federationId) });
+              setShowAddFedAdmin(true);
+            }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
               <Users size={16} /> Add Federation Admin
             </button>
             <button onClick={() => { setError(''); setForm(prev => ({ ...prev, federationId: String(selectedFederation.federationId) })); setShowAdd(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
@@ -770,12 +779,12 @@ function TenantsTab() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Username</label>
-                <input type="text" value={fedForm.username} onChange={e => setFedForm({ ...fedForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fed_admin" required />
+                <input type="text" autoComplete="off" value={fedForm.username} onChange={e => setFedForm({ ...fedForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fed_admin" required />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation Scope</label>
-                <select value={fedForm.federationId} onChange={e => setFedForm({ ...fedForm, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white">
-                  <option value="">All Federations (Global Access)</option>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation</label>
+                <select value={fedForm.federationId} onChange={e => setFedForm({ ...fedForm, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white" required>
+                  <option value="" disabled>Select Federation...</option>
                   {federations.map(f => (
                     <option key={f.federationId} value={f.federationId}>{f.name}</option>
                   ))}
@@ -783,7 +792,7 @@ function TenantsTab() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Password (8+ chars, upper, lower, number, @$#&*)</label>
-                <input type="password" value={fedForm.password} onChange={e => setFedForm({ ...fedForm, password: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" required />
+                <input type="password" autoComplete="new-password" value={fedForm.password} onChange={e => setFedForm({ ...fedForm, password: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" required />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Email (Optional)</label>
