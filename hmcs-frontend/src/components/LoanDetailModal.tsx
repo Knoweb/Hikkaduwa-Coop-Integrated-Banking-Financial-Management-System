@@ -37,9 +37,17 @@ const STAGE_ROLE_MAP: Record<string, string[]> = {
   STAGE_3_APPROVED:                [],
 };
 
-export default function LoanDetailModal({ loan, memberName, onClose, onUpdated, defaultOpenNotice = false }: Props) {
+export default function LoanDetailModal({ loan: loanProp, memberName, onClose, onUpdated, defaultOpenNotice = false }: Props) {
   const { t } = useLanguage();
+  const [loan, setLoan] = useState<LoanService.Loan>(loanProp);
   const [tab, setTab] = useState<'overview' | 'schedule' | 'payments' | 'history'>('overview');
+
+  useEffect(() => {
+    setLoan(loanProp);
+    if (loanProp?.loanId) {
+      LoanService.getLoanById(loanProp.loanId).then(setLoan).catch(() => {});
+    }
+  }, [loanProp]);
   const [history, setHistory] = useState<LoanService.LoanApprovalAction[]>([]);
   const [schedule, setSchedule] = useState<any[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);

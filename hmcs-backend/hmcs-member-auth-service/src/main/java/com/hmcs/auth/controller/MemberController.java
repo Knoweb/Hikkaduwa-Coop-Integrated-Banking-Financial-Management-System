@@ -25,20 +25,18 @@ public class MemberController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Member>> getMembers(
+    public ResponseEntity<?> getMembers(
             HttpServletRequest request,
-            @RequestParam(value = "branchOnly", defaultValue = "false") boolean branchOnly) {
-        Integer currentTenantId = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
-        
-        List<Member> members = memberRepository.findAll().stream()
-                .collect(Collectors.toList());
-                
-        if (branchOnly) {
-            Integer branchId = branchContext.extractBranchId(request);
-            members = members.stream()
-                    .filter(m -> branchId == null || branchId.equals(m.getRegisteredBranchId()))
-                    .collect(Collectors.toList());
+            @RequestParam(value = "branchOnly", defaultValue = "false") boolean branchOnly,
+            @RequestParam(value = "summary", defaultValue = "false") boolean summary) {
+        Integer branchId = branchOnly ? branchContext.extractBranchId(request) : null;
+        if (summary) {
+            return ResponseEntity.ok(memberRepository.findMemberSummaries(branchId));
         }
+
+        List<Member> members = (branchOnly && branchId != null)
+                ? memberRepository.findByRegisteredBranchId(branchId)
+                : memberRepository.findAll();
         return ResponseEntity.ok(members);
     }
 

@@ -1,7 +1,7 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Search, ArrowDownLeft, ArrowUpRight, Lock, FileText } from 'lucide-react';
-import type { AccountData, MemberData } from '../services/account.service';
+import { getAccountById, type AccountData, type MemberData } from '../services/account.service';
 import TransactionModal, { type TransactionAction } from './TransactionModal';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -12,9 +12,17 @@ interface Props {
   onClose: () => void;
 }
 
-export default function ViewAccountModal({ account, members, onClose }: Props) {
+export default function ViewAccountModal({ account: accountProp, members, onClose }: Props) {
   const { t } = useLanguage();
+  const [account, setAccount] = useState<AccountData>(accountProp);
   const [txAction, setTxAction] = useState<TransactionAction | null>(null);
+
+  useEffect(() => {
+    setAccount(accountProp);
+    if (accountProp?.accountId && !accountProp.specimenSignature) {
+      getAccountById(accountProp.accountId).then(setAccount).catch(() => {});
+    }
+  }, [accountProp]);
 
   const getMemberDetails = (memberId?: string) => {
   

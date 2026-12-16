@@ -13,18 +13,23 @@ interface FdViewModalProps {
   onClose: () => void;
 }
 
-export function FdViewModal({ fd, members, savingsAccounts, onClose }: FdViewModalProps) {
+export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: FdViewModalProps) {
   const { t } = useLanguage();
   const { societyNameSi, branchNameSi, societyNameEn, branchNameEn } = useTenantInfo();
+  const [fd, setFd] = useState<any>(fdProp);
   const [activeTab, setActiveTab] = useState<'APP' | 'RECEIPT'>('APP');
   const printRef = useRef<HTMLDivElement>(null);
   const [fdTypes, setFdTypes] = useState<any[]>([]);
 
   useEffect(() => {
+    setFd(fdProp);
     import('../services/account.service').then(s => {
       s.getFixedDepositTypes().then(setFdTypes).catch(() => {});
+      if (fdProp?.fdId && !fdProp.depositorSignature) {
+        s.getFixedDepositById(fdProp.fdId).then(setFd).catch(() => {});
+      }
     });
-  }, []);
+  }, [fdProp]);
 
   const getMemberName = (id: string) => {
 

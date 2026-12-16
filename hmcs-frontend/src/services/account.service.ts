@@ -77,16 +77,16 @@ export interface AccountData {
 }
 
 // ── Members ──────────────────────────────────────────────────────
-// Returns ALL members (cross-branch) - used by Transaction Modal
+// Returns ALL members (cross-branch summary without Base64 photos/signatures)
 export const getMembers = async (): Promise<MemberData[]> => {
-  const res = await axios.get(API_URL + 'members', { headers: authHeader() });
+  const res = await axios.get(API_URL + 'members?summary=true', { headers: authHeader() });
   return res.data;
 };
 
-// Returns ONLY current branch members
+// Returns ONLY current branch members (summary without Base64 photos/signatures)
 export const getBranchMembers = async (): Promise<MemberData[]> => {
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:members`, async () => {
-    const res = await axios.get(API_URL + 'members?branchOnly=true', { headers: authHeader() });
+    const res = await axios.get(API_URL + 'members?branchOnly=true&summary=true', { headers: authHeader() });
     return filterByBranch(res.data);
   });
 };
@@ -108,22 +108,27 @@ export const registerMember = async (data: MemberData): Promise<MemberData> => {
 };
 
 // ── Accounts ──────────────────────────────────────────────────────
-// Returns ALL accounts (cross-branch) - used by Transaction Modal
+// Returns ALL accounts (cross-branch summary without Base64 specimenSignature)
 export const getAccounts = async (): Promise<AccountData[]> => {
-  const res = await axios.get(API_URL + 'savings', { headers: authHeader() });
+  const res = await axios.get(API_URL + 'savings/summary', { headers: authHeader() });
   return res.data;
 };
 
-// Returns ONLY current branch accounts - used by Ledger tables & Dashboards
+// Returns ONLY current branch accounts (summary without Base64 specimenSignature)
 export const getBranchAccounts = async (): Promise<AccountData[]> => {
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:accounts`, async () => {
-    const res = await axios.get(API_URL + 'savings?branchOnly=true', { headers: authHeader() });
+    const res = await axios.get(API_URL + 'savings/summary?branchOnly=true', { headers: authHeader() });
     return filterByBranch(res.data);
   });
 };
 
+export const getAccountById = async (accountId: string): Promise<AccountData> => {
+  const res = await axios.get(API_URL + `savings/${accountId}`, { headers: authHeader() });
+  return res.data;
+};
+
 export const getGlobalAccounts = async (): Promise<AccountData[]> => {
-  const res = await axios.get(API_URL + 'savings', { headers: authHeader() });
+  const res = await axios.get(API_URL + 'savings/summary', { headers: authHeader() });
   return res.data;
 };
 
@@ -264,12 +269,17 @@ export const updateFixedDepositType = async (id: string, data: any): Promise<any
 };
 
 // --- Fixed Deposits API ---
-// Returns ONLY current branch fixed deposits
+// Returns ONLY current branch fixed deposits (summary without Base64 depositorSignature)
 export const getFixedDeposits = async (): Promise<any[]> => {
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:fds`, async () => {
-    const response = await axios.get(`${API_URL}fixed-deposits?branchOnly=true`, { headers: authHeader() });
+    const response = await axios.get(`${API_URL}fixed-deposits/summary?branchOnly=true`, { headers: authHeader() });
     return filterByBranch(response.data);
   });
+};
+
+export const getFixedDepositById = async (id: string): Promise<any> => {
+  const response = await axios.get(`${API_URL}fixed-deposits/${id}`, { headers: authHeader() });
+  return response.data;
 };
 
 // Returns ALL fixed deposits (cross-branch)

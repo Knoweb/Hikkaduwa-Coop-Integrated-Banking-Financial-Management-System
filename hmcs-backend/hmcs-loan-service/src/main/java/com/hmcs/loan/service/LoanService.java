@@ -1,5 +1,6 @@
 package com.hmcs.loan.service;
 
+import com.hmcs.loan.dto.LoanSummaryDto;
 import com.hmcs.loan.entity.*;
 import com.hmcs.loan.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -289,11 +290,73 @@ public class LoanService {
     }
 
     // ── Getters ────────────────────────────────────────────────────────────────
+    private static final List<String> SUMMARY_APP_KEYS = List.of(
+        "applicantName", "name", "nic", "membershipNumber", "memberNo",
+        "applicationNumber", "appNumber", "repaymentMethod", "loanPurpose",
+        "purpose", "address", "phone", "contactNumber", "telephone",
+        "addressLine1", "addressLine2"
+    );
+
+    private Map<String, Object> trimApplicationData(Map<String, Object> raw) {
+        if (raw == null || raw.isEmpty()) return Collections.emptyMap();
+        Map<String, Object> slim = new HashMap<>();
+        for (String key : SUMMARY_APP_KEYS) {
+            Object val = raw.get(key);
+            if (val != null && val.toString().length() <= 500) {
+                slim.put(key, val);
+            }
+        }
+        Object applicantObj = raw.get("applicant");
+        if (applicantObj instanceof Map<?, ?> appMap) {
+            Map<String, Object> slimApp = new HashMap<>();
+            for (String key : SUMMARY_APP_KEYS) {
+                Object val = appMap.get(key);
+                if (val != null && val.toString().length() <= 500) {
+                    slimApp.put(key, val);
+                }
+            }
+            if (!slimApp.isEmpty()) {
+                slim.put("applicant", slimApp);
+            }
+        }
+        return slim;
+    }
+
+    public List<LoanSummaryDto> getLoanSummaries(Integer branchId) {
+        List<Loan> loans = getAllLoans(branchId);
+        return loans.stream().map(l -> new LoanSummaryDto(
+            l.getTenantId(),
+            l.getLoanId(),
+            l.getMemberId(),
+            l.getLoanType(),
+            l.getLoanTypeStr(),
+            l.getRequestedAmount(),
+            l.getApprovedAmount(),
+            l.getInterestRate(),
+            l.getTermMonths(),
+            l.getBranchId(),
+            l.getCurrentStage(),
+            l.getStatus(),
+            l.getAppliedDate(),
+            l.getApplicationNumber(),
+            l.getRepaymentMethod(),
+            trimApplicationData(l.getApplicationData()),
+            l.getAccountNumber(),
+            l.getOutstandingBalance(),
+            l.getDisbursementDate(),
+            l.getDisbursedAmount(),
+            l.getDisbursedBy(),
+            l.getEvaluatorId(),
+            l.getEvaluationStatus(),
+            l.getEvaluationNotes(),
+            l.getCreatedAt(),
+            l.getUpdatedAt()
+        )).collect(Collectors.toList());
+    }
+
     public List<Loan> getAllLoans(Integer branchId) {
         if (branchId != null) {
-            return loanRepository.findAll().stream()
-                .filter(loan -> branchId.equals(loan.getBranchId()))
-                .collect(Collectors.toList());
+            return loanRepository.findByBranchId(branchId);
         }
         return loanRepository.findAll();
     }

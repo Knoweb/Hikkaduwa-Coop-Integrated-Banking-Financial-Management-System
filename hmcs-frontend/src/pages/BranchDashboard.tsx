@@ -310,7 +310,14 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
   const [comments, setComments] = useState('');
   const [loading, setLoading] = useState(false);
   const [confirmDialog, setConfirmDialog] = useState<{ isOpen: boolean; title: string; message: string; onConfirm: () => void; variant?: 'danger' | 'warning' | 'info' }>({ isOpen: false, title: '', message: '', onConfirm: () => {} });
-  const ad = loan.applicationData || {};
+  const [fullLoan, setFullLoan] = useState<LoanService.Loan>(loan);
+  useEffect(() => {
+    setFullLoan(loan);
+    if (loan?.loanId) {
+      LoanService.getLoanById(loan.loanId).then(setFullLoan).catch(() => {});
+    }
+  }, [loan?.loanId]);
+  const ad = fullLoan.applicationData || {};
 
   const [previewImage, setPreviewImage] = useState<string | null>(null);
 
@@ -444,7 +451,7 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
 
   const handlePrintAgreement = () => {
   const { t } = useLanguage();
-    printLoanAgreement(loan, ad);
+    printLoanAgreement(fullLoan, ad);
   };
 
   const Field = ({ label, value }: { label: string; value?: string | number }) => (
@@ -1623,6 +1630,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   const [viewAccount, setViewAccount] = useState<AccountService.AccountData | null>(null);
   const [selectedMemberId, setSelectedMemberId] = useState('');
   const [loading, setLoading] = useState(false);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [regError, setRegError] = useState('');
   const [accError, setAccError] = useState('');
   const [isChildReg, setIsChildReg] = useState(false);
@@ -3743,7 +3751,17 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                           } else {
                             setSelectedGuardianData(null);
                           }
-                          setShowRegModal(true); 
+                          setShowRegModal(true);
+                          if (m.memberId && !m.photographUrl && !m.digitalSignatureUrl) {
+                            setProfileLoading(true);
+                            AccountService.getMemberById(m.memberId)
+                              .then((fullMember) => {
+                                setForm(fullMember as any);
+                                setEditingOriginalForm(fullMember as any);
+                              })
+                              .catch(() => {})
+                              .finally(() => setProfileLoading(false));
+                          }
                         }}
                         className="text-xs px-3 py-1.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-semibold hover:bg-slate-200 transition flex items-center gap-1.5 inline-flex">
                         <User size={12} /> {t('Profile')}
@@ -4196,6 +4214,11 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
                     <FileImage size={16} className="text-green-600"/> {t('Digital Documents')}
+                    {profileLoading && (
+                      <span className="ml-auto text-xs font-medium normal-case text-slate-500 flex items-center gap-1.5">
+                        <Loader2 size={13} className="animate-spin text-green-600" /> Loading photo & signature...
+                      </span>
+                    )}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
@@ -4245,7 +4268,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   {t('Cancel')}
                 </button>
                 {hasFormChanged && (
-                  <button type="submit" disabled={loading} className="px-8 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold text-sm shadow-md disabled:opacity-60 transition flex items-center gap-2">
+                  <button type="submit" disabled={loading || profileLoading} className="px-8 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold text-sm shadow-md disabled:opacity-60 transition flex items-center gap-2">
                     {loading ? t('Processing...') : <><CheckCircle size={18}/> {(form as any).memberId ? t('Save Changes') : t('Authorize & Register')}</>}
                   </button>
                 )}
@@ -7344,6 +7367,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
   }, []);
 
   useEffect(() => {
+    if (hideSidebar) return;
     AccountService.getBranchNotifications().then(async (notifs) => {
       // Fetch Pawning Tickets to check for nearing maturity
       try {
@@ -7368,7 +7392,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
         setNotifications(notifs);
       }
     }).catch(() => {});
-  }, [user.branchId]);
+  }, [user.branchId, hideSidebar]);
 
   const setTab = (newTab: string) => {
     localStorage.setItem('hmcs_active_tab', newTab);

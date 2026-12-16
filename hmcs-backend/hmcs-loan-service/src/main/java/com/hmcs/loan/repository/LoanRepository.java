@@ -11,6 +11,7 @@ import java.util.UUID;
 public interface LoanRepository extends JpaRepository<Loan, UUID> {
     List<Loan> findByMemberId(UUID memberId);
     List<Loan> findByStatus(String status);
+    List<Loan> findByBranchId(Integer branchId);
     List<Loan> findByEvaluatorId(UUID evaluatorId);
     List<Loan> findByLoanType_LoanTypeId(UUID loanTypeId);
 }

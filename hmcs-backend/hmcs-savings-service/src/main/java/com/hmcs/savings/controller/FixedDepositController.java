@@ -85,6 +85,30 @@ public class FixedDepositController {
         return ResponseEntity.ok(fds);
     }
 
+    @GetMapping("/summary")
+    public ResponseEntity<List<com.hmcs.savings.dto.FixedDepositSummaryDto>> getFdSummaries(
+            @RequestParam(required = false, defaultValue = "false") boolean branchOnly,
+            HttpServletRequest request) {
+        Integer branchId = branchOnly ? branchContext.extractBranchId(request) : null;
+        List<com.hmcs.savings.dto.FixedDepositSummaryDto> fds = fdRepository.findFdSummaries(branchId);
+
+        List<UUID> linkedIds = fds.stream()
+                .map(com.hmcs.savings.dto.FixedDepositSummaryDto::getLinkedSavingsAccountId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+        if (!linkedIds.isEmpty()) {
+            Map<UUID, String> accNumMap = accountRepository.findAllById(linkedIds).stream()
+                    .collect(Collectors.toMap(Account::getAccountId, Account::getAccountNumber, (a, b) -> a));
+            fds.forEach(fd -> {
+                if (fd.getLinkedSavingsAccountId() != null) {
+                    fd.setLinkedSavingsAccountNumber(accNumMap.get(fd.getLinkedSavingsAccountId()));
+                }
+            });
+        }
+        return ResponseEntity.ok(fds);
+    }
+
     @GetMapping("/member/{memberId}")
     public ResponseEntity<List<FixedDeposit>> getMemberFDs(@PathVariable UUID memberId) {
         List<FixedDeposit> fds = fdRepository.findByMemberId(memberId);

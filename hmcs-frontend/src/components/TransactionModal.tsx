@@ -101,13 +101,29 @@ export default function TransactionModal({ accountId, accountNumber, accountType
     }
   }, [matched?.memberId, language]);
 
+  const [fetchedAccountSig, setFetchedAccountSig] = useState('');
+  useEffect(() => {
+    if (matched?.specimenSignature) {
+      setFetchedAccountSig(matched.specimenSignature);
+    } else if (matched?.accountId) {
+      setFetchedAccountSig('');
+      import('../services/account.service').then(m => {
+        m.getAccountById(matched.accountId)
+          .then(acc => setFetchedAccountSig(acc?.specimenSignature || ''))
+          .catch(() => setFetchedAccountSig(''));
+      });
+    } else {
+      setFetchedAccountSig('');
+    }
+  }, [matched?.accountId, matched?.specimenSignature]);
+
   if (matched) {
     if (!accountNumber) {
       currentBalance = Number(matched.balance) || 0;
       currentType = matched.accountType || 'SAVINGS';
       currentHolder = matched.childName || fetchedMemberName || 'Loading...';
     }
-    currentSignature = matched.specimenSignature || fetchedMemberSig || '';
+    currentSignature = matched.specimenSignature || fetchedAccountSig || fetchedMemberSig || '';
   } else if (activeAccNo && !accountNumber) {
     currentHolder = 'Account Not Found';
     currentType = '';

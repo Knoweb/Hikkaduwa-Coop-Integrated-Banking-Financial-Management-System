@@ -107,29 +107,29 @@ export const getLoans = async (): Promise<Loan[]> => {
   
   if (user?.role === 'LOAN_COMMITTEE') {
     return cachedFetch('branch:committee:loans', async () => {
-      const response = await axios.get(API_URL, { headers: authHeader() });
+      const response = await axios.get(`${API_URL}/summary`, { headers: authHeader() });
       return response.data;
     });
   }
 
   const overrideBranchId = localStorage.getItem('overrideBranchId');
   const bId = ((user?.role === 'ORGANIZATION_ADMIN' || user?.role === 'AUDITOR') && overrideBranchId) ? overrideBranchId : user?.branchId;
-  const url = bId ? `${API_URL}?branchId=${bId}` : API_URL;
+  const url = bId ? `${API_URL}/summary?branchId=${bId}` : `${API_URL}/summary`;
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:loans`, async () => {
     const response = await axios.get(url, { headers: authHeader() });
     return response.data;
   });
 };
 
-// Returns ALL loans (cross-branch)
+// Returns ALL loans (cross-branch summary)
 export const getGlobalLoans = async (): Promise<Loan[]> => {
-  const response = await axios.get(API_URL, { headers: authHeader() });
+  const response = await axios.get(`${API_URL}/summary`, { headers: authHeader() });
   return response.data;
 };
 
 export const getBranchLoans = async (branchId: number): Promise<Loan[]> => {
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:loans:${branchId}`, async () => {
-    const response = await axios.get(`${API_URL}?branchId=${branchId}`, { headers: authHeader() });
+    const response = await axios.get(`${API_URL}/summary?branchId=${branchId}`, { headers: authHeader() });
     return response.data;
   });
 };

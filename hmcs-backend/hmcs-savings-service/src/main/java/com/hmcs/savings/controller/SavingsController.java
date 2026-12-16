@@ -77,6 +77,21 @@ public class SavingsController {
         return ResponseEntity.ok(accounts);
     }
 
+    @GetMapping("/savings/summary")
+    public ResponseEntity<List<com.hmcs.savings.dto.AccountSummaryDto>> getAccountSummaries(
+            HttpServletRequest request,
+            @RequestParam(value = "branchOnly", defaultValue = "false") boolean branchOnly) {
+        Integer branchId = branchOnly ? branchContext.extractBranchId(request) : null;
+        return ResponseEntity.ok(accountRepository.findAccountSummaries(branchId));
+    }
+
+    @GetMapping("/savings/{accountId}")
+    public ResponseEntity<Account> getAccountById(@PathVariable UUID accountId) {
+        return accountRepository.findById(accountId)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @PostMapping("/savings/trigger-interest")
     public ResponseEntity<String> triggerInterest(@RequestParam("year") int year, @RequestParam("month") int month) {
         interestCalculationService.forceTriggerMonthlyInterest(year, month);

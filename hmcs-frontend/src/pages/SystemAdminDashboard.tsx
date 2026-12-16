@@ -1427,7 +1427,7 @@ export default function SystemAdminDashboard() {
       };
       
       fetchAudits(); // Initial fetch
-      intervalId = setInterval(fetchAudits, 5000); // Poll every 5 seconds
+      intervalId = setInterval(fetchAudits, 30000); // Poll every 30 seconds
     }
     
     return () => {

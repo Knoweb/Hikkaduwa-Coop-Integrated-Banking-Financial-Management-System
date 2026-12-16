@@ -13,7 +13,7 @@ const inFlight = new Map<string, Promise<any>>();
 export function cachedFetch<T>(
   key: string,
   fetcher: () => Promise<T>,
-  ttlMs = 45000
+  ttlMs = 180000
 ): Promise<T> {
   const existing = dataCache.get(key);
   if (existing && existing.expiresAt > Date.now()) {
