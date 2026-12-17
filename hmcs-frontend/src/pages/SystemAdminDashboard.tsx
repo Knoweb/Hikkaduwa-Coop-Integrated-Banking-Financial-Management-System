@@ -581,8 +581,12 @@ function TenantsTab() {
       const user = userStr ? JSON.parse(userStr) : null;
       const headers = user?.token ? { Authorization: 'Bearer ' + user.token } : {};
       
+      const payload = {
+        ...form,
+        federationId: selectedFederation ? String(selectedFederation.federationId) : form.federationId,
+      };
       const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
-      await axios.post(`${baseUrl}/organizations`, form, { headers });
+      await axios.post(`${baseUrl}/organizations`, payload, { headers });
       const fallbackFedId = selectedFederation
         ? String(selectedFederation.federationId)
         : String((federations.find(f => f.code === 'main') || federations[0])?.federationId || '');
@@ -626,17 +630,6 @@ function TenantsTab() {
       fetchFederations();
     } catch (err) {
       console.error('Error updating federation status', err);
-    }
-  };
-
-  const handleReassignFederation = async (orgId: number, federationId: number) => {
-    try {
-      await AuthService.updateOrganizationFederation(orgId, federationId);
-      fetchTenants();
-      fetchFederations();
-    } catch (err) {
-      console.error('Error reassigning federation', err);
-      Swal.fire('Error', 'Failed to update federation assignment', 'error');
     }
   };
 
@@ -782,7 +775,7 @@ function TenantsTab() {
                   password: fedForm.password,
                   role: 'FED_ADMIN',
                   branchId: undefined as any,
-                  federationId: fedForm.federationId ? Number(fedForm.federationId) : null,
+                  federationId: selectedFederation ? selectedFederation.federationId : Number(fedForm.federationId),
                   status: 'ACTIVE',
                   email: fedForm.email,
                   mfaType: 'NONE',
@@ -809,15 +802,17 @@ function TenantsTab() {
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Username</label>
                 <input type="text" autoComplete="off" value={fedForm.username} onChange={e => setFedForm({ ...fedForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="fed_admin" required />
               </div>
-              <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation</label>
-                <select value={fedForm.federationId} onChange={e => setFedForm({ ...fedForm, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white" required>
-                  <option value="" disabled>Select Federation...</option>
-                  {federations.map(f => (
-                    <option key={f.federationId} value={f.federationId}>{f.name}</option>
-                  ))}
-                </select>
-              </div>
+              {!selectedFederation && (
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation</label>
+                  <select value={fedForm.federationId} onChange={e => setFedForm({ ...fedForm, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white" required>
+                    <option value="" disabled>Select Federation...</option>
+                    {federations.map(f => (
+                      <option key={f.federationId} value={f.federationId}>{f.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Password (8+ chars, upper, lower, number, @$#&*)</label>
                 <input type="password" autoComplete="new-password" value={fedForm.password} onChange={e => setFedForm({ ...fedForm, password: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" required />
@@ -846,14 +841,16 @@ function TenantsTab() {
             </div>
             {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
             <form onSubmit={handleAddTenant} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
-                <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
-                  {federations.map(f => (
-                    <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
-                  ))}
-                </select>
-              </div>
+              {!selectedFederation && (
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
+                  <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
+                    {federations.map(f => (
+                      <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
@@ -1001,7 +998,7 @@ function TenantsTab() {
                         )}
                       </td>
                       <td className="py-4 px-6">
-                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">{societyCount} Societies</span>
+                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">{societyCount} {societyCount === 1 ? 'Society' : 'Societies'}</span>
                       </td>
                       <td className="py-4 px-6">
                         <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${fed.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
@@ -1087,7 +1084,6 @@ function TenantsTab() {
               <tr className="bg-slate-50 border-b border-slate-100">
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">ID</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Organization Name</th>
-                <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Federation</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Subdomain</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
                 <th className="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</th>
@@ -1095,25 +1091,14 @@ function TenantsTab() {
             </thead>
             <tbody className="text-sm">
               {loading ? (
-                <tr><td colSpan={6} className="py-8 text-center text-slate-500">Loading societies...</td></tr>
+                <tr><td colSpan={5} className="py-8 text-center text-slate-500">Loading societies...</td></tr>
               ) : filteredTenants.length === 0 ? (
-                <tr><td colSpan={6} className="py-8 text-center text-slate-500">No societies found in {selectedFederation.name}. Click "+ Add Organization" to create one.</td></tr>
+                <tr><td colSpan={5} className="py-8 text-center text-slate-500">No societies found in {selectedFederation.name}. Click "+ Add Organization" to create one.</td></tr>
               ) : (
                 filteredTenants.map(org => (
                   <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
                     <td className="py-4 px-6 font-semibold text-slate-400">#{org.organizationId}</td>
                     <td className="py-4 px-6 font-bold text-slate-800">{org.name}</td>
-                    <td className="py-4 px-6">
-                      <select
-                        value={org.federationId || ''}
-                        onChange={e => handleReassignFederation(org.organizationId, Number(e.target.value))}
-                        className="text-xs font-semibold border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700 hover:border-indigo-300 focus:outline-none"
-                      >
-                        {federations.map(f => (
-                          <option key={f.federationId} value={f.federationId}>{f.name}</option>
-                        ))}
-                      </select>
-                    </td>
                     <td className="py-4 px-6">
                       <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
                     </td>
