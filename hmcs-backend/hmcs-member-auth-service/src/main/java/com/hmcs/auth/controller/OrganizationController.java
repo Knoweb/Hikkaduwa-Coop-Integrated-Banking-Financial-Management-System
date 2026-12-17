@@ -40,17 +40,41 @@ public class OrganizationController {
         String adminPassword = request.get("adminPassword");
         String federationIdRaw = request.get("federationId");
 
-        if (subdomain == null || subdomain.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Subdomain is required");
+        if (name == null || name.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Organization name is required");
         }
-        
+
+        if (adminUsername == null || adminUsername.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Admin username is required");
+        }
+
         if (adminPassword == null || !adminPassword.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$#&*])[A-Za-z\\d@$#&*]{8,}$")) {
             return ResponseEntity.badRequest().body("Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)");
         }
 
-        Optional<Organization> existing = organizationRepository.findBySubdomain(subdomain.toLowerCase().trim());
-        if (existing.isPresent()) {
-            return ResponseEntity.badRequest().body("Subdomain already exists");
+        Integer existingUserCount = jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM auth_service.users WHERE username = ?",
+            Integer.class, adminUsername.trim());
+        if (existingUserCount != null && existingUserCount > 0) {
+            return ResponseEntity.badRequest().body("Admin username already exists");
+        }
+
+        String rawBase = (subdomain != null && !subdomain.trim().isEmpty()) ? subdomain : name;
+        String baseSlug = rawBase.toLowerCase().trim()
+            .replaceAll("[^a-z0-9]+", "-")
+            .replaceAll("^-+|-+$", "");
+        if (baseSlug.isEmpty()) {
+            baseSlug = "society";
+        }
+        if (baseSlug.length() > 85) {
+            baseSlug = baseSlug.substring(0, 85);
+        }
+
+        String resolvedSubdomain = baseSlug;
+        int suffix = 2;
+        while (organizationRepository.findBySubdomain(resolvedSubdomain).isPresent()) {
+            resolvedSubdomain = baseSlug + "-" + suffix;
+            suffix++;
         }
 
         Integer federationId = null;
@@ -76,8 +100,8 @@ public class OrganizationController {
 
         // Save Organization
         Organization org = new Organization();
-        org.setName(name);
-        org.setSubdomain(subdomain.toLowerCase().trim());
+        org.setName(name.trim());
+        org.setSubdomain(resolvedSubdomain);
         org.setStatus("ACTIVE");
         org.setFederationId(federationId);
         org.setCreatedAt(LocalDateTime.now());

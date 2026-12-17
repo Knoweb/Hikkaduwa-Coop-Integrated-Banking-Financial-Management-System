@@ -573,7 +573,7 @@ function TenantsTab() {
 
   const handleAddTenant = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.subdomain || !form.branchName || !form.adminUsername || !form.adminPassword) return;
+    if (!form.name || !form.branchName || !form.adminUsername || !form.adminPassword) return;
     try {
       setError('');
       const userStr = localStorage.getItem('user');
@@ -856,11 +856,29 @@ function TenantsTab() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
-                  <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: පොළොන්නරුව සමුපකාර බැංකුව`)} required />
+                  <input
+                    type="text"
+                    value={form.name}
+                    onChange={e => {
+                      const val = e.target.value;
+                      const autoSlug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                      setForm({ ...form, name: val, subdomain: val.trim() ? (autoSlug || 'society') : '' });
+                    }}
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
+                    placeholder={t(`උදා: පොළොන්නරුව සමුපකාර බැංකුව`)}
+                    required
+                  />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`උප වසම් කේතය (Subdomain)`)}</label>
-                  <input type="text" value={form.subdomain} onChange={e => setForm({...form, subdomain: e.target.value.toLowerCase()})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder="e.g. polonnaruwa" required pattern="^[a-z0-9-]+$" title="Lowercase letters, numbers, hyphens" />
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`උප වසම් කේතය (Subdomain)`)} (Auto)</label>
+                  <input
+                    type="text"
+                    value={form.subdomain}
+                    readOnly
+                    tabIndex={-1}
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-100 text-slate-500 cursor-not-allowed select-none"
+                    placeholder="Auto-filled from name"
+                  />
                 </div>
               </div>
               
