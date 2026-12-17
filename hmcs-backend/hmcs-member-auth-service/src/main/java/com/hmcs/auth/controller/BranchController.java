@@ -14,9 +14,11 @@ import java.util.stream.Collectors;
 public class BranchController {
     
     private final BranchRepository branchRepository;
+    private final com.hmcs.auth.repository.UserRepository userRepository;
 
-    public BranchController(BranchRepository branchRepository) {
+    public BranchController(BranchRepository branchRepository, com.hmcs.auth.repository.UserRepository userRepository) {
         this.branchRepository = branchRepository;
+        this.userRepository = userRepository;
     }
 
     @GetMapping
@@ -50,6 +52,7 @@ public class BranchController {
     }
 
     @PutMapping("/{id}")
+    @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<?> updateBranch(@PathVariable Integer id, @RequestBody BranchDTO dto) {
         Branch branch = branchRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Branch not found"));
@@ -67,17 +70,22 @@ public class BranchController {
         branch.setStatus(dto.getStatus());
         
         Branch saved = branchRepository.save(branch);
+        if (dto.getStatus() != null && !"ACTIVE".equalsIgnoreCase(dto.getStatus())) {
+            userRepository.clearActiveTokensByBranchId(id);
+        }
         dto.setBranchId(saved.getBranchId());
         return ResponseEntity.ok(dto);
     }
     
     @DeleteMapping("/{id}")
+    @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<?> deactivateBranch(@PathVariable Integer id) {
         Branch branch = branchRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Branch not found"));
         // Soft delete
         branch.setStatus("INACTIVE");
         branchRepository.save(branch);
+        userRepository.clearActiveTokensByBranchId(id);
         return ResponseEntity.ok().build();
     }
 }

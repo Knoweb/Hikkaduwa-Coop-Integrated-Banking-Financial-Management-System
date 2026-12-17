@@ -111,4 +111,43 @@ public class AuthControllerTest {
             "LOGIN_RATE_LIMIT_EXCEEDED".equals(log.getEventType())
         ));
     }
+
+    @Test
+    public void testLogin_InactiveFederation_ReturnsForbidden() {
+        Object[] row = new Object[] {
+            java.util.UUID.randomUUID(), "coop_admin", "$2a$10$hash", 0, "FED_ADMIN",
+            null, null, null, null, 0, "coop@hmcs.lk", "NONE", null, "Coop Admin",
+            2, "Main Cooperative Federation", "INACTIVE", null, null
+        };
+        when(entityManager.createNativeQuery(anyString())).thenReturn(mockQuery);
+        when(mockQuery.setParameter(anyString(), any())).thenReturn(mockQuery);
+        when(mockQuery.getResultList()).thenReturn(java.util.Collections.singletonList(row));
+        when(passwordEncoder.matches("password", "$2a$10$hash")).thenReturn(true);
+
+        ResponseEntity<?> response = authController.login(loginRequest, httpRequest);
+
+        assertEquals(403, response.getStatusCode().value());
+        assertEquals("Federation is currently inactive. Please contact the platform administrator.", response.getBody());
+        verify(systemAuditLogRepository, times(1)).save(argThat(log ->
+            "LOGIN_BLOCKED_INACTIVE".equals(log.getEventType())
+        ));
+    }
+
+    @Test
+    public void testLogin_InactiveOrganization_ReturnsForbidden() {
+        Object[] row = new Object[] {
+            java.util.UUID.randomUUID(), "admin_hikka", "$2a$10$hash", 11, "ORGANIZATION_ADMIN",
+            15, "Main", "Hikkaduwa Society", null, 0, "hikka@hmcs.lk", "NONE", null, "Hikka Admin",
+            null, null, "ACTIVE", "INACTIVE", "ACTIVE"
+        };
+        when(entityManager.createNativeQuery(anyString())).thenReturn(mockQuery);
+        when(mockQuery.setParameter(anyString(), any())).thenReturn(mockQuery);
+        when(mockQuery.getResultList()).thenReturn(java.util.Collections.singletonList(row));
+        when(passwordEncoder.matches("password", "$2a$10$hash")).thenReturn(true);
+
+        ResponseEntity<?> response = authController.login(loginRequest, httpRequest);
+
+        assertEquals(403, response.getStatusCode().value());
+        assertEquals("Organization is currently inactive. Please contact the administrator.", response.getBody());
+    }
 }

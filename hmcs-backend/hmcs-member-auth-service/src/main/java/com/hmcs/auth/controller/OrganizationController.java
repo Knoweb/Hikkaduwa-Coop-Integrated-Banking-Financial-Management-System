@@ -164,15 +164,20 @@ public class OrganizationController {
     }
 
     @PutMapping("/{id}/status")
+    @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody java.util.Map<String, String> body) {
         String newStatus = body.get("status");
         if (newStatus == null) {
             return ResponseEntity.badRequest().body("Status is required");
         }
+        String normalizedStatus = newStatus.trim().toUpperCase();
 
         return organizationRepository.findById(id).map(org -> {
-            org.setStatus(newStatus.toUpperCase());
+            org.setStatus(normalizedStatus);
             organizationRepository.save(org);
+            if (!"ACTIVE".equals(normalizedStatus) && id > 0) {
+                jdbcTemplate.update("UPDATE auth_service.users SET active_token = NULL WHERE tenant_id = ?", id);
+            }
             return ResponseEntity.ok(org);
         }).orElse(ResponseEntity.notFound().build());
     }

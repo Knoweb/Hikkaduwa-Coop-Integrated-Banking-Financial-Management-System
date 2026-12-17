@@ -127,6 +127,7 @@ public class FederationController {
     }
 
     @PutMapping("/{id}/status")
+    @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody Map<String, String> body) {
         Integer currentTenantId = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
         if (currentTenantId != null && currentTenantId != 0) {
@@ -137,10 +138,19 @@ public class FederationController {
         if (newStatus == null || newStatus.trim().isEmpty()) {
             return ResponseEntity.badRequest().body("Status is required");
         }
+        String normalizedStatus = newStatus.trim().toUpperCase();
 
         return federationRepository.findById(id).map(fed -> {
-            fed.setStatus(newStatus.trim().toUpperCase());
-            return ResponseEntity.ok(federationRepository.save(fed));
+            fed.setStatus(normalizedStatus);
+            Federation saved = federationRepository.save(fed);
+            if (!"ACTIVE".equals(normalizedStatus)) {
+                jdbcTemplate.update(
+                    "UPDATE auth_service.users SET active_token = NULL " +
+                    "WHERE federation_id = ? " +
+                    "OR tenant_id IN (SELECT organization_id FROM auth_service.organizations WHERE federation_id = ? AND organization_id > 0)",
+                    id, id);
+            }
+            return ResponseEntity.ok(saved);
         }).orElse(ResponseEntity.notFound().build());
     }
 }

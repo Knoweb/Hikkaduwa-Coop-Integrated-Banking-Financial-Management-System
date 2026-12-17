@@ -101,12 +101,14 @@ public class AuthController {
         try {
             // Find user globally across all tenants using native query
             java.util.List<Object[]> users = entityManager.createNativeQuery(
-                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.locked_until, u.failed_login_attempts, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name " +
+                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.locked_until, u.failed_login_attempts, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name, " +
+                "COALESCE(f.status, org_f.status) as federation_status, o.status as organization_status, b.status as branch_status " +
                 "FROM auth_service.users u " +
                 "JOIN auth_service.roles r ON u.role_id = r.role_id " +
                 "LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id " +
                 "LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id " +
                 "LEFT JOIN auth_service.federations f ON u.federation_id = f.federation_id " +
+                "LEFT JOIN auth_service.federations org_f ON o.federation_id = org_f.federation_id " +
                 "WHERE u.username = :username AND u.status = 'ACTIVE'"
             ).setParameter("username", request.getUsername()).getResultList();
 
@@ -209,6 +211,16 @@ public class AuthController {
             String fullName = userRow.length > 13 && userRow[13] != null ? (String) userRow[13] : null;
             Integer federationId = userRow.length > 14 && userRow[14] != null ? ((Number) userRow[14]).intValue() : null;
             String federationName = userRow.length > 15 && userRow[15] != null ? (String) userRow[15] : null;
+            String federationStatus = userRow.length > 16 && userRow[16] != null ? (String) userRow[16] : null;
+            String organizationStatus = userRow.length > 17 && userRow[17] != null ? (String) userRow[17] : null;
+            String branchStatus = userRow.length > 18 && userRow[18] != null ? (String) userRow[18] : null;
+
+            ResponseEntity<?> inactiveResponse = checkHierarchyActive(
+                roleName, tenantId, branchId, federationStatus, organizationStatus, branchStatus, username
+            );
+            if (inactiveResponse != null) {
+                return inactiveResponse;
+            }
 
             if ("ENABLED".equals(mfaType) || "PENDING_SETUP".equals(mfaType) || "EMAIL".equals(mfaType) || "TOTP".equals(mfaType)) {
                 // If MFA is required at all, let the user choose their method
@@ -388,8 +400,9 @@ public class AuthController {
         
         try {
             java.util.List<Object[]> users = entityManager.createNativeQuery(
-                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name " +
-                "FROM auth_service.users u JOIN auth_service.roles r ON u.role_id = r.role_id LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id LEFT JOIN auth_service.federations f ON u.federation_id = f.federation_id WHERE u.username = :uname AND u.status = 'ACTIVE'")
+                "SELECT u.user_id, u.username, u.password_hash, u.tenant_id, r.role_name, b.branch_id, b.branch_name, o.name as organization_name, u.email, u.mfa_type, u.totp_secret, u.full_name, u.federation_id, f.name as federation_name, " +
+                "COALESCE(f.status, org_f.status) as federation_status, o.status as organization_status, b.status as branch_status " +
+                "FROM auth_service.users u JOIN auth_service.roles r ON u.role_id = r.role_id LEFT JOIN auth_service.branches b ON u.branch_id = b.branch_id LEFT JOIN auth_service.organizations o ON u.tenant_id = o.organization_id LEFT JOIN auth_service.federations f ON u.federation_id = f.federation_id LEFT JOIN auth_service.federations org_f ON o.federation_id = org_f.federation_id WHERE u.username = :uname AND u.status = 'ACTIVE'")
                 .setParameter("uname", username)
                 .getResultList();
                 
@@ -398,6 +411,20 @@ public class AuthController {
             }
             
             Object[] userRow = users.get(0);
+            Integer tenantId = userRow[3] != null ? ((Number) userRow[3]).intValue() : null;
+            String roleName = (String) userRow[4];
+            Integer branchId = userRow[5] != null ? ((Number) userRow[5]).intValue() : null;
+            String federationStatus = userRow.length > 14 && userRow[14] != null ? (String) userRow[14] : null;
+            String organizationStatus = userRow.length > 15 && userRow[15] != null ? (String) userRow[15] : null;
+            String branchStatus = userRow.length > 16 && userRow[16] != null ? (String) userRow[16] : null;
+
+            ResponseEntity<?> inactiveResponse = checkHierarchyActive(
+                roleName, tenantId, branchId, federationStatus, organizationStatus, branchStatus, username
+            );
+            if (inactiveResponse != null) {
+                return inactiveResponse;
+            }
+
             String mfaType = userRow.length > 9 && userRow[9] != null ? (String) userRow[9] : "NONE";
             String totpSecret = userRow.length > 10 && userRow[10] != null ? (String) userRow[10] : null;
 
@@ -428,9 +455,6 @@ public class AuthController {
                 return ResponseEntity.status(401).body("Invalid or expired code");
             }
 
-            Integer tenantId = userRow[3] != null ? ((Number) userRow[3]).intValue() : null;
-            String roleName = (String) userRow[4];
-            Integer branchId = userRow[5] != null ? ((Number) userRow[5]).intValue() : null;
             String branchName = userRow[6] != null ? (String) userRow[6] : "System-wide";
             String orgName = userRow[7] != null ? (String) userRow[7] : "HMCS Platform";
             String fullName = userRow.length > 11 && userRow[11] != null ? (String) userRow[11] : null;
@@ -628,6 +652,41 @@ public class AuthController {
         }
 
         return ResponseEntity.ok(logs);
+    }
+
+    private ResponseEntity<?> checkHierarchyActive(
+            String roleName,
+            Integer tenantId,
+            Integer branchId,
+            String federationStatus,
+            String organizationStatus,
+            String branchStatus,
+            String username) {
+        if ("PLATFORM_ADMIN".equalsIgnoreCase(roleName)) {
+            return null;
+        }
+        String blockedReason = null;
+        if (federationStatus != null && !"ACTIVE".equalsIgnoreCase(federationStatus)) {
+            blockedReason = "Federation is currently inactive. Please contact the platform administrator.";
+        } else if (tenantId != null && tenantId > 0 && organizationStatus != null && !"ACTIVE".equalsIgnoreCase(organizationStatus)) {
+            blockedReason = "Organization is currently inactive. Please contact the administrator.";
+        } else if (branchId != null && branchStatus != null && !"ACTIVE".equalsIgnoreCase(branchStatus)) {
+            blockedReason = "Branch is currently inactive. Please contact your organization administrator.";
+        }
+        if (blockedReason == null) {
+            return null;
+        }
+        entityManager.createNativeQuery("UPDATE auth_service.users SET active_token = NULL WHERE username = :uname")
+                .setParameter("uname", username)
+                .executeUpdate();
+        systemAuditLogRepository.save(SystemAuditLog.builder()
+                .eventType("LOGIN_BLOCKED_INACTIVE")
+                .username(username)
+                .tenantId(tenantId != null ? tenantId.longValue() : 0L)
+                .branchId(branchId != null ? branchId.longValue() : null)
+                .description(blockedReason)
+                .build());
+        return ResponseEntity.status(403).body(blockedReason);
     }
 
     private void createIfNotExists(String username, String fullName, String password, Role role, Branch branch) {
