@@ -571,7 +571,7 @@ function AddOrganizationModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
       <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-lg">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="font-bold text-slate-800">{t(`නව සමිතියක් ලියාපදිංචි කරන්න (Register New Organization)`)}</h3>
+          <h3 className="font-bold text-slate-800">{t('Register New Society / Organization')}</h3>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
             <X size={20} />
           </button>
@@ -580,7 +580,7 @@ function AddOrganizationModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {!fixedFederationId && federations && federations.length > 0 && (
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Federation')}</label>
               <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
                 {federations.map(f => (
                   <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
@@ -590,7 +590,7 @@ function AddOrganizationModal({
           )}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Society Name')}</label>
               <input
                 type="text"
                 value={form.name}
@@ -600,36 +600,36 @@ function AddOrganizationModal({
                   setForm({ ...form, name: val, subdomain: val.trim() ? (autoSlug || 'society') : '' });
                 }}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
-                placeholder={t(`උදා: පොළොන්නරුව සමුපකාර බැංකුව`)}
+                placeholder={t('e.g. Polonnaruwa Cooperative Bank')}
                 required
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`උප වසම් කේතය (Subdomain)`)} (Auto)</label>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Subdomain Code (Auto)')}</label>
               <input
                 type="text"
                 value={form.subdomain}
                 readOnly
                 tabIndex={-1}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-100 text-slate-500 cursor-not-allowed select-none"
-                placeholder="Auto-filled from name"
+                placeholder={t('Auto-filled from name')}
               />
             </div>
           </div>
 
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-3">{t(`මූලික සැකසුම් (Admin & Branch)`)}</p>
+            <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-3">{t('Initial Setup (Admin & Branch)')}</p>
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`ප්‍රධාන ශාඛාවේ නම`)}</label>
-                <input type="text" value={form.branchName} onChange={e => setForm({ ...form, branchName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: පොළොන්නරුව ප්‍රධාන ශාඛාව`)} required />
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Main Branch Name')}</label>
+                <input type="text" value={form.branchName} onChange={e => setForm({ ...form, branchName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t('e.g. Polonnaruwa Main Branch')} required />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ පරිශීලක නාමය (Username)`)}</label>
-                <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({ ...form, adminUsername: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: admin_polo`)} required />
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Admin Username')}</label>
+                <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({ ...form, adminUsername: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t('e.g. admin_polo')} required />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ මුරපදය (Password)`)}</label>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Admin Password')}</label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -673,9 +673,9 @@ function AddOrganizationModal({
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={onClose} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition whitespace-nowrap">{t(`අවලංගු කරන්න`)}</button>
+            <button type="button" onClick={onClose} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition whitespace-nowrap">{t('Cancel')}</button>
             <button type="submit" disabled={submitting} className="px-5 py-2 bg-indigo-600 text-white font-semibold rounded-xl transition hover:bg-indigo-700 disabled:opacity-50 whitespace-nowrap">
-              {submitting ? 'Creating...' : t(`නව සමිතිය නිර්මාණය කරන්න`)}
+              {submitting ? 'Creating...' : t('Create Society')}
             </button>
           </div>
         </form>

@@ -432,6 +432,18 @@ const translations: Translations = {
   'No federations found.': { en: 'No federations found.', si: 'සම්මේලන හමු නොවීය.' },
   'Society Users (Head Office / All Branches)': { en: 'Society Users (Head Office / All Branches)', si: 'සමිති මට්ටමේ පරිශීලකයින් (ප්‍රධාන කාර්යාලය / සියලුම ශාඛා)' },
   'Add Society': { en: 'Add Society', si: 'සමිතියක් එක් කරන්න' },
+  'Register New Society / Organization': { en: 'Register New Society / Organization', si: 'නව සමිතියක් ලියාපදිංචි කරන්න' },
+  'Society Name': { en: 'Society Name', si: 'සමුපකාර සමිතියේ නම' },
+  'e.g. Polonnaruwa Cooperative Bank': { en: 'e.g. Polonnaruwa Cooperative Bank', si: 'උදා: පොළොන්නරුව සමුපකාර බැංකුව' },
+  'Subdomain Code (Auto)': { en: 'Subdomain Code (Auto)', si: 'උප වසම් කේතය (Auto)' },
+  'Auto-filled from name': { en: 'Auto-filled from name', si: 'නමින් ස්වයංක්‍රීයව පිරේ' },
+  'Initial Setup (Admin & Branch)': { en: 'Initial Setup (Admin & Branch)', si: 'මූලික සැකසුම් (Admin & Branch)' },
+  'Main Branch Name': { en: 'Main Branch Name', si: 'ප්‍රධාන ශාඛාවේ නම' },
+  'e.g. Polonnaruwa Main Branch': { en: 'e.g. Polonnaruwa Main Branch', si: 'උදා: පොළොන්නරුව ප්‍රධාන ශාඛාව' },
+  'Admin Username': { en: 'Admin Username', si: 'පරිපාලක පරිශීලක නාමය' },
+  'e.g. admin_polo': { en: 'e.g. admin_polo', si: 'උදා: admin_polo' },
+  'Admin Password': { en: 'Admin Password', si: 'පරිපාලක මුරපදය' },
+  'Create Society': { en: 'Create Society', si: 'නව සමිතිය නිර්මාණය කරන්න' },
 };
 
 
@@ -1356,7 +1368,19 @@ const tamilDict: Record<string, string> = {
   "Loading federations...": "சம்மேளனங்கள் ஏற்றப்படுகின்றன...",
   "No federations found.": "சம்மேளனங்கள் எதுவும் கிடைக்கவில்லை.",
   "Society Users (Head Office / All Branches)": "சங்க பயனர்கள் (தலைமை அலுவலகம் / அனைத்து கிளைகளும்)",
-  "Add Society": "சங்கத்தைச் சேர்க்கவும் (Add Society)"
+  "Add Society": "சங்கத்தைச் சேர்க்கவும் (Add Society)",
+  "Register New Society / Organization": "புதிய கூட்டுறவு சங்கத்தைப் பதிவு செய்க",
+  "Society Name": "சங்கத்தின் பெயர்",
+  "e.g. Polonnaruwa Cooperative Bank": "உதா: பொலன்னறுவை கூட்டுறவு வங்கி",
+  "Subdomain Code (Auto)": "துணை டொமைன் குறியீடு (Auto)",
+  "Auto-filled from name": "பெயரிலிருந்து தானாக நிரப்பப்படும்",
+  "Initial Setup (Admin & Branch)": "ஆரம்ப அமைப்பு (Admin & Branch)",
+  "Main Branch Name": "தலைமைக் கிளையின் பெயர்",
+  "e.g. Polonnaruwa Main Branch": "உதா: பொலன்னறுவை தலைமைக் கிளை",
+  "Admin Username": "நிர்வாகி பயனர்பெயர்",
+  "e.g. admin_polo": "உதா: admin_polo",
+  "Admin Password": "நிர்வாகி கடவுச்சொல்",
+  "Create Society": "சங்கத்தை உருவாக்கவும்"
 };
 
 interface LanguageContextType {
@@ -1369,7 +1393,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('si'); // Default to Sinhala
+  const [language, setLanguage] = useState<Language>('en'); // Default to English
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === 'en' ? 'si' : 'en'));
