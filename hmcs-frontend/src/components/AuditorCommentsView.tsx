@@ -136,7 +136,7 @@ export default function AuditorCommentsView() {
         <div className="max-w-5xl mx-auto flex justify-between items-start">
           <div>
             <h2 className="text-xl font-black text-slate-800 flex items-center gap-3">
-              <div className="p-2 bg-blue-100 text-blue-600 rounded-xl">
+              <div className="p-2 bg-[#FDF2F8] text-[#880E4F] rounded-xl border border-[#EBDCE5]">
                 <MessageSquare size={20} />
               </div>
               {t('Auditor Comments & Remarks')}
@@ -163,7 +163,7 @@ export default function AuditorCommentsView() {
       </div>
 
       <div className="flex-1 p-6 overflow-y-auto">
-        <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-sm border border-[#EBDCE5] overflow-hidden">
           {filteredComments.length === 0 ? (
             <div className="text-center py-16">
               <MessageSquare size={48} className="mx-auto text-slate-300 mb-4" />
@@ -174,7 +174,7 @@ export default function AuditorCommentsView() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <tr className="bg-[#FDF7FA] border-b border-[#EBDCE5] text-xs font-bold text-slate-500 uppercase tracking-wider">
                     <th className="p-4">{t('Date & Time')}</th>
                     <th className="p-4">{t('ගැටලුව පවතින ශාඛාව')}</th>
                     <th className="p-4">{t('Auditor')}</th>
@@ -188,7 +188,7 @@ export default function AuditorCommentsView() {
                     const parsed = parseComment(comment.comment);
                     const createdDate = new Date(comment.createdAt);
                     return (
-                      <tr key={comment.id} className="hover:bg-slate-50/50 transition-colors">
+                      <tr key={comment.id} className="hover:bg-[#FDF7FA]/50 transition-colors">
                         <td className="p-4 align-top whitespace-nowrap">
                           <div className="flex flex-col gap-1 text-xs font-medium text-slate-600">
                             <span className="flex items-center gap-1.5">
@@ -203,7 +203,7 @@ export default function AuditorCommentsView() {
                         </td>
                         <td className="p-4 align-top whitespace-nowrap">
                           {parsed.branch && (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#880E4F] bg-[#FDF2F8] px-2.5 py-1 rounded-lg border border-[#EBDCE5]">
                               <MapPin size={13} />
                               {t(comment.branchId ? getBranchNameStr(comment.branchId) : parsed.branch)}
                             </span>

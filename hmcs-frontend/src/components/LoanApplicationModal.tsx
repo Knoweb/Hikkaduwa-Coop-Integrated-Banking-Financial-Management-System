@@ -102,12 +102,12 @@ const LoanApplicationModal = ({ onClose }: { onClose: () => void }) => {
       <div className="bg-white rounded-3xl w-full max-w-6xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4 flex justify-between items-center">
+        <div className="coop-gradient-primary px-6 py-4 flex justify-between items-center">
           <div>
             <h3 className="text-xl font-bold text-white flex items-center gap-3 tracking-tight">
-              <FileText size={24} className="text-indigo-200" /> 
+              <FileText size={24} className="text-white/80" /> 
               {t(`ණය වර්ගය තෝරන්න`)}</h3>
-            <p className="text-indigo-100 text-xs mt-0.5 font-medium opacity-90">{t(`Select a loan type to proceed with your application`)}</p>
+            <p className="text-white/80 text-xs mt-0.5 font-medium opacity-90">{t(`Select a loan type to proceed with your application`)}</p>
           </div>
           <button 
             onClick={onClose} 
@@ -128,13 +128,13 @@ const LoanApplicationModal = ({ onClose }: { onClose: () => void }) => {
                 <button 
                   key={type.loanTypeId}
                   onClick={() => setSelectedLoanType(type)}
-                  className="relative flex flex-col items-center p-4 rounded-2xl bg-white hover:bg-slate-50 transition-all duration-300 text-center group border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1"
+                  className="relative flex flex-col items-center p-4 rounded-2xl bg-white hover:bg-[#FDF7FA] transition-all duration-300 text-center group border border-[#EBDCE5] shadow-sm hover:shadow-xl hover:-translate-y-1"
                 >
                   <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3 border-2 shadow-inner group-hover:scale-110 transition-transform duration-300 ${colorClass}`}>
                     <Icon size={24} strokeWidth={2.5} />
                   </div>
                   
-                  <div className="font-bold text-slate-800 text-[11px] leading-snug group-hover:text-indigo-600 transition-colors line-clamp-3 h-12 flex items-center justify-center w-full px-1">
+                  <div className="font-bold text-slate-800 text-[11px] leading-snug group-hover:text-[#880E4F] transition-colors line-clamp-3 h-12 flex items-center justify-center w-full px-1">
                     {t(type.name)}
                   </div>
                   

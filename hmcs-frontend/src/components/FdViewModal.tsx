@@ -111,9 +111,9 @@ export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: F
       <div className={`bg-slate-50 w-full ${activeTab === 'RECEIPT' ? 'max-w-[1050px]' : 'max-w-4xl'} rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden border border-slate-200 print:shadow-none print:border-none print:max-h-none`}>
         
         {/* Header - Hidden in print */}
-        <div className="flex items-center justify-between p-4 bg-white border-b border-slate-200 print:hidden shrink-0">
+        <div className="flex items-center justify-between p-4 coop-header-bar border-b border-[#EBDCE5] print:hidden shrink-0">
           <div className="flex items-center gap-4">
-            <div className="p-2 bg-emerald-50 text-[#025a4e] rounded-xl">
+            <div className="p-2 bg-[#FDF2F8] text-[#880E4F] rounded-xl border border-[#EBDCE5]">
               <FileText size={20} />
             </div>
             <div>
@@ -123,20 +123,20 @@ export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: F
           </div>
           
           <div className="flex items-center gap-2">
-            <div className="bg-slate-100 p-1 rounded-lg flex items-center mr-4 border border-slate-200">
+            <div className="bg-white/80 p-1 rounded-lg flex items-center mr-4 border border-[#EBDCE5]">
               <button 
                 onClick={() => setActiveTab('APP')}
-                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === 'APP' ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === 'APP' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm border border-[#EBDCE5]' : 'text-slate-500 hover:text-slate-700'}`}
               >
                 {t(`අයදුම්පත`)}</button>
               <button 
                 onClick={() => setActiveTab('RECEIPT')}
-                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === 'RECEIPT' ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === 'RECEIPT' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm border border-[#EBDCE5]' : 'text-slate-500 hover:text-slate-700'}`}
               >
                 {t(`කුවිතාන්සිය`)}</button>
             </div>
 
-            <button onClick={handlePrint} className="p-2 text-slate-400 hover:text-[#025a4e] hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-200" title={t(`මුද්‍රණය කරන්න`)}>
+            <button onClick={handlePrint} className="p-2 text-slate-400 hover:text-[#880E4F] hover:bg-[#FDF2F8] rounded-lg transition-colors border border-transparent hover:border-[#EBDCE5]" title={t(`මුද්‍රණය කරන්න`)}>
               <Printer size={18} />
             </button>
             <button onClick={onClose} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors ml-2">
@@ -164,9 +164,9 @@ export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: F
                 
                 {/* Common Bank Header for Print */}
                 <div className="text-center mb-6">
-                  <h1 className="text-2xl font-black text-[#025a4e] tracking-tight">{societyNameEn.toUpperCase()}</h1>
-                  <p className="text-emerald-700 text-sm font-medium mt-1">FIXED DEPOSIT CERTIFICATE</p>
-                  <p className="text-emerald-600/70 text-xs mt-0.5">{branchNameEn} Branch</p>
+                  <h1 className="text-2xl font-black text-[#880E4F] tracking-tight">{societyNameEn.toUpperCase()}</h1>
+                  <p className="text-[#66093B] text-sm font-medium mt-1">FIXED DEPOSIT CERTIFICATE</p>
+                  <p className="text-[#880E4F]/70 text-xs mt-0.5">{branchNameEn} Branch</p>
                 </div>
 
                 {/* Step 1: Member Details */}
@@ -186,11 +186,11 @@ export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: F
                       <label className="block text-xs font-bold text-slate-600 uppercase mb-2">{t(`ගිණුම් වර්ගය (ACCOUNT TYPE)`)}</label>
                       <div className="flex gap-6 mt-3">
                         <label className="flex items-center gap-2 cursor-not-allowed opacity-80">
-                          <input type="radio" checked={!fd.memberId2} readOnly className="w-5 h-5 text-[#025a4e] border-slate-300" />
+                          <input type="radio" checked={!fd.memberId2} readOnly className="w-5 h-5 text-[#880E4F] border-slate-300" />
                           <span className="font-bold text-slate-700">{t(`තනි ගිණුමක් (Individual)`)}</span>
                         </label>
                         <label className="flex items-center gap-2 cursor-not-allowed opacity-80">
-                          <input type="radio" checked={!!fd.memberId2} readOnly className="w-5 h-5 text-[#025a4e] border-slate-300" />
+                          <input type="radio" checked={!!fd.memberId2} readOnly className="w-5 h-5 text-[#880E4F] border-slate-300" />
                           <span className="font-bold text-slate-700">{t(`හවුල් ගිණුමක් (Joint)`)}</span>
                         </label>
                       </div>
@@ -277,7 +277,7 @@ export function FdViewModal({ fd: fdProp, members, savingsAccounts, onClose }: F
                       <div>
                         <label className="block text-xs font-bold text-slate-500 uppercase mb-1">{t(`බදු ආකෘති පත්‍රය (TAX FORM)`)}</label>
                         <div className="font-semibold text-slate-800 flex items-center gap-2">
-                          <input type="checkbox" checked={fd.hasSubmittedTaxForm || false} readOnly className="w-4 h-4 text-[#025a4e] bg-slate-100 border-slate-300 rounded cursor-not-allowed pointer-events-none" />
+                          <input type="checkbox" checked={fd.hasSubmittedTaxForm || false} readOnly className="w-4 h-4 text-[#880E4F] bg-slate-100 border-slate-300 rounded cursor-not-allowed pointer-events-none" />
                           <span className="text-sm">{fd.hasSubmittedTaxForm ? 'ලබා දී ඇත' : 'ලබා දී නැත'}</span>
                         </div>
                       </div>

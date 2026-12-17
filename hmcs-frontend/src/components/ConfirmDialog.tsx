@@ -36,9 +36,9 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       confirmBtn: 'bg-amber-500 hover:bg-amber-600 shadow-amber-200',
     },
     info: {
-      icon: <CheckCircle size={28} className="text-blue-500" />,
-      iconBg: 'bg-blue-50 border-blue-100',
-      confirmBtn: 'bg-blue-600 hover:bg-blue-700 shadow-blue-200',
+      icon: <CheckCircle size={28} className="text-[#880E4F]" />,
+      iconBg: 'bg-[#FDF2F8] border-[#EBDCE5]',
+      confirmBtn: 'coop-gradient-primary hover:opacity-95 shadow-[#880E4F]/20',
     },
   };
 
@@ -61,7 +61,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         style={{ animation: 'slideUp 0.2s ease-out' }}
       >
         {/* Top accent line */}
-        <div className={`h-1 w-full ${variant === 'danger' ? 'bg-red-500' : variant === 'warning' ? 'bg-amber-500' : 'bg-blue-500'}`} />
+        <div className={`h-1 w-full ${variant === 'danger' ? 'bg-red-500' : variant === 'warning' ? 'bg-amber-500' : 'coop-gradient-primary'}`} />
 
         <div className="p-6">
           {/* Icon */}

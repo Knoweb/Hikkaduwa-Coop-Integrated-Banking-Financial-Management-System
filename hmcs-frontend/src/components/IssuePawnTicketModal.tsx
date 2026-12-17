@@ -144,7 +144,7 @@ export default function IssuePawnTicketModal({ branchId, onClose, onSuccess }: {
                 </div>
               </div>
               <div className="flex justify-between items-center mb-6">
-                <button type="button" onClick={() => setSelectedMember(null)} className="text-xs text-blue-600 hover:underline">Change Member</button>
+                <button type="button" onClick={() => setSelectedMember(null)} className="text-xs text-[#880E4F] hover:underline">Change Member</button>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

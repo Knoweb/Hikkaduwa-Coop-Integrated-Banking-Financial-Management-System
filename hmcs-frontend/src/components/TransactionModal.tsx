@@ -26,7 +26,7 @@ interface Props {
 export default function TransactionModal({ accountId, accountNumber, accountType, balance = 0, accountHolder = 'N/A', action, onClose, onSuccess, allAccounts = [], members = [], isMatured = false, linkedSavingsAccount, memberId, penaltyAmount, principalAmount }: Props) {
   const { t, language } = useLanguage();
   const [showConfirm, setShowConfirm] = useState(false);
-  if ((window as any).__isAdminView) return <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div className="bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full text-center"><h3 className="text-xl font-bold text-red-600 mb-2">Access Denied</h3><p className="text-slate-600 mb-6">System Administrators are in Read-Only mode and cannot perform transactions or open accounts.</p><button onClick={typeof onClose !== 'undefined' ? onClose : () => {}} className="bg-slate-800 text-white px-6 py-2 rounded-xl font-semibold hover:bg-slate-700">Close</button></div></div>;
+  if ((window as any).__isAdminView) return <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div className="bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full text-center"><h3 className="text-xl font-bold text-red-600 mb-2">Access Denied</h3><p className="text-slate-600 mb-6">System Administrators are in Read-Only mode and cannot perform transactions or open accounts.</p><button onClick={typeof onClose !== 'undefined' ? onClose : () => {}} className="coop-gradient-primary text-white px-6 py-2 rounded-xl font-semibold hover:opacity-95">Close</button></div></div>;
   const [internalAccNo, setInternalAccNo] = useState(accountNumber || '');
   const [internalAccId, setInternalAccId] = useState(accountId || '');
   const [amount, setAmount] = useState<number | ''>('');
@@ -415,7 +415,7 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                     disabled={loading}
                     className={`flex-1 py-3.5 text-white rounded-xl font-bold shadow-sm transition-all flex justify-center items-center gap-2 ${
                       details.color === 'emerald' ? 'bg-emerald-600 hover:bg-emerald-700' :
-                      details.color === 'red' ? 'bg-red-600 hover:bg-red-700' : 'bg-slate-800'
+                      details.color === 'red' ? 'bg-red-600 hover:bg-red-700' : 'coop-gradient-primary hover:opacity-95'
                     }`}
                   >
                     {loading ? (
@@ -444,7 +444,7 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                           value={internalAccNo}
                           onChange={e => setInternalAccNo(e.target.value)}
                           placeholder="Enter exact Account No..."
-                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-lg font-bold font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 tracking-wider"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-lg font-bold font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#880E4F] tracking-wider"
                         />
                       </div>
                     )}
@@ -461,10 +461,10 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                   </div>
                   
                   {isAccountSelected && (
-                    <div className={`border-2 px-5 py-3 rounded-xl shadow-sm text-right ${action === 'WITHDRAW' ? 'bg-blue-50 border-blue-200' : 'bg-emerald-50 border-emerald-200'}`}>
-                      <span className={`text-xs font-black uppercase tracking-wider block mb-1 ${action === 'WITHDRAW' ? 'text-blue-600' : 'text-emerald-600'}`}>
+                    <div className={`border-2 px-5 py-3 rounded-xl shadow-sm text-right ${action === 'WITHDRAW' ? 'bg-[#FDF2F8] border-[#EBDCE5]' : 'bg-emerald-50 border-emerald-200'}`}>
+                      <span className={`text-xs font-black uppercase tracking-wider block mb-1 ${action === 'WITHDRAW' ? 'text-[#880E4F]' : 'text-emerald-600'}`}>
                         {t(`ලබාගත හැකි ශේෂය (Available)`)}</span>
-                      <div className={`text-3xl font-black tracking-tight font-mono ${action === 'WITHDRAW' ? 'text-blue-700' : 'text-emerald-700'}`}>
+                      <div className={`text-3xl font-black tracking-tight font-mono ${action === 'WITHDRAW' ? 'text-[#880E4F]' : 'text-emerald-700'}`}>
                         <span className="text-xl mr-1">Rs.</span>
                         {availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                       </div>
@@ -515,8 +515,8 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                   )}
 
                   {action === 'CLOSE_FD' && isMatured && (
-                    <div className="p-4 bg-blue-50 rounded-xl border border-blue-200 mb-6 flex gap-3 text-blue-800 text-sm">
-                      <CheckCircle size={24} className="shrink-0 text-blue-500" />
+                    <div className="p-4 bg-[#FDF7FA] rounded-xl border border-[#EBDCE5] mb-6 flex gap-3 text-[#880E4F] text-sm">
+                      <CheckCircle size={24} className="shrink-0 text-[#880E4F]" />
                       <div>
                         <p className="font-bold mb-1">{t(`ගිණුම කල්පිරී ඇත`)}</p>
                         <p>{t(`මෙම ස්ථාවර තැන්පතුව සම්පූර්ණයෙන්ම කල්පිරී ඇති බැවින්, සම්පූර්ණ මුදල සම්බන්ධිත ඉතුරුම් ගිණුමට බැර කරනු ඇත.`)}</p>
@@ -560,7 +560,7 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                               ))}
                             </select>
                           ) : (
-                            <span className="font-mono font-bold text-indigo-700 text-lg">
+                            <span className="font-mono font-bold text-[#880E4F] text-lg">
                               {linkedSavingsAccount}
                             </span>
                           )}
@@ -647,8 +647,8 @@ export default function TransactionModal({ accountId, accountNumber, accountType
                     needsManagerOverride ? 'bg-amber-500 hover:bg-amber-600 shadow-amber-500/20' :
                     details.color === 'emerald' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20' :
                     details.color === 'red' ? 'bg-red-600 hover:bg-red-700 shadow-red-600/20' :
-                    details.color === 'indigo' ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20' :
-                    'bg-slate-800 hover:bg-slate-900 shadow-slate-800/20'
+                    details.color === 'indigo' ? 'coop-gradient-primary hover:opacity-95 shadow-[#880E4F]/20' :
+                    'coop-gradient-primary hover:opacity-95 shadow-[#880E4F]/20'
                   }`}
                 >
                   {loading ? <span className="animate-spin border-2 border-white/20 border-t-white rounded-full w-5 h-5"></span> : (needsManagerOverride ? 'Request Manager Approval' : details.submitText)}
@@ -663,7 +663,7 @@ export default function TransactionModal({ accountId, accountNumber, accountType
         {action === 'WITHDRAW' && !isMinorAccount && (
           <div className="w-full md:w-2/5 bg-slate-50 border-l border-slate-200 p-6 flex flex-col justify-center">
             <div className="text-center mb-6">
-              <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 bg-[#FDF2F8] text-[#880E4F] rounded-full flex items-center justify-center mx-auto mb-3">
                 <Fingerprint size={24} />
               </div>
               <h4 className="text-sm font-bold text-slate-800 uppercase tracking-widest">{t(`නිදර්ශක අත්සන`)}<br/><span className="text-[10px] text-slate-500">(Specimen Signature)</span></h4>

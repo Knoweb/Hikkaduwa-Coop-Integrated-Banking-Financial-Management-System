@@ -551,8 +551,8 @@ export default function NormalLoanForm({ loanTypeId, onClose }: NormalLoanFormPr
                   {formData.nic && isValidNIC(formData.nic) && (
                     <div className="mt-1">
                       {applicantDbStatus.checking ? (
-                        <p className="text-[11px] font-semibold text-blue-600 animate-pulse flex items-center gap-1">
-                          <span className="animate-spin w-3 h-3 border border-blue-600 border-t-transparent rounded-full inline-block"></span>
+                        <p className="text-[11px] font-semibold text-[#880E4F] animate-pulse flex items-center gap-1">
+                          <span className="animate-spin w-3 h-3 border border-[#880E4F] border-t-transparent rounded-full inline-block"></span>
                           පද්ධතියේ සාමාජික දත්ත පරීක්ෂා කරමින්... (Checking Live DB...)
                         </p>
                       ) : applicantDbStatus.foundMember ? (
@@ -842,8 +842,8 @@ export default function NormalLoanForm({ loanTypeId, onClose }: NormalLoanFormPr
                       {(formData as any)[gKey].nic && isValidNIC((formData as any)[gKey].nic) && (
                         <div className="mt-1">
                           {guarantorDbStatus[gKey]?.checking ? (
-                            <p className="text-[11px] font-semibold text-blue-600 animate-pulse flex items-center gap-1">
-                              <span className="animate-spin w-3 h-3 border border-blue-600 border-t-transparent rounded-full inline-block"></span>
+                            <p className="text-[11px] font-semibold text-[#880E4F] animate-pulse flex items-center gap-1">
+                              <span className="animate-spin w-3 h-3 border border-[#880E4F] border-t-transparent rounded-full inline-block"></span>
                               ඇපකරු පද්ධතියේ පරීක්ෂා කරමින්... (Checking Live DB...)
                             </p>
                           ) : guarantorDbStatus[gKey]?.foundMember ? (

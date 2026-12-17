@@ -235,7 +235,7 @@ export default function PawnTicketViewModal({ ticket, onClose, onPay }: { ticket
           <button onClick={onClose} className="px-5 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition">
             Close
           </button>
-          <button onClick={handlePrint} className="px-5 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-xl transition flex items-center gap-2">
+          <button onClick={handlePrint} className="px-5 py-2 text-sm font-semibold text-white coop-gradient-primary hover:opacity-95 rounded-xl transition flex items-center gap-2">
             <FileText size={16} /> Print Ticket
           </button>
         </div>

@@ -132,10 +132,10 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl w-full max-w-2xl flex flex-col max-h-[90vh] shadow-2xl">
-        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-[#01443b] text-white rounded-t-2xl">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center coop-gradient-primary text-white rounded-t-2xl">
           <div>
             <h2 className="text-xl font-bold">{t(`ස්ථාවර තැන්පතුව අලුත් කිරීම`)}</h2>
-            <p className="text-emerald-100 text-sm">Renew Fixed Deposit</p>
+            <p className="text-white/80 text-sm">Renew Fixed Deposit</p>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors text-white">
             <X size={20} />
@@ -169,7 +169,7 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
                   required
                   value={formData.category}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#01443b] focus:outline-none text-sm"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#880E4F] focus:outline-none text-sm"
                 >
                   <option value="">{t(`-- තෝරන්න --`)}</option>
                   {uniqueCategories.map(cat => (
@@ -186,7 +186,7 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
                   value={formData.termMonths}
                   onChange={handleInputChange}
                   disabled={!formData.category}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#01443b] focus:outline-none text-sm disabled:opacity-50"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#880E4F] focus:outline-none text-sm disabled:opacity-50"
                 >
                   <option value="">{t(`-- තෝරන්න --`)}</option>
                   {availableTerms.map(term => (
@@ -202,7 +202,7 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
                   required
                   value={formData.interestPayoutMethod}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#01443b] focus:outline-none text-sm"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#880E4F] focus:outline-none text-sm"
                 >
                   <option value="AT_MATURITY">{t(`කල් පිරුණම එකවර ගැනීම (At Maturity)`)}</option>
                   <option value="MONTHLY">{t(`මාසිකව ගැනීම (Monthly)`)}</option>
@@ -216,7 +216,7 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
                   required
                   value={formData.maturityInstruction}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#01443b] focus:outline-none text-sm"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#880E4F] focus:outline-none text-sm"
                 >
                   <option value="REINVEST_PRINCIPAL_AND_INTEREST">{t(`1. මුල් මුදල සහ පොළිය නැවත ආයෝජනය කිරීම`)}</option>
                   <option value="REINVEST_PRINCIPAL_PAY_INTEREST">{t(`2. මුල් මුදල නැවත ආයෝජනය කර, පොළිය ඉතුරුම් ගිණුමට`)}</option>
@@ -225,9 +225,9 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
               </div>
             </div>
 
-            <div className="bg-[#025a4e]/5 p-4 rounded-xl border border-[#025a4e]/20 flex justify-between items-center mt-6">
-              <span className="text-sm font-bold text-[#01443b]">{t(`අදාළ වන පොලී අනුපාතය (Applicable Interest Rate):`)}</span>
-              <span className="text-xl font-black text-[#01443b]">{getInterestRate()}%</span>
+            <div className="bg-[#FDF2F8] p-4 rounded-xl border border-[#EBDCE5] flex justify-between items-center mt-6">
+              <span className="text-sm font-bold text-[#880E4F]">{t(`අදාළ වන පොලී අනුපාතය (Applicable Interest Rate):`)}</span>
+              <span className="text-xl font-black text-[#880E4F]">{getInterestRate()}%</span>
             </div>
 
             <div className="pt-6 border-t border-slate-100 flex justify-end gap-3">
@@ -240,7 +240,7 @@ export default function RenewFixedDepositModal({ fd, onClose, onSuccess }: Props
               <button
                 type="submit"
                 disabled={loading || !formData.fdTypeId}
-                className="px-8 py-2.5 rounded-xl text-sm font-bold text-white bg-[#01443b] hover:bg-[#025a4e] transition-colors flex items-center gap-2 disabled:opacity-50"
+                className="px-8 py-2.5 rounded-xl text-sm font-bold text-white coop-gradient-primary hover:opacity-95 transition-colors flex items-center gap-2 disabled:opacity-50"
               >
                 {loading ? 'කරුණාකර රැඳී සිටින්න...' : 'අලුත් කරන්න (Renew)'}
               </button>

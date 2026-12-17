@@ -55,12 +55,12 @@ export default function GlobalLoanSearchModal({ onClose, onSelectLoan, currentBr
       <div className="bg-white rounded-2xl w-full max-w-3xl flex flex-col max-h-[85vh] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 bg-gradient-to-r from-blue-700 to-indigo-700 text-white shrink-0">
+        <div className="flex items-center justify-between p-6 coop-gradient-primary text-white shrink-0">
           <div>
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Search size={20} />
               {t(`ඕනෑම ශාඛාවකින් වාරික ගෙවීම (Cross-Branch Repayment)`)}</h2>
-            <p className="text-blue-100 text-xs mt-1">{t(`ගනුදෙනුකරුගේ නම, ජා.හැ.අ, සාමාජික අංකය හෝ ගිණුම් අංකය මගින් සොයන්න`)}</p>
+            <p className="text-white/80 text-xs mt-1">{t(`ගනුදෙනුකරුගේ නම, ජා.හැ.අ, සාමාජික අංකය හෝ ගිණුම් අංකය මගින් සොයන්න`)}</p>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-white/20 rounded-xl transition">
             <X size={20} />
@@ -77,7 +77,7 @@ export default function GlobalLoanSearchModal({ onClose, onSelectLoan, currentBr
               placeholder={t(`නම, NIC, සාමාජික අංකය හෝ ගිණුම් අංකය ඇතුලත් කරන්න...`)}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-sm font-medium"
+              className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] focus:bg-white transition-all text-sm font-medium"
             />
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function GlobalLoanSearchModal({ onClose, onSelectLoan, currentBr
         <div className="flex-1 overflow-y-auto p-6 bg-slate-50/50">
           {loading ? (
             <div className="flex flex-col items-center justify-center h-48 text-slate-400">
-              <Loader2 size={32} className="animate-spin mb-3 text-blue-500" />
+              <Loader2 size={32} className="animate-spin mb-3 text-[#880E4F]" />
               <p className="text-sm font-medium">{t(`දත්ත ලබා ගනිමින් පවතී...`)}</p>
             </div>
           ) : !search.trim() ? (
@@ -108,9 +108,9 @@ export default function GlobalLoanSearchModal({ onClose, onSelectLoan, currentBr
                 const isOtherBranch = currentBranchId && loan.branchId !== currentBranchId;
 
                 return (
-                  <div key={loan.loanId} className={`p-4 rounded-xl border flex items-center justify-between transition-all hover:shadow-md ${isOtherBranch ? 'bg-amber-50/30 border-amber-200 hover:border-amber-300' : 'bg-white border-slate-200 hover:border-blue-300'}`}>
+                  <div key={loan.loanId} className={`p-4 rounded-xl border flex items-center justify-between transition-all hover:shadow-md ${isOtherBranch ? 'bg-amber-50/30 border-amber-200 hover:border-amber-300' : 'bg-white border-[#EBDCE5] hover:border-[#880E4F]/40'}`}>
                     <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold shadow-sm ${isOtherBranch ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}`}>
+                      <div className={`w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold shadow-sm ${isOtherBranch ? 'bg-amber-100 text-amber-700' : 'bg-[#FDF2F8] text-[#880E4F]'}`}>
                         {name.charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -131,7 +131,7 @@ export default function GlobalLoanSearchModal({ onClose, onSelectLoan, currentBr
                     </div>
                     <button
                       onClick={() => onSelectLoan(loan)}
-                      className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg shadow-sm transition-all"
+                      className="px-5 py-2.5 coop-gradient-primary hover:opacity-95 text-white text-sm font-bold rounded-lg shadow-sm transition-all"
                     >
                       {t(`ගෙවීම් කරන්න (Pay)`)}</button>
                   </div>

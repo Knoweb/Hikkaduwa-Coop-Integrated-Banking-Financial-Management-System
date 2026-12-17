@@ -123,7 +123,7 @@ export default function FieldOfficerEvalDetailsModal({ loan, onClose }: Props) {
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
             <div className="bg-slate-50 px-4 py-3 border-b border-slate-200">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                <CreditCard size={14} className="text-indigo-600" />
+                <CreditCard size={14} className="text-[#880E4F]" />
                 {t('ණය විස්තර (Loan Details)')}
               </h4>
             </div>
@@ -149,7 +149,7 @@ export default function FieldOfficerEvalDetailsModal({ loan, onClose }: Props) {
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="bg-slate-50 px-4 py-3 border-b border-slate-200">
                 <h4 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                  <User size={14} className="text-indigo-600" />
+                  <User size={14} className="text-[#880E4F]" />
                   {t('අයදුම්කරු විස්තර (Applicant Details)')}
                 </h4>
               </div>

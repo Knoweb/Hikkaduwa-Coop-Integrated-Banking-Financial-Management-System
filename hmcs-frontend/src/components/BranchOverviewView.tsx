@@ -97,7 +97,7 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#880E4F]"></div>
       </div>
     );
   }
@@ -133,18 +133,18 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('members')}>
+        <div className="bg-white p-5 rounded-2xl border border-[#EBDCE5]/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('members')}>
           <div>
-            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-blue-600 transition-colors">{t('Total Members')}</p>
+            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-[#880E4F] transition-colors">{t('Total Members')}</p>
             <h3 className="text-2xl font-black text-slate-800">{activeMembers}</h3>
             <p className="text-xs text-slate-400 mt-1">+{nonMembers} {t('Non-members')}</p>
           </div>
-          <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+          <div className="w-12 h-12 bg-[#FDF2F8] text-[#880E4F] rounded-xl flex items-center justify-center group-hover:bg-[#880E4F] group-hover:text-white transition-colors">
             <Users size={24} />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('savings')}>
+        <div className="bg-white p-5 rounded-2xl border border-[#EBDCE5]/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('savings')}>
           <div>
             <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-emerald-600 transition-colors">{t('Savings')}</p>
             <h3 className="text-xl font-black text-slate-800">{formatCurrency(totalSavings)}</h3>
@@ -155,7 +155,7 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('fds')}>
+        <div className="bg-white p-5 rounded-2xl border border-[#EBDCE5]/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('fds')}>
           <div>
             <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-teal-600 transition-colors">{t('Fixed Deposits')}</p>
             <h3 className="text-xl font-black text-slate-800">{formatCurrency(totalFDs)}</h3>
@@ -166,24 +166,24 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('loans')}>
+        <div className="bg-white p-5 rounded-2xl border border-[#EBDCE5]/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('loans')}>
           <div>
-            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-indigo-600 transition-colors">{t('Outstanding Loans')}</p>
+            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-[#343194] transition-colors">{t('Outstanding Loans')}</p>
             <h3 className="text-xl font-black text-slate-800">{formatCurrency(totalLoansOutstanding)}</h3>
             <p className="text-xs text-slate-400 mt-1">{loans.filter(l => l.status === 'ACTIVE' || l.status === 'COMPLETED').length} {t('Active Loans')}</p>
           </div>
-          <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+          <div className="w-12 h-12 bg-[#F4F3FF] text-[#343194] rounded-xl flex items-center justify-center group-hover:bg-[#343194] group-hover:text-white transition-colors">
             <FileText size={24} />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('pawning')}>
+        <div className="bg-white p-5 rounded-2xl border border-[#EBDCE5]/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer group" onClick={() => setTab('pawning')}>
           <div>
-            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-purple-600 transition-colors">{t('Pawning Advances')}</p>
+            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1 group-hover:text-[#930C53] transition-colors">{t('Pawning Advances')}</p>
             <h3 className="text-xl font-black text-slate-800">{formatCurrency(totalPawningAdvances)}</h3>
             <p className="text-xs text-slate-400 mt-1">{pawningTickets.filter(p => p.status === 'ACTIVE').length} {t('Active Tickets')}</p>
           </div>
-          <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
+          <div className="w-12 h-12 bg-[#FDF2F8] text-[#930C53] rounded-xl flex items-center justify-center group-hover:bg-[#930C53] group-hover:text-white transition-colors">
             <Scale size={24} />
           </div>
         </div>
@@ -195,7 +195,7 @@ const BranchOverviewView: React.FC<BranchOverviewViewProps> = ({
         {/* Loan Distribution */}
         <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
           <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <Activity size={18} className="text-blue-500" /> {t(`Loan Portfolio Distribution`)}
+            <Activity size={18} className="text-[#880E4F]" /> {t(`Loan Portfolio Distribution`)}
           </h3>
           {loanPieData.length > 0 ? (
             <div className="h-[300px]">

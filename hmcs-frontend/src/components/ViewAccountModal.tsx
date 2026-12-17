@@ -95,7 +95,7 @@ export default function ViewAccountModal({ account: accountProp, members, onClos
       <div className="w-full max-w-5xl relative shadow-2xl rounded-2xl bg-white flex flex-col max-h-[90vh]">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-[#025a4e] rounded-t-2xl text-white">
+        <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center coop-gradient-primary rounded-t-2xl text-white">
           <h2 className="text-lg font-bold">ගිණුම් තොරතුරු (Account Details) - {account.accountNumber}</h2>
           
           <div className="flex items-center gap-4">
@@ -200,10 +200,10 @@ export default function ViewAccountModal({ account: accountProp, members, onClos
           <div className="space-y-6 pt-4">
             <h3 className="text-base font-semibold text-gray-700 border-b pb-1.5">{t(`පෙර ශේෂය / මූලික තැන්පතුව (Brought Forward / Initial Deposit)`)}</h3>
             
-            <div className="bg-[#025a4e]/5 border border-[#025a4e]/20 p-5 rounded-xl flex items-center justify-between">
+            <div className="bg-[#FDF2F8] border border-[#EBDCE5] p-5 rounded-xl flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600 font-medium">{t(`පෙර ශේෂය / මූලික තැන්පතු මුදල (Brought Forward / Initial Deposit Amount)`)}</p>
-                <p className="text-2xl font-bold text-[#025a4e]">Rs. {(account.initialDeposit || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</p>
+                <p className="text-2xl font-bold text-[#880E4F]">Rs. {(account.initialDeposit || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-gray-500 mb-1">{t(`ගිණුම විවෘත කළ දිනය`)}</p>
@@ -216,7 +216,7 @@ export default function ViewAccountModal({ account: accountProp, members, onClos
 
         {/* Footer Buttons */}
         <div className="p-5 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
-          <button onClick={onClose} className="px-6 py-2.5 text-sm font-bold rounded-lg text-white bg-slate-800 hover:bg-slate-700 transition shadow-sm">
+          <button onClick={onClose} className="px-6 py-2.5 text-sm font-bold rounded-lg text-white coop-gradient-primary hover:opacity-95 transition shadow-sm">
             {t(`වසන්න (Close)`)}</button>
         </div>
 

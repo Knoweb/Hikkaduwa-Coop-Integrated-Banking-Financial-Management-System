@@ -212,7 +212,7 @@ export default function DisasterLoanForm({ loanTypeId, onClose }: DisasterLoanFo
     <div className="bg-white shadow-2xl rounded-2xl w-full max-w-4xl flex flex-col h-[90vh] mx-auto">
       
       {/* Header */}
-      <div className="bg-[#025a4e] text-white p-5 border-b-4 border-teal-500 rounded-t-2xl shrink-0">
+      <div className="coop-gradient-primary text-white p-5 border-b-4 border-[#66093B] rounded-t-2xl shrink-0">
         <h1 className="text-xl font-bold tracking-wide text-center">{t(`සේවක ආපදා ණය ඉල්ලුම්පත`)}</h1>
       </div>
 
@@ -221,8 +221,8 @@ export default function DisasterLoanForm({ loanTypeId, onClose }: DisasterLoanFo
         <div onKeyDown={handleKeyDown} className="space-y-8 max-w-4xl mx-auto">
           
           {/* Search Section */}
-          <div className="bg-teal-50 p-5 rounded-xl border border-teal-100 flex flex-col items-start shadow-sm relative">
-            <label className="block text-sm font-bold text-teal-900 mb-2">{t(`සාමාජික අංකය, ජා.හැ.ප අංකය හෝ නම (Member No, NIC or Name) ලබා දී සොයන්න`)}</label>
+          <div className="bg-[#FDF7FA] p-5 rounded-xl border border-[#EBDCE5] flex flex-col items-start shadow-sm relative">
+            <label className="block text-sm font-bold text-[#880E4F] mb-2">{t(`සාමාජික අංකය, ජා.හැ.ප අංකය හෝ නම (Member No, NIC or Name) ලබා දී සොයන්න`)}</label>
             <div className="w-full relative">
               <input 
                 type="text" 
@@ -230,11 +230,11 @@ export default function DisasterLoanForm({ loanTypeId, onClose }: DisasterLoanFo
                 onChange={(e) => { setSearchQuery(e.target.value); setShowDropdown(true); }}
                 onFocus={() => setShowDropdown(true)}
                 placeholder="Enter ID or Name to auto-fill details..."
-                className="w-full rounded-lg border-teal-200 p-3 border focus:ring-2 focus:ring-teal-500 bg-white shadow-sm" 
+                className="w-full rounded-lg border-[#EBDCE5] p-3 border focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] bg-white shadow-sm" 
               />
               {isSearching && (
-                <div className="absolute right-3 top-3 text-teal-500">
-                   <span className="animate-spin inline-block w-5 h-5 border-2 border-teal-500 border-t-transparent rounded-full"></span>
+                <div className="absolute right-3 top-3 text-[#880E4F]">
+                   <span className="animate-spin inline-block w-5 h-5 border-2 border-[#880E4F] border-t-transparent rounded-full"></span>
                 </div>
               )}
               {showDropdown && searchResults.length > 0 && (
@@ -464,7 +464,7 @@ export default function DisasterLoanForm({ loanTypeId, onClose }: DisasterLoanFo
                 type="button" 
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#025a4e] hover:bg-[#01443b] text-white font-bold rounded-xl shadow-lg transition duration-200 disabled:opacity-50 text-base"
+                className="w-full sm:w-auto px-8 py-3.5 coop-gradient-primary hover:opacity-95 text-white font-bold rounded-xl shadow-lg transition duration-200 disabled:opacity-50 text-base"
             >
               {loading ? 'Processing...' : 'ශාඛා කළමනාකරුගේ අනුමැතිය සඳහා ඉදිරිපත් කරන්න (Submit for Approval)'}
             </button>

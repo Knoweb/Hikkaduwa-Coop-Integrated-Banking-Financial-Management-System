@@ -13,7 +13,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function PawningModule({ branchId, readOnly }: { branchId: number, readOnly?: boolean }) {
   const { t } = useLanguage();
-  if ((window as any).__isAdminView) return <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div className="bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full text-center"><h3 className="text-xl font-bold text-red-600 mb-2">Access Denied</h3><p className="text-slate-600 mb-6">System Administrators are in Read-Only mode and cannot perform transactions or open accounts.</p><button onClick={() => {}} className="bg-slate-800 text-white px-6 py-2 rounded-xl font-semibold hover:bg-slate-700">Close</button></div></div>;
+  if ((window as any).__isAdminView) return <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"><div className="bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full text-center"><h3 className="text-xl font-bold text-red-600 mb-2">Access Denied</h3><p className="text-slate-600 mb-6">System Administrators are in Read-Only mode and cannot perform transactions or open accounts.</p><button onClick={() => {}} className="coop-gradient-primary text-white px-6 py-2 rounded-xl font-semibold hover:opacity-95">Close</button></div></div>;
   const [tickets, setTickets] = useState<any[]>([]);
   const [members, setMembers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -155,7 +155,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                 <Banknote size={14} /> {t(`වාරික ගෙවීම`)}</button>
               <button 
                 onClick={() => setShowIssueModal(true)}
-                className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                className="flex items-center gap-2 coop-gradient-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <Plus size={14} /> {t(`නව උකස් පත්‍රිකාවක් නිකුත් කිරීම`)}</button>
             </>
@@ -184,10 +184,10 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
 
         <div 
           onClick={() => setFilter('APPROVED')}
-          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'APPROVED' ? 'bg-blue-50 border-blue-500 shadow-sm' : 'bg-white border-slate-100 hover:border-blue-200 shadow-sm'}`}
+          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'APPROVED' ? 'bg-[#FDF2F8] border-[#880E4F] shadow-sm' : 'bg-white border-slate-100 hover:border-[#EBDCE5] shadow-sm'}`}
         >
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`නිකුත් කළ යුතු`)}</p>
-          <p className={`text-2xl font-black ${filter === 'APPROVED' ? 'text-blue-700' : 'text-blue-500'}`}>{approvedCount}</p>
+          <p className={`text-2xl font-black ${filter === 'APPROVED' ? 'text-[#880E4F]' : 'text-[#930C53]'}`}>{approvedCount}</p>
           <p className="text-[10px] text-slate-400 mt-0.5">{t(`අනුමත කර ඇත`)}</p>
         </div>
 
@@ -220,10 +220,10 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
 
         <div 
           onClick={() => setFilter('REDEEMED')}
-          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'REDEEMED' ? 'bg-slate-100 border-slate-400 shadow-sm' : 'bg-white border-slate-100 hover:border-blue-200 shadow-sm'}`}
+          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'REDEEMED' ? 'bg-[#FDF2F8] border-[#880E4F] shadow-sm' : 'bg-white border-slate-100 hover:border-[#EBDCE5] shadow-sm'}`}
         >
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`නිදහස් කළ`)}</p>
-          <p className={`text-2xl font-black ${filter === 'REDEEMED' ? 'text-slate-700' : 'text-blue-600'}`}>{redeemedCount}</p>
+          <p className={`text-2xl font-black ${filter === 'REDEEMED' ? 'text-slate-700' : 'text-[#343194]'}`}>{redeemedCount}</p>
           <p className="text-[10px] text-slate-400 mt-0.5">{t(`බේරාගත් උකස්`)}</p>
         </div>
       </div>
@@ -236,7 +236,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder={t(`ටිකට් අංකය, සාමාජික අංකය, ජා.හැ.ප හෝ නම සොයන්න...`)}
-              className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+              className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] transition-all"
             />
           </div>
         </div>
@@ -258,7 +258,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
               {filteredTickets.length === 0 ? (
                 <tr><td colSpan={8} className="px-4 py-12 text-center text-slate-400 font-medium">{t(`උකස් ගිණුම් නොමැත. (No pawning tickets found)`)}</td></tr>
               ) : filteredTickets.map(ticket => (
-                <tr key={ticket.ticketId} className="hover:bg-slate-50 transition group">
+                <tr key={ticket.ticketId} className="hover:bg-[#FDF7FA]/60 transition group">
                   <td className="px-3 py-3 border-r border-slate-100 font-bold text-amber-700 whitespace-nowrap text-xs">{ticket.ticketNumber}</td>
                   <td className="px-3 py-3 border-r border-slate-100 font-semibold text-slate-800 text-xs">
                     <div className="flex items-center gap-2 whitespace-nowrap">
@@ -286,7 +286,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                       return (
                         <span className={`text-[11px] px-3 py-1.5 rounded-full font-bold tracking-wider whitespace-nowrap ${
                           displayStatus === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                          ticket.status === 'APPROVED' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                          ticket.status === 'APPROVED' ? 'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]' :
                           ticket.status === 'PENDING' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
                           displayStatus === 'REDEEMED' ? 'bg-slate-100 text-slate-700 border border-slate-200' :
                           displayStatus === 'NEARING' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
@@ -306,13 +306,13 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                     <div className="flex justify-center gap-2">
                       <button 
                         onClick={() => setSelectedTicket(enrichTicketWithMember(ticket))}
-                        className="px-2.5 py-1.5 rounded-lg text-[#025a4e] bg-emerald-50 hover:bg-emerald-100 transition-colors flex items-center justify-center border border-emerald-200/50 shadow-sm whitespace-nowrap gap-1 text-[11px] font-bold"
+                        className="px-2.5 py-1.5 rounded-lg text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] transition-colors flex items-center justify-center border border-[#EBDCE5] shadow-sm whitespace-nowrap gap-1 text-[11px] font-bold"
                       >
                         <Eye size={12} /> {t(`බලන්න`)}</button>
                       {ticket.status === 'APPROVED' && !readOnly && (
                         <button 
                           onClick={() => setDisburseTicket(enrichTicketWithMember(ticket))}
-                          className="px-2.5 py-1.5 rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors flex items-center justify-center shadow-sm whitespace-nowrap gap-1 text-[11px] font-bold"
+                          className="px-2.5 py-1.5 rounded-lg text-white coop-gradient-primary transition-colors flex items-center justify-center shadow-sm whitespace-nowrap gap-1 text-[11px] font-bold"
                         >
                           {t(`මුදල් නිකුත් කරන්න`)}</button>
                       )}

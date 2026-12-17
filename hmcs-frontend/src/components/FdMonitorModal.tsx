@@ -95,14 +95,14 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
       <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white shrink-0 shadow-md">
+        <div className="flex items-center justify-between p-5 coop-gradient-primary text-white shrink-0 shadow-md">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-white/20 backdrop-blur-sm rounded-xl">
               <Activity size={24} className="text-white" />
             </div>
             <div>
               <h2 className="text-lg font-black leading-tight tracking-wide">{t(`ස්ථාවර තැන්පතු තත්වය (FD Status)`)}</h2>
-              <p className="text-xs font-semibold text-indigo-100 mt-0.5">ගිණුම් අංකය: {fd.fdNumber}</p>
+              <p className="text-xs font-semibold text-white/80 mt-0.5">ගිණුම් අංකය: {fd.fdNumber}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-colors">
@@ -113,8 +113,8 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
         {/* Content */}
         <div className="p-6 overflow-y-auto">
           
-          <div className="flex items-center gap-3 mb-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+          <div className="flex items-center gap-3 mb-4 bg-[#FDF7FA] p-4 rounded-xl border border-[#EBDCE5]">
+            <div className="w-10 h-10 rounded-full coop-gradient-primary flex items-center justify-center text-white font-bold text-sm shadow-sm">
               {memberName.charAt(0)}
             </div>
             <div>
@@ -123,7 +123,7 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
             </div>
             <div className="ml-auto text-right">
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{t(`තැන්පතු මුදල (PRINCIPAL)`)}</p>
-              <p className="font-black text-indigo-700 text-lg">Rs. {Number(fd.principalAmount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+              <p className="font-black text-[#880E4F] text-lg">Rs. {Number(fd.principalAmount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
             </div>
           </div>
 
@@ -143,7 +143,7 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
                 const releaseAmt = isMatured ? totalMaturityValue : Math.max(0, principal - penalty);
                 onRelease(isMatured, releaseAmt, penalty, principal);
               }}
-              className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition-colors shadow-sm whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 px-4 py-2 coop-gradient-primary hover:opacity-95 text-white rounded-lg text-xs font-bold transition-colors shadow-sm whitespace-nowrap shrink-0"
             >
               <ArrowUpRight size={14} /> {t(`නිදහස් කරන්න`)}</button>
           </div>
@@ -159,14 +159,14 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
             </div>
             <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-1000 ease-out relative" 
+                className="h-full coop-gradient-primary rounded-full transition-all duration-1000 ease-out relative" 
                 style={{ width: `${progressPercent}%` }}
               >
                 <div className="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
               </div>
             </div>
             <div className="flex justify-between items-center mt-2">
-              <span className="text-[10px] font-bold text-slate-400">{t(`ගත වූ කාලය:`)}<span className="text-blue-600">{diffDays} දින</span></span>
+              <span className="text-[10px] font-bold text-slate-400">{t(`ගත වූ කාලය:`)}<span className="text-[#880E4F]">{diffDays} දින</span></span>
               <span className="text-[10px] font-bold text-slate-400">{t(`කල් පිරීමට:`)}<span className={isMatured ? 'text-rose-500' : 'text-amber-600'}>{daysToMaturityText}</span></span>
             </div>
           </div>
@@ -232,17 +232,17 @@ export default function FdMonitorModal({ fd, memberName, onClose, onRelease }: {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="bg-indigo-50 rounded-xl p-4 border border-indigo-100 flex flex-col justify-center shadow-sm">
-                <div className="flex items-center gap-2 mb-2 text-indigo-600">
+              <div className="bg-[#FDF2F8] rounded-xl p-4 border border-[#EBDCE5] flex flex-col justify-center shadow-sm">
+                <div className="flex items-center gap-2 mb-2 text-[#880E4F]">
                   <Wallet size={16} />
                   <span className="text-[11px] font-bold uppercase tracking-wider">{t(`කල් පිරෙන විට මුළු මුදල`)}</span>
                 </div>
-                <div className="font-mono text-xl font-black text-indigo-700">
+                <div className="font-mono text-xl font-black text-[#880E4F]">
                   Rs. {totalMaturityValue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                 </div>
-                <div className="flex justify-between items-center mt-2 pt-2 border-t border-indigo-200/50">
-                  <span className="text-[10px] text-indigo-600/80 font-bold">{t(`ඉදිරියට ලැබීමට ඇති පොළිය:`)}</span>
-                  <span className="font-mono text-[11px] font-black text-indigo-600">Rs. {remainingInterest.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                <div className="flex justify-between items-center mt-2 pt-2 border-t border-[#EBDCE5]">
+                  <span className="text-[10px] text-[#880E4F]/80 font-bold">{t(`ඉදිරියට ලැබීමට ඇති පොළිය:`)}</span>
+                  <span className="font-mono text-[11px] font-black text-[#880E4F]">Rs. {remainingInterest.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                 </div>
               </div>
 

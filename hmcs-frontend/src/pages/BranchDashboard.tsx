@@ -125,24 +125,24 @@ export const getBranchName = (branchId: number) => {
 };
 
 const ROLE_CONFIG: Record<string, { label: string; color: string; bg: string; gradient: string }> = {
-  BRANCH_MANAGER:       { label: 'Branch Manager',       color: 'text-blue-700',   bg: 'bg-blue-600',   gradient: 'from-blue-900 via-blue-800 to-slate-900' },
-  BANK_SERVICE_MANAGER: { label: 'Bank Service Manager', color: 'text-purple-700', bg: 'bg-purple-600', gradient: 'from-purple-900 via-purple-800 to-slate-900' },
-  LOAN_COMMITTEE:       { label: 'Loan Committee',       color: 'text-amber-700',  bg: 'bg-amber-600',  gradient: 'from-amber-900 via-amber-800 to-slate-900' },
-  SENIOR_OFFICER:       { label: 'Senior Officer',       color: 'text-teal-700',   bg: 'bg-teal-600',   gradient: 'from-teal-900 via-teal-800 to-slate-900' },
-  FIELD_OFFICER:        { label: 'Field Officer',        color: 'text-green-700',  bg: 'bg-green-600',  gradient: 'from-green-900 via-green-800 to-slate-900' },
-  TELLER:               { label: 'Teller',               color: 'text-red-700',    bg: 'bg-red-600',    gradient: 'from-red-900 via-red-800 to-slate-900' },
-  VALUER:               { label: 'Valuer',               color: 'text-yellow-700', bg: 'bg-yellow-600', gradient: 'from-yellow-900 via-yellow-800 to-slate-900' },
+  BRANCH_MANAGER:       { label: 'Branch Manager',       color: 'text-[#880E4F]',  bg: 'bg-[#880E4F]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  BANK_SERVICE_MANAGER: { label: 'Bank Service Manager', color: 'text-[#6C1D78]',  bg: 'bg-[#6C1D78]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  LOAN_COMMITTEE:       { label: 'Loan Committee',       color: 'text-[#880E4F]',  bg: 'bg-[#880E4F]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  SENIOR_OFFICER:       { label: 'Senior Officer',       color: 'text-[#343194]',  bg: 'bg-[#343194]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  FIELD_OFFICER:        { label: 'Field Officer',        color: 'text-[#66093B]',  bg: 'bg-[#66093B]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  TELLER:               { label: 'Teller',               color: 'text-[#930C53]',  bg: 'bg-[#930C53]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
+  VALUER:               { label: 'Valuer',               color: 'text-[#343194]',  bg: 'bg-[#343194]',  gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]' },
 };
 
 const BRANCH_THEMES: Record<number, { bg: string; gradient: string; color: string; logoBg: string }> = {
-  1: { color: 'text-blue-700',   bg: 'bg-blue-600',   gradient: 'from-blue-900 via-blue-800 to-slate-900',       logoBg: 'bg-blue-800' },
-  2: { color: 'text-purple-700', bg: 'bg-purple-600', gradient: 'from-purple-900 via-purple-800 to-slate-900',   logoBg: 'bg-purple-800' },
-  3: { color: 'text-green-700',  bg: 'bg-green-600',  gradient: 'from-green-900 via-green-800 to-slate-900',     logoBg: 'bg-green-800' },
-  4: { color: 'text-orange-700', bg: 'bg-orange-600', gradient: 'from-orange-900 via-orange-800 to-slate-900',   logoBg: 'bg-orange-800' },
-  5: { color: 'text-teal-700',   bg: 'bg-teal-600',   gradient: 'from-teal-900 via-teal-800 to-slate-900',       logoBg: 'bg-teal-800' },
-  6: { color: 'text-pink-700',   bg: 'bg-pink-600',   gradient: 'from-pink-900 via-pink-800 to-slate-900',       logoBg: 'bg-pink-800' },
-  7: { color: 'text-yellow-700', bg: 'bg-yellow-600', gradient: 'from-yellow-900 via-yellow-800 to-slate-900',   logoBg: 'bg-yellow-800' },
-  8: { color: 'text-red-700',    bg: 'bg-red-600',    gradient: 'from-red-900 via-red-800 to-slate-900',         logoBg: 'bg-red-800' },
+  1: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  2: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  3: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  4: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  5: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  6: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  7: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
+  8: { color: 'text-[#880E4F]', bg: 'bg-[#880E4F]', gradient: 'from-[#780B46] via-[#66093B] to-[#4A062B]', logoBg: 'bg-[#66093B]' },
 };
 
 const ROLE_NAV: Record<string, { icon?: any; label: string; key?: string; isSection?: boolean; subItems?: { icon?: any; label: string; key: string }[] }[]> = {
@@ -292,7 +292,7 @@ function QueueRow({ name, amount, status, date, onAction, actionLabel, actionCol
       </div>
       <div className="flex items-center gap-3">
         <span className={`text-xs px-2 py-1 rounded-full font-medium ${statusColors[status] || 'bg-slate-100 text-slate-600'}`}>{status}</span>
-        {onAction && <button onClick={onAction} className={`text-xs px-3 py-1.5 rounded-lg font-semibold text-white ${actionColor || 'bg-blue-600'} hover:opacity-90 transition`}>{actionLabel}</button>}
+        {onAction && <button onClick={onAction} className={`text-xs px-3 py-1.5 rounded-lg font-semibold text-white ${actionColor || 'coop-gradient-primary'} hover:opacity-90 transition`}>{actionLabel}</button>}
       </div>
     </div>
   );
@@ -465,10 +465,10 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-800 to-blue-600 text-white p-5 rounded-t-2xl flex justify-between items-start shrink-0">
+        <div className="coop-gradient-primary text-white p-5 rounded-t-2xl flex justify-between items-start shrink-0">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <p className="text-xs text-blue-200 font-medium uppercase tracking-wider">
+              <p className="text-xs text-white/80 font-medium uppercase tracking-wider">
                 {t(`ණය ඉල්ලීම් සමාලෝචනය | Loan Application Review`)}</p>
               {(loan as any).applicationNumber && (
                 <span className="bg-white/20 text-white text-xs font-mono font-bold px-2.5 py-0.5 rounded shadow-sm border border-white/10 tracking-widest">
@@ -477,7 +477,7 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
               )}
             </div>
             <h2 className="text-xl font-bold">{ad.applicantName || ad.name || 'Applicant'}</h2>
-            <p className="text-blue-200 text-sm mt-1">Rs. {loan.requestedAmount?.toLocaleString()} · {t(loan.loanType?.name || '')} · {loan.termMonths} {t('මාස (Months)')}</p>
+            <p className="text-white/80 text-sm mt-1">Rs. {loan.requestedAmount?.toLocaleString()} · {t(loan.loanType?.name || '')} · {loan.termMonths} {t('මාස (Months)')}</p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <span className={`text-xs px-3 py-1 rounded-full font-semibold ${
@@ -485,15 +485,15 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
               loan.status === 'APPROVED' ? 'bg-green-100 text-green-700' :
               'bg-red-100 text-red-700'
             }`}>{loan.currentStage?.replace(/_/g, ' ')}</span>
-            <button onClick={onClose} className="p-1 hover:bg-blue-700 rounded-lg transition"><X size={18}/></button>
+            <button onClick={onClose} className="p-1 hover:bg-white/15 rounded-lg transition"><X size={18}/></button>
           </div>
         </div>
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Applicant Info */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 bg-slate-50 rounded-xl p-4 border border-slate-200">
-            <h3 className="col-span-full text-sm font-bold text-blue-800 mb-2 pb-2 border-b border-slate-200">{t(`① අයදුම්කරුගේ තොරතුරු`)}</h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 bg-[#FDF7FA]/50 rounded-xl p-4 border border-[#EBDCE5]">
+            <h3 className="col-span-full text-sm font-bold text-[#880E4F] mb-2 pb-2 border-b border-[#EBDCE5]">{t(`① අයදුම්කරුගේ තොරතුරු`)}</h3>
             <Field label={t(`සම්පූර්ණ නම`)} value={ad.applicantName || ad.name} />
             <Field label={t(`ජා.හැ.ප. අංකය`)} value={ad.nic} />
             <Field label={t(`සාමාජික අංකය`)} value={ad.memberNo || ad.officeMemberNo} />
@@ -507,8 +507,8 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
           </div>
 
           {/* Assets */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 bg-slate-50 rounded-xl p-4 border border-slate-200">
-            <h3 className="col-span-full text-sm font-bold text-blue-800 mb-2 pb-2 border-b border-slate-200">{t(`② වත්කම් විස්තර`)}</h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 bg-[#FDF7FA]/50 rounded-xl p-4 border border-[#EBDCE5]">
+            <h3 className="col-span-full text-sm font-bold text-[#880E4F] mb-2 pb-2 border-b border-[#EBDCE5]">{t(`② වත්කම් විස්තර`)}</h3>
             <Field label={t(`ගොඩ ඉඩම`)} value={ad.assets?.landGoda ? `Rs. ${ad.assets.landGoda}` : undefined} />
             <Field label={t(`මඩ ඉඩම`)} value={ad.assets?.landMada ? `Rs. ${ad.assets.landMada}` : undefined} />
             <Field label={t(`වාහන`)} value={ad.assets?.vehicles ? `Rs. ${ad.assets.vehicles}` : undefined} />
@@ -519,12 +519,12 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
 
           {/* Guarantors */}
           {(ad.guarantor1 || ad.guarantor1Name) && (
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-              <h3 className="text-sm font-bold text-blue-800 mb-3 pb-2 border-b border-slate-200">{t(`③ ඇපකරුවන්ගේ විස්තර`)}</h3>
+            <div className="bg-[#FDF7FA]/50 rounded-xl p-4 border border-[#EBDCE5]">
+              <h3 className="text-sm font-bold text-[#880E4F] mb-3 pb-2 border-b border-[#EBDCE5]">{t(`③ ඇපකරුවන්ගේ විස්තර`)}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[ad.guarantor1 || { name: ad.guarantor1Name, address: ad.guarantor1Address }, ad.guarantor2 || { name: ad.guarantor2Name, address: ad.guarantor2Address }].map((g: any, i) => g?.name && (
-                  <div key={i} className="bg-white rounded-lg p-3 border border-slate-200">
-                    <p className="text-xs font-bold text-blue-700 mb-2">{i === 0 ? 'පළමු' : 'දෙවන'} ඇපකරු</p>
+                  <div key={i} className="bg-white rounded-lg p-3 border border-[#EBDCE5]">
+                    <p className="text-xs font-bold text-[#880E4F] mb-2">{i === 0 ? 'පළමු' : 'දෙවන'} ඇපකරු</p>
                     <Field label={t(`නම`)} value={g.name} />
                     <Field label={t(`ලිපිනය`)} value={g.address} />
                     <Field label="NIC" value={g.nic} />
@@ -544,10 +544,10 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
 
           {/* Supporting Docs */}
           {ad.supportingDocuments?.length > 0 && (
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-              <h3 className="text-sm font-bold text-blue-800 mb-2">{t(`④ ඇමිණුම් ලියකියවිලි`)}</h3>
+            <div className="bg-[#FDF7FA]/50 rounded-xl p-4 border border-[#EBDCE5]">
+              <h3 className="text-sm font-bold text-[#880E4F] mb-2">{t(`④ ඇමිණුම් ලියකියවිලි`)}</h3>
               {ad.supportingDocuments.map((d: string, i: number) => (
-                <a key={i} href={d} target="_blank" rel="noreferrer" className="text-blue-600 underline text-sm block">{d}</a>
+                <a key={i} href={d} target="_blank" rel="noreferrer" className="text-[#880E4F] underline text-sm block">{d}</a>
               ))}
             </div>
           )}
@@ -608,14 +608,14 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
 
           {/* Field Officer Assignment */}
           {user?.role?.includes('BRANCH_MANAGER') && loan.currentStage === 'STAGE_1_MANAGER_APPROVAL' && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-4">
-              <h4 className="text-sm font-bold text-blue-800 mb-2">{t(`ක්ෂේත්‍ර නිලධාරීවරයෙකුට පවරන්න (Assign to Field Officer)`)}</h4>
+            <div className="bg-[#FDF7FA] border border-[#EBDCE5] rounded-xl p-4 mt-4">
+              <h4 className="text-sm font-bold text-[#880E4F] mb-2">{t(`ක්ෂේත්‍ර නිලධාරීවරයෙකුට පවරන්න (Assign to Field Officer)`)}</h4>
               <div className="flex gap-2">
-                <select value={selectedFo} onChange={e => setSelectedFo(e.target.value)} className="flex-1 border border-blue-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <select value={selectedFo} onChange={e => setSelectedFo(e.target.value)} className="flex-1 border border-[#EBDCE5] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]">
                   <option value="">{t(`-- නිලධාරියා තෝරන්න --`)}</option>
                   {fieldOfficers.map(fo => <option key={fo.userId} value={fo.userId}>{fo.fullName || fo.username}</option>)}
                 </select>
-                <button type="button" onClick={handleAssignFo} disabled={assigningFo || !selectedFo} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition disabled:opacity-50">
+                <button type="button" onClick={handleAssignFo} disabled={assigningFo || !selectedFo} className="px-4 py-2 coop-gradient-primary hover:opacity-95 text-white rounded-lg text-sm font-semibold transition disabled:opacity-50">
                   {assigningFo ? '...' : t('පවරන්න (Assign)')}
                 </button>
               </div>
@@ -654,28 +654,28 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
 
           {/* Disbursement Method Panel - shown for APPROVED loans */}
           {(loan.status === 'APPROVED' || loan.currentStage === 'STAGE_3_APPROVED') && (
-            <div className="px-5 pt-4 pb-2 bg-blue-50/60 border-b border-blue-100">
-              <p className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">{t(`💳 ණය ගෙවීමේ ක්‍රමය (Disbursement Method)`)}</p>
-              <div className="flex rounded-xl overflow-hidden border border-blue-200 mb-3">
+            <div className="px-5 pt-4 pb-2 bg-[#FDF7FA] border-b border-[#EBDCE5]">
+              <p className="text-xs font-bold text-[#880E4F] uppercase tracking-wider mb-2">{t(`💳 ණය ගෙවීමේ ක්‍රමය (Disbursement Method)`)}</p>
+              <div className="flex rounded-xl overflow-hidden border border-[#EBDCE5] mb-3">
                 <button
                   onClick={() => setPaymentMethod('CASH')}
-                  className={`flex-1 py-2 text-sm font-bold transition ${paymentMethod === 'CASH' ? 'bg-blue-700 text-white' : 'bg-white text-blue-600 hover:bg-blue-50'}`}>
+                  className={`flex-1 py-2 text-sm font-bold transition ${paymentMethod === 'CASH' ? 'coop-gradient-primary text-white' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}>
                   {t(`💵 අතින් මුදල් (Cash)`)}</button>
                 <button
                   onClick={() => setPaymentMethod('SAVINGS_TRANSFER')}
-                  className={`flex-1 py-2 text-sm font-bold transition ${paymentMethod === 'SAVINGS_TRANSFER' ? 'bg-blue-700 text-white' : 'bg-white text-blue-600 hover:bg-blue-50'}`}>
+                  className={`flex-1 py-2 text-sm font-bold transition ${paymentMethod === 'SAVINGS_TRANSFER' ? 'coop-gradient-primary text-white' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}>
                   {t(`🏦 ඉතුරුම් ගිණුමට (Savings Transfer)`)}</button>
               </div>
               {paymentMethod === 'SAVINGS_TRANSFER' && (
                 <div className="mb-3">
-                  <label className="block text-xs font-semibold text-blue-700 mb-1">{t(`බැර කළ යුතු ඉතුරුම් ගිණුම (Savings Account)`)}</label>
+                  <label className="block text-xs font-semibold text-[#880E4F] mb-1">{t(`බැර කළ යුතු ඉතුරුම් ගිණුම (Savings Account)`)}</label>
                   {fetchingAccounts ? (
                     <p className="text-xs text-slate-500 animate-pulse">Fetching accounts...</p>
                   ) : memberAccounts.length > 0 ? (
                     <select
                       value={selectedSavingsAcc}
                       onChange={e => setSelectedSavingsAcc(e.target.value)}
-                      className="w-full border border-blue-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      className="w-full border border-[#EBDCE5] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]"
                     >
                       {memberAccounts.map(acc => (
                         <option key={acc.accountNumber} value={acc.accountNumber}>
@@ -693,13 +693,13 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
                 <span className="text-lg font-black text-emerald-700">Rs. {Number(loan.approvedAmount || loan.requestedAmount || 0).toLocaleString()}</span>
               </div>
               <div className="mb-2">
-                <label className="block text-xs font-semibold text-blue-700 mb-1">{t(`ණය ගිණුම් අංකය (Loan Account Number)`)}<span className="text-red-500">*</span></label>
+                <label className="block text-xs font-semibold text-[#880E4F] mb-1">{t(`ණය ගිණුම් අංකය (Loan Account Number)`)}<span className="text-red-500">*</span></label>
                 <input
                   type="text"
                   value={loanAccountNumber}
                   onChange={e => setLoanAccountNumber(e.target.value)}
                   placeholder="e.g. LN-12345"
-                  className="w-full border border-blue-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full border border-[#EBDCE5] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]"
                 />
               </div>
             </div>
@@ -727,10 +727,10 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
             {(loan.status === 'APPROVED' || loan.currentStage === 'STAGE_3_APPROVED') && (
               <div className="flex gap-3">
                 <button onClick={handlePrintAgreement}
-                  className="px-5 py-2.5 rounded-xl border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 font-bold text-sm shadow-sm transition">
+                  className="px-5 py-2.5 rounded-xl border border-[#EBDCE5] text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] font-bold text-sm shadow-sm transition">
                   {t(`🖨 ගිවිසුම මුද්‍රණය (Print Agreement)`)}</button>
                 <button onClick={handleDisburse} disabled={loading || (paymentMethod === 'SAVINGS_TRANSFER' && memberAccounts.length === 0) || !loanAccountNumber.trim()}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition disabled:opacity-60">
+                  className="px-5 py-2.5 rounded-xl coop-gradient-primary hover:opacity-95 text-white font-bold text-sm shadow transition disabled:opacity-60">
                   {loading ? '⏳ Processing...' : '💰 ණය මුදා හරින්න (Disburse)'}
                 </button>
               </div>
@@ -738,7 +738,7 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
             {(loan.currentStage === 'DISBURSED' || loan.status === 'ACTIVE' || loan.status === 'COMPLETED') && (
               <div className="flex gap-3">
                 <button onClick={() => printDisbursementReceipt(loan, ad, user?.username || 'system')}
-                  className="px-5 py-2.5 rounded-xl border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 font-bold text-sm shadow-sm transition">
+                  className="px-5 py-2.5 rounded-xl border border-[#EBDCE5] text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] font-bold text-sm shadow-sm transition">
                   {t(`🖨 රිසිට් පත මුද්‍රණය (Print Receipt)`)}</button>
               </div>
             )}
@@ -772,7 +772,7 @@ function LoadingOverlay() {
   const { t } = useLanguage();
   return (
     <div className="flex flex-col items-center justify-center py-24 text-slate-500 w-full h-full">
-      <Loader2 size={40} className="animate-spin mb-4 text-blue-600" />
+      <Loader2 size={40} className="animate-spin mb-4 text-[#880E4F]" />
       <p className="font-medium text-lg">{t('Loading data, please wait...') || 'දත්ත ලබාගනිමින් පවතී, කරුණාකර රැඳී සිටින්න...'}</p>
     </div>
   );
@@ -868,12 +868,12 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
         <div className="relative w-64">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name or NIC..."
-            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-300" />
+            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
         </div>
       </div>
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5] overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 border-b border-slate-100">
+          <thead className="bg-[#FDF7FA] border-b border-[#EBDCE5]">
             <tr>
               <th className="px-5 py-3 text-left text-xs font-medium text-slate-500 uppercase">Member</th>
               <th className="px-5 py-3 text-left text-xs font-medium text-slate-500 uppercase">NIC</th>
@@ -885,10 +885,10 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
             {filteredMembers.length === 0 ? (
               <tr><td colSpan={4} className="px-5 py-8 text-center text-slate-400">No members found</td></tr>
             ) : filteredMembers.map(m => (
-              <tr key={m.memberId} className="hover:bg-slate-50 transition">
+              <tr key={m.memberId} className="hover:bg-[#FDF7FA] transition">
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-xs">{(m.nameWithInitials || m.fullName).charAt(0)}</div>
+                    <div className="w-8 h-8 rounded-full coop-gradient-primary flex items-center justify-center text-white font-bold text-xs">{(m.nameWithInitials || m.fullName).charAt(0)}</div>
                     <span className="font-medium text-slate-800">{m.nameWithInitials || m.fullName}</span>
                   </div>
                 </td>
@@ -910,7 +910,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
         <div className="relative w-64">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search account number..."
-            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-300" />
+            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
         </div>
       </div>
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
@@ -982,26 +982,26 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
         {selectedLoan && <LoanReviewModal loan={selectedLoan} onClose={() => setSelectedLoan(null)} onAction={(action) => { loadData(); if (action !== 'assign') setViewMode('history'); }} />}
         
         {!isCommitteeApprovedTab && (
-          <div className="flex items-center gap-2 mb-4 bg-white p-1 rounded-xl shadow-sm border border-slate-100 w-fit">
+          <div className="flex items-center gap-2 mb-4 bg-white p-1 rounded-xl shadow-sm border border-[#EBDCE5]/70 w-fit">
             <button 
               onClick={() => setViewMode('pending')}
-              className={`flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'pending' ? 'bg-blue-50 text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+              className={`flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'pending' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
             >
               {t('අනුමැතිය සඳහා පොරොත්තු')}
               {pendingCount > 0 && (
-                <span className={`px-2 py-0.5 rounded-full text-[10px] ${viewMode === 'pending' ? 'bg-blue-200 text-blue-800' : 'bg-slate-200 text-slate-600'}`}>{pendingCount}</span>
+                <span className={`px-2 py-0.5 rounded-full text-[10px] ${viewMode === 'pending' ? 'bg-[#880E4F] text-white' : 'bg-slate-200 text-slate-600'}`}>{pendingCount}</span>
               )}
             </button>
             <button 
               onClick={() => setViewMode('history')}
-              className={`flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'history' ? 'bg-blue-50 text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+              className={`flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'history' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
             >
               {t(`පෙර වාර්තා`)}</button>
           </div>
         )}
 
         {isCommitteeApprovedTab && (
-          <div className="flex items-center gap-2 mb-4 bg-white p-1 rounded-xl shadow-sm border border-slate-100 w-fit">
+          <div className="flex items-center gap-2 mb-4 bg-white p-1 rounded-xl shadow-sm border border-[#EBDCE5]/70 w-fit">
             <button 
               onClick={() => setViewMode('pending')}
               className={`flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'pending' ? 'bg-emerald-50 text-emerald-700 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
@@ -1019,15 +1019,15 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
           </div>
         )}
 
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/70 overflow-hidden">
           <div className="p-5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-              <FileText size={16} /> 
+              <FileText size={16} className="text-[#880E4F]" /> 
               {isCommitteeApprovedTab 
                 ? (viewMode === 'pending' ? t('මුදාහැරිය යුතු ණය') : t('නිකුත් කළ ණය')) 
                 : (viewMode === 'pending' ? t('ණය නිර්දේශ පෝලිම') : t('පෙර සමාලෝචනය කළ ණය'))}
             </h3>
-            <span className={`text-xs px-3 py-1 rounded-full font-semibold ${viewMode === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}`}>
+            <span className={`text-xs px-3 py-1 rounded-full font-semibold ${viewMode === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]'}`}>
               {displayedLoans.length} {t('වාර්තා')}
             </span>
           </div>
@@ -1050,7 +1050,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {displayedLoans.map((l, i) => (
-                  <tr key={i} className="hover:bg-slate-50 transition">
+                  <tr key={i} className="hover:bg-[#FDF7FA]/60 transition">
                     <td className="px-5 py-3">
                       <p className="font-semibold text-slate-800">{(() => {
                         const m = members.find(mem => mem.memberId === l.memberId || (mem as any).id === l.memberId || mem.nic === l.applicationData?.nic);
@@ -1071,7 +1071,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
                         l.appliedDate?.slice(0,10)
                       )}
                     </td>
-                    <td className="px-5 py-3 text-center text-xs font-semibold text-indigo-600">
+                    <td className="px-5 py-3 text-center text-xs font-semibold text-[#880E4F]">
                       {l.currentStage === 'STAGE_3_APPROVED' && !LoanService.requiresLoanCommittee(l)
                         ? t('අවසාන අනුමැතිය ලබා දෙන ලදී')
                         : t(LoanService.STAGE_LABELS[l.currentStage]?.labelSi || (l.currentStage === 'DISBURSED' ? 'නිකුත් කර ඇත' : l.currentStage))}
@@ -1080,8 +1080,8 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
                       <span className={`text-xs px-2 py-1 rounded-full font-medium ${
                         l.status === 'PENDING'  ? 'bg-amber-100 text-amber-700' :
                         l.status === 'APPROVED' ? 'bg-green-100 text-green-700' :
-                        l.status === 'ACTIVE'   ? 'bg-blue-100 text-blue-700' :
-                        l.currentStage === 'DISBURSED' ? 'bg-blue-100 text-blue-700' :
+                        l.status === 'ACTIVE'   ? 'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]' :
+                        l.currentStage === 'DISBURSED' ? 'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]' :
                         l.status === 'COMPLETED' ? 'bg-green-100 text-green-700' :
                         'bg-red-100 text-red-700'
                       }`}>
@@ -1094,7 +1094,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
                       </span>
                     </td>
                     <td className="px-5 py-3 text-center">
-                      <button onClick={() => setSelectedLoan(l)} className="text-xs px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition flex items-center gap-1 mx-auto">
+                      <button onClick={() => setSelectedLoan(l)} className="text-xs px-4 py-1.5 coop-gradient-primary text-white font-semibold rounded-lg shadow-sm transition flex items-center gap-1 mx-auto">
                         <Eye size={12}/> {(l.status === 'APPROVED' && l.currentStage !== 'DISBURSED' && l.status !== 'ACTIVE' && l.status !== 'COMPLETED') ? t('මුදාහරින්න') : t('බලන්න')}
                       </button>
                     </td>
@@ -1195,8 +1195,8 @@ function LoanCommitteeView({ activeTab }: { activeTab: string }) {
       </div>
 
       {activeListTab === 'pending' && (
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-          <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Scale size={16} className="text-amber-600" /> {t(`ණය අයදුම්පත් — ඔබගේ අනුමැතිය ලබා දෙන්න`)}</h3>
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/70">
+          <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Scale size={16} className="text-[#880E4F]" /> {t(`ණය අයදුම්පත් — ඔබගේ අනුමැතිය ලබා දෙන්න`)}</h3>
           {pendingLoans.length === 0 ? (
             <p className="text-sm text-slate-400 text-center py-6 border border-dashed border-slate-300 rounded-xl">{t(`අනුමැතිය සඳහා පොරොත්තුවෙන් පවතින ණය අයදුම්පත් නොමැත.`)}</p>
           ) : pendingLoans.map(l => {
@@ -1214,11 +1214,11 @@ function LoanCommitteeView({ activeTab }: { activeTab: string }) {
             const appNumber = (l as any).applicationNumber || l.applicationData?.applicationNumber || l.applicationData?.appNumber || (l as any).loanNumber || (l as any).applicationNo || l.accountNumber || (l.loanId ? `REF-${String(l.loanId).slice(0, 8).toUpperCase()}` : null);
 
             return (
-              <div key={l.loanId} className="mb-4 p-5 border border-slate-200 rounded-xl bg-white hover:border-blue-300 hover:shadow-md transition-all group">
+              <div key={l.loanId} className="mb-4 p-5 border border-slate-200 rounded-xl bg-white hover:border-[#880E4F]/50 hover:shadow-md transition-all group">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`ණය ඉල්ලුම්කරු`)}</p>
-                    <p className="text-lg font-bold text-slate-800 mb-3 group-hover:text-blue-700 transition-colors">
+                    <p className="text-lg font-bold text-slate-800 mb-3 group-hover:text-[#880E4F] transition-colors">
                       {displayName}
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -1227,7 +1227,7 @@ function LoanCommitteeView({ activeTab }: { activeTab: string }) {
                           <FileText size={14} /> {appNumber}
                         </span>
                       )}
-                      <span className="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg text-xs font-bold border border-indigo-100">
+                      <span className="flex items-center gap-1.5 bg-[#FDF2F8] text-[#880E4F] px-2.5 py-1 rounded-lg text-xs font-bold border border-[#EBDCE5]">
                         <FileText size={14} /> {t(l.loanType?.name || '—')}
                       </span>
                       <span className="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200">
@@ -1242,7 +1242,7 @@ function LoanCommitteeView({ activeTab }: { activeTab: string }) {
                     </div>
                   </div>
                   <div className="flex flex-col items-end shrink-0 gap-1.5">
-                      <button onClick={() => setSelectedLoan(l)} className="px-5 py-2.5 bg-blue-600 text-white text-sm rounded-xl font-bold shadow-sm hover:bg-blue-700 hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
+                      <button onClick={() => setSelectedLoan(l)} className="px-5 py-2.5 coop-gradient-primary text-white text-sm rounded-xl font-bold shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
                       <Eye size={16} /> {t(`පරීක්ෂා කර අනුමත කරන්න`)}</button>
                       <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
                         <Calendar size={12} />
@@ -1468,7 +1468,7 @@ function TellerView() {
               type="date" 
               value={activityDate} 
               onChange={(e) => setActivityDate(e.target.value)}
-              className="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#01443b]"
+              className="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]"
             />
           </div>
           <div className="space-y-3 overflow-y-auto pr-2 flex-1">
@@ -2208,20 +2208,20 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
     return (
       <div className="space-y-4">
         {/* Header bar */}
-        <div className="bg-gradient-to-r from-[#025a4e] to-[#037a68] rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+        <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/15 rounded-lg flex items-center justify-center shadow-inner">
               <Lock size={20} className="text-white" />
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight">{t(`ස්ථාවර තැන්පතු (Fixed Deposits)`)}</h3>
-              <p className="text-emerald-200 text-[11px] font-medium mt-0.5">{t(`කාලීන තැන්පතු කළමනාකරණය`)}</p>
+              <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`කාලීන තැන්පතු කළමනාකරණය`)}</p>
             </div>
           </div>
           {!readOnly && (
             <button
               onClick={() => setShowOpenFdForm(true)}
-              className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-[#01291f] px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+              className="flex items-center gap-2 bg-white hover:bg-[#FDF2F8] text-[#780B46] px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
               <Lock size={14} /> {t(`නව ගිණුමක් අරඹන්න`)}</button>
           )}
@@ -2229,7 +2229,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-xl p-4 border border-[#EBDCE5]/70 shadow-sm">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`මුළු ගිණුම්`)}</p>
             <p className="text-2xl font-black text-slate-800">{fixedDeposits.length}</p>
             <p className="text-[10px] text-slate-400 mt-0.5">{t(`සියලු ගිණුම්`)}</p>
@@ -2239,9 +2239,9 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             <p className="text-2xl font-black text-emerald-700">{activeCount}</p>
             <p className="text-[10px] text-emerald-500 mt-0.5">{t(`දැනට ක්‍රියාකාරී`)}</p>
           </div>
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-xl p-4 border border-[#EBDCE5]/70 shadow-sm">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`තැන්පතු මුදල`)}</p>
-            <p className="text-xl font-black text-[#025a4e]">Rs. {totalPrincipal.toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
+            <p className="text-xl font-black text-[#880E4F]">Rs. {totalPrincipal.toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
             <p className="text-[10px] text-slate-400 mt-0.5">{t(`සියලු තැන්පතු එකතුව`)}</p>
           </div>
           <div className="bg-amber-50 rounded-xl p-4 border border-amber-100 shadow-sm">
@@ -2261,7 +2261,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         </div>
 
         {/* Data Table */}
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-md border border-[#EBDCE5]/80 overflow-hidden">
           {/* Toolbar */}
           <div className="p-4 border-b border-slate-100 flex flex-col gap-3">
             {/* Search - full width row */}
@@ -2271,7 +2271,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 value={fdSearch}
                 onChange={e => setFdSearch(e.target.value)}
                 placeholder={t(`ගිණුම් අංකය හො නම සොයන්න...`)}
-                className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#025a4e] transition-all"
+                className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] transition-all"
               />
             </div>
 
@@ -2283,7 +2283,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 <select
                   value={fdCategoryFilter}
                   onChange={e => setFdCategoryFilter(e.target.value)}
-                  className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#025a4e] transition-all cursor-pointer"
+                  className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 transition-all cursor-pointer"
                 >
                   <option value="ALL">{t(`සියල්ල`)}</option>
                   {Array.from(new Set([
@@ -2310,7 +2310,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 <select
                   value={fdStatusFilter}
                   onChange={e => setFdStatusFilter(e.target.value as any)}
-                  className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#025a4e] transition-all cursor-pointer"
+                  className="px-3 py-2 border border-slate-200 bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 transition-all cursor-pointer"
                 >
                   <option value="ALL">{t(`සියල්ල`)}</option>
                   <option value="ACTIVE">{t(`ක්‍රියාත්මක`)}</option>
@@ -2340,7 +2340,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             </thead>
             <tbody className="divide-y divide-slate-200 bg-white">
               {fdLoading ? (
-                <tr><td colSpan={8} className="px-3 py-12 text-center"><div className="flex flex-col items-center gap-2 text-slate-400"><div className="w-8 h-8 border-2 border-slate-300 border-t-[#025a4e] rounded-full animate-spin"></div><span className="text-sm">Loading...</span></div></td></tr>
+                <tr><td colSpan={8} className="px-3 py-12 text-center"><div className="flex flex-col items-center gap-2 text-slate-400"><div className="w-8 h-8 border-2 border-slate-300 border-t-[#880E4F] rounded-full animate-spin"></div><span className="text-sm">Loading...</span></div></td></tr>
               ) : filteredFDs.length === 0 ? (
                 <tr><td colSpan={8} className="px-3 py-12 text-center text-slate-400">
                   <Lock size={28} className="mx-auto mb-2 opacity-30" />
@@ -2355,7 +2355,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 const baseCategoryName = getBaseCategoryName(rawCategoryLabel);
                 const categoryLabel = getShortCategoryName(baseCategoryName);
                 
-                let categoryStyle = 'bg-blue-50 text-blue-700 border-blue-200';
+                let categoryStyle = 'bg-[#FDF2F8] text-[#880E4F] border-[#EBDCE5]';
                 if (categoryId === 'SENIOR' || categoryLabel?.includes('ජ්‍යෙෂ්ඨ')) {
                   categoryStyle = 'bg-violet-50 text-violet-700 border-violet-200';
                 } else if (categoryId === 'CHILD' || categoryLabel?.includes('ළමා')) {
@@ -2364,13 +2364,13 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   categoryStyle = 'bg-amber-50 text-amber-700 border-amber-200';
                 }
                 return (
-                  <tr key={i} className="hover:bg-emerald-50/30 transition-colors group">
+                  <tr key={i} className="hover:bg-[#FDF7FA]/60 transition-colors group">
                     <td className="px-3 py-3 border-r border-slate-100">
-                      <span className="font-mono font-bold text-[#025a4e] bg-emerald-50 px-2 py-1 rounded-lg text-[11px]">{fd.fdNumber}</span>
+                      <span className="font-mono font-bold text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] px-2 py-1 rounded-lg text-[11px]">{fd.fdNumber}</span>
                     </td>
                     <td className="px-3 py-3 border-r border-slate-100 min-w-[200px]">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#025a4e] to-teal-400 flex items-center justify-center text-white font-bold text-xs flex-shrink-0 shadow-sm">
+                        <div className="w-8 h-8 rounded-full coop-gradient-primary flex items-center justify-center text-white font-bold text-xs flex-shrink-0 shadow-sm">
                           {getMemberName(fd.memberId).charAt(0)}
                         </div>
                         <span className="font-bold text-slate-800 text-sm whitespace-normal">{getMemberName(fd.memberId)}</span>
@@ -2384,7 +2384,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                     </td>
                     <td className="px-3 py-3 text-center whitespace-nowrap border-r border-slate-100">
                       <span className="block font-bold text-slate-700 text-xs">{fd.termMonths} {t(`මාස`)}</span>
-                      <span className="text-[10px] font-bold text-indigo-500">{Number(fd.interestRate).toFixed(2)}% {t(`(වා.පො.)`)}</span>
+                      <span className="text-[10px] font-bold text-[#343194]">{Number(fd.interestRate).toFixed(2)}% {t(`(වා.පො.)`)}</span>
                     </td>
                     <td className="px-3 py-3 text-center whitespace-nowrap border-r border-slate-100">
                       <span className="block font-medium text-slate-700 text-xs">{fd.maturityDate}</span>
@@ -2405,7 +2405,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                     </td>
                     <td className="px-3 py-3 text-center whitespace-nowrap">
                       <div className="flex items-center justify-center gap-2">
-                        <button onClick={() => setViewingFd(fd)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#025a4e] bg-emerald-50 hover:bg-emerald-100 transition-colors border border-emerald-200 shadow-sm">{t(`බලන්න`)}</button>
+                        <button onClick={() => setViewingFd(fd)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] transition-colors border border-[#EBDCE5] shadow-sm">{t(`බලන්න`)}</button>
                         {!readOnly && (
                           <>
 
@@ -2588,26 +2588,26 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
     return (
       <div className="space-y-4">
         {/* Header bar */}
-        <div className="bg-gradient-to-r from-indigo-700 to-indigo-500 rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+        <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/15 rounded-lg flex items-center justify-center shadow-inner">
               <FileText size={20} className="text-white" />
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight">{t(`ණය ගිණුම් (Loan Accounts)`)}</h3>
-              <p className="text-indigo-200 text-[11px] font-medium mt-0.5">{t(`ණය කළමනාකරණය (Loan Management)`)}</p>
+              <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`ණය කළමනාකරණය (Loan Management)`)}</p>
             </div>
           </div>
           {!readOnly && (
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowGlobalSearch(true)}
-                className="flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                className="flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap backdrop-blur-sm"
               >
                 <Search size={14} /> {t(`වාරික ගෙවීම`)}</button>
               <button
                 onClick={() => setShowLoanModal(true)}
-                className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-[#01291f] px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                className="flex items-center gap-2 bg-white hover:bg-[#FDF2F8] text-[#780B46] px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <FileText size={14} /> {t(`නව ණයක් ඉල්ලුම් කරන්න`)}</button>
             </div>
@@ -2618,14 +2618,14 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-xl p-4 border border-[#EBDCE5]/70 shadow-sm">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`මුළු ගිණුම්`)}</p>
             <p className="text-2xl font-black text-slate-800">{totalLoansCount}</p>
             <p className="text-[10px] text-slate-400 mt-0.5">{t(`සියලු ණය ගිණුම්`)}</p>
           </div>
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-xl p-4 border border-[#EBDCE5]/70 shadow-sm">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`මුළු ණය මුදල`)}</p>
-            <p className="text-xl font-black text-indigo-700">Rs. {totalLoanAmount.toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
+            <p className="text-xl font-black text-[#880E4F]">Rs. {totalLoanAmount.toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
             <p className="text-[10px] text-slate-400 mt-0.5">{t(`ඉල්ලුම් කළ ණය එකතුව`)}</p>
           </div>
           <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100 shadow-sm">
@@ -2633,22 +2633,22 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             <p className="text-2xl font-black text-emerald-700">{committeeApprovedCount}</p>
             <p className="text-[10px] text-emerald-500 mt-0.5">{t(`අනුමත වූ ණය`)}</p>
           </div>
-          <div className="bg-blue-50 rounded-xl p-4 border border-blue-200 shadow-sm">
-            <p className="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-0.5">{t(`සක්‍රීය ණය`)}</p>
-            <p className="text-2xl font-black text-blue-600">{activeLoansCount}</p>
-            <p className="text-[10px] text-blue-400 mt-0.5">{t(`දැනට ගෙවන ණය`)}</p>
+          <div className="bg-[#FDF2F8] rounded-xl p-4 border border-[#EBDCE5] shadow-sm">
+            <p className="text-[10px] font-bold text-[#880E4F] uppercase tracking-wider mb-0.5">{t(`සක්‍රීය ණය`)}</p>
+            <p className="text-2xl font-black text-[#780B46]">{activeLoansCount}</p>
+            <p className="text-[10px] text-[#880E4F]/75 mt-0.5">{t(`දැනට ගෙවන ණය`)}</p>
           </div>
         </div>
 
         {/* Unified Data Table Card */}
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-md border border-[#EBDCE5]/80 overflow-hidden">
           {/* Table Toolbar */}
           <div className="p-4 border-b border-slate-100 flex flex-col gap-3">
             {/* Search - full width row */}
             <div className="relative w-full">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input value={loanSearch} onChange={e => setLoanSearch(e.target.value)} placeholder={t(`ඉල්ලුම්පත් / ගිණුම් අංකය, සාමාජිකයා හෝ වර්ගය සොයන්න...`)}
-                className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all" />
+                className="w-full pl-9 pr-4 py-2.5 border border-slate-200 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] transition-all" />
             </div>
 
             {/* Dropdowns / Tabs row */}
@@ -2656,17 +2656,17 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               <div className="flex bg-slate-100/80 rounded-xl p-1 border border-slate-200 overflow-x-auto w-full md:w-auto hide-scrollbar">
                 <button onClick={() => setLoanFilter('ALL')}
                   className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                    loanFilter === 'ALL' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                    loanFilter === 'ALL' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-800'
                   }`}>
                   {t(`සියලුම ණය`)}</button>
                 <button onClick={() => setLoanFilter('ACTIVE')}
                   className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                    loanFilter === 'ACTIVE' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                    loanFilter === 'ACTIVE' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-800'
                   }`}>
                   {t(`සක්‍රීය ණය`)}</button>
                                 <button onClick={() => setLoanFilter('PENDING')}
                   className={`relative px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                    loanFilter === 'PENDING' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                    loanFilter === 'PENDING' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-800'
                   }`}>
                   {t(`අනුමැතිය ලැබිය යුතු ණය`)}
                   {loans.some(l => l.status === 'PENDING' || (l.status === 'APPROVED' && l.currentStage !== 'DISBURSED')) && (
@@ -2690,7 +2690,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 </button>
                 <button onClick={() => setLoanFilter('COMPLETED')}
                   className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                    loanFilter === 'COMPLETED' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                    loanFilter === 'COMPLETED' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-800'
                   }`}>
                   {t(`අවසන් කළ ණය`)}</button>
               </div>
@@ -2698,7 +2698,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               <select 
                 value={loanTypeFilterDropdown} 
                 onChange={(e) => setLoanTypeFilterDropdown(e.target.value)}
-                className="px-3 py-1.5 border border-slate-200 bg-slate-50 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="px-3 py-1.5 border border-slate-200 bg-slate-50 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30"
               >
                 <option value="ALL">{t(`සියලුම ණය වර්ග`)}</option>
                 {uniqueLoanTypes.map(type => (
@@ -2725,7 +2725,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 {loading ? (
-                  <tr><td colSpan={7} className="px-3 py-12 text-center text-blue-500 animate-pulse font-bold">{t("Loading loans...")}</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-12 text-center text-[#880E4F] animate-pulse font-bold">{t("Loading loans...")}</td></tr>
                 ) : filteredLoans.length === 0 ? (
                   <tr><td colSpan={7} className="px-3 py-12 text-center text-slate-400">
                     <FileText size={28} className="mx-auto mb-2 opacity-30" />
@@ -2734,13 +2734,13 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 ) : filteredLoans.map(l => {
                   const member = members.find(m => m.memberId === l.memberId);
                   return (
-                  <tr key={l.loanId} className="hover:bg-indigo-50/30 transition-colors group">
+                  <tr key={l.loanId} className="hover:bg-[#FDF7FA]/60 transition-colors group">
                     <td className="px-3 py-3 border-r border-slate-100">
-                      <span className="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-lg text-[11px]">{l.accountNumber || 'N/A'}</span>
+                      <span className="font-mono font-bold text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] px-2 py-1 rounded-lg text-[11px]">{l.accountNumber || 'N/A'}</span>
                     </td>
                     <td className="px-3 py-3 border-r border-slate-100 min-w-[200px]">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-400 flex items-center justify-center text-white font-bold text-xs flex-shrink-0 shadow-sm">
+                        <div className="w-8 h-8 rounded-full coop-gradient-primary flex items-center justify-center text-white font-bold text-xs flex-shrink-0 shadow-sm">
                           {member ? (member.nameWithInitials || member.fullName || member.fullNameSinhala || 'U').charAt(0) : (l.applicationData?.applicantName || l.applicationData?.name || 'U').charAt(0)}
                         </div>
                         <div>
@@ -2773,7 +2773,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                     </td>
                     <td className="px-3 py-3 text-center whitespace-nowrap">
                       <div className="flex items-center justify-center gap-2">
-                        <button onClick={() => { setViewLoan(l); setOpenNoticeOnModal(false); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors border border-indigo-200 shadow-sm" title={t('View Loan')}>
+                        <button onClick={() => { setViewLoan(l); setOpenNoticeOnModal(false); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] transition-colors border border-[#EBDCE5] shadow-sm" title={t('View Loan')}>
                           {(l.status === 'APPROVED' && l.currentStage !== 'DISBURSED' && l.status !== 'ACTIVE' && l.status !== 'COMPLETED') ? t('මුදා හරින්න') : t('බලන්න')}
                         </button>
                         {l.status === 'OVERDUE' && (
@@ -2852,7 +2852,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 type="date" 
                 value={activityDate} 
                 onChange={(e) => setActivityDate(e.target.value)}
-                className="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#01443b]"
+                className="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]"
               />
             </div>
             <div className="space-y-3 overflow-y-auto pr-2 flex-1">
@@ -2916,12 +2916,12 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         {activityDetails && (
           <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-              <div className="bg-slate-800 p-4 flex justify-between items-center text-white">
+              <div className="coop-gradient-primary p-4 flex justify-between items-center text-white">
                 <h3 className="font-semibold text-lg flex items-center gap-2">
-                  <Activity size={20} className="text-blue-400" />
+                  <Activity size={20} className="text-white/90" />
                   {t('Activity Details')}
                 </h3>
-                <button onClick={() => setActivityDetails(null)} className="text-slate-400 hover:text-white transition bg-white/10 p-1.5 rounded-full">
+                <button onClick={() => setActivityDetails(null)} className="text-white/80 hover:text-white transition bg-white/10 p-1.5 rounded-full">
                   <X size={20} />
                 </button>
               </div>
@@ -3032,15 +3032,15 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
       <div className="flex flex-col gap-3 flex-1 min-h-0">
         {/* KPI Cards (Top) */}
         <div className="grid grid-cols-3 gap-2">
-          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-2 opacity-10"><PiggyBank size={40} /></div>
-            <div className="bg-blue-50 text-blue-600 p-2 rounded-lg border border-blue-100"><PiggyBank size={18} /></div>
+          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-[#EBDCE5]/70 flex items-center gap-3 relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-2 opacity-10 text-[#880E4F]"><PiggyBank size={40} /></div>
+            <div className="bg-[#FDF2F8] text-[#880E4F] p-2 rounded-lg border border-[#EBDCE5]"><PiggyBank size={18} /></div>
             <div>
               <p className="text-xs font-bold text-slate-500 tracking-wide">{t(`මුළු ගිණුම්`)}</p>
               <h4 className="text-2xl font-black text-slate-800 leading-tight">{totalSavings}</h4>
             </div>
           </div>
-          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden">
+          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-[#EBDCE5]/70 flex items-center gap-3 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-2 opacity-10 text-emerald-600"><CheckCircle size={40} /></div>
             <div className="bg-emerald-50 text-emerald-600 p-2 rounded-lg border border-emerald-100"><CheckCircle size={18} /></div>
             <div>
@@ -3048,7 +3048,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               <h4 className="text-2xl font-black text-slate-800 leading-tight">{activeSavings}</h4>
             </div>
           </div>
-          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden">
+          <div className="bg-white rounded-xl px-4 py-2.5 shadow-sm border border-[#EBDCE5]/70 flex items-center gap-3 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-2 opacity-10 text-rose-600"><XCircle size={40} /></div>
             <div className="bg-rose-50 text-rose-600 p-2 rounded-lg border border-rose-100"><XCircle size={18} /></div>
             <div>
@@ -3061,7 +3061,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         {/* Action Buttons (Only for non-readOnly) */}
         {!readOnly && (
           <div className="flex justify-center items-center py-2">
-            <div className="inline-flex items-center p-1.5 bg-white border border-slate-200 rounded-full shadow-sm">
+            <div className="inline-flex items-center p-1.5 bg-white border border-[#EBDCE5] rounded-full shadow-sm">
               {/* Deposit */}
               <button
                 onClick={() => { setRowTxAccount(null); setRowTxAction('DEPOSIT'); }}
@@ -3081,7 +3081,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               {/* Open Account */}
               <button
                 onClick={() => { setAccCustomerType(null); setSelectedMemberId(''); setShowAccModal(true); }}
-                className="group relative flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-blue-600 text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 hover:shadow-blue-600/40 ml-1.5"
+                className="group relative flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 coop-gradient-primary text-white shadow-md hover:shadow-lg ml-1.5"
               >
                 <CreditCard size={16} /> {t('Open Account')}
               </button>
@@ -3090,29 +3090,29 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         )}
 
         {/* Unified Data Table Card */}
-        <div className="bg-slate-50 rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col ring-1 ring-slate-900/5 flex-1 min-h-0">
+        <div className="bg-slate-50 rounded-2xl shadow-md border border-[#EBDCE5] overflow-hidden flex flex-col ring-1 ring-[#880E4F]/5 flex-1 min-h-0">
           
           {/* Table Toolbar */}
-          <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 bg-slate-100/80">
+          <div className="p-5 border-b border-[#EBDCE5] flex flex-col md:flex-row items-center justify-between gap-4 coop-header-bar">
             
             {/* Compact Animated Tab Switcher */}
-            <div className="relative flex bg-slate-200/50 p-1 rounded-xl w-full md:w-[320px] shadow-inner">
+            <div className="relative flex bg-slate-200/70 p-1 rounded-xl w-full md:w-[320px] shadow-inner">
               <div 
-                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${savingsTab === 'NON_SOCIETY' ? 'left-[50%] bg-blue-600 shadow-[0_0_20px_rgba(59,130,246,0.8)]' : 'left-1 bg-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.8)]'} overflow-hidden`}
+                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${savingsTab === 'NON_SOCIETY' ? 'left-[50%] bg-[#343194] shadow-[0_0_20px_rgba(52,49,148,0.55)]' : 'left-1 bg-[#880E4F] shadow-[0_0_20px_rgba(136,14,79,0.55)]'} overflow-hidden`}
               >
                 <div className="absolute inset-[-150%] animate-[spin_2s_linear_infinite]" style={{ background: 'conic-gradient(from 0deg, transparent 0 200deg, rgba(255,255,255,0.3) 290deg, white 360deg)' }}></div>
-                <div className={`absolute inset-[2.5px] rounded-[5.5px] transition-colors duration-500 ${savingsTab === 'NON_SOCIETY' ? 'bg-blue-500' : 'bg-emerald-500'}`}></div>
+                <div className={`absolute inset-[2.5px] rounded-[5.5px] transition-colors duration-500 ${savingsTab === 'NON_SOCIETY' ? 'bg-[#343194]' : 'bg-[#880E4F]'}`}></div>
               </div>
               
               <button 
                 onClick={() => setSavingsTab('SOCIETY')} 
-                className={`relative z-10 flex-1 py-1.5 text-sm font-bold tracking-wide transition-all duration-300 ${savingsTab === 'SOCIETY' ? 'text-white' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`relative z-10 flex-1 py-1.5 text-sm font-bold tracking-wide transition-all duration-300 ${savingsTab === 'SOCIETY' ? 'text-white' : 'text-slate-600 hover:text-slate-800'}`}
               >
                 {t(`සාමාජික ගිණුම්`)}</button>
               
               <button 
                 onClick={() => setSavingsTab('NON_SOCIETY')} 
-                className={`relative z-10 flex-1 py-1.5 text-sm font-bold tracking-wide transition-all duration-300 ${savingsTab === 'NON_SOCIETY' ? 'text-white' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`relative z-10 flex-1 py-1.5 text-sm font-bold tracking-wide transition-all duration-300 ${savingsTab === 'NON_SOCIETY' ? 'text-white' : 'text-slate-600 hover:text-slate-800'}`}
               >
                 {t(`සාමාජික නොවන ගිණුම්`)}</button>
             </div>
@@ -3121,7 +3121,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
             <div className="relative flex-1 min-w-0">
               <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('Search account number...')}
-                className="w-full pl-11 pr-4 py-2.5 border border-slate-300 bg-white rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 shadow-sm transition-all placeholder:text-slate-400" />
+                className="w-full pl-11 pr-4 py-2.5 border border-slate-300 bg-white rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] shadow-sm transition-all placeholder:text-slate-400" />
             </div>
           </div>
 
@@ -3141,13 +3141,13 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               {filteredAccounts.length === 0 ? (
                 <tr><td colSpan={6} className="px-5 py-8 text-center text-slate-400">{t('No accounts found')}</td></tr>
               ) : filteredAccounts.map(a => (
-                <tr key={a.accountId} className="hover:bg-slate-50 transition-colors group">
+                <tr key={a.accountId} className="hover:bg-[#FDF7FA]/60 transition-colors group">
                   <td className="px-5 py-5 font-bold text-slate-800 font-mono text-base">{a.accountNumber}</td>
-                  <td className="px-5 py-5 text-slate-700 font-medium group-hover:text-blue-900 transition-colors">
+                  <td className="px-5 py-5 text-slate-700 font-medium group-hover:text-[#880E4F] transition-colors">
                     {a.childName || members.find(m => m.memberId === a.memberId)?.nameWithInitials || members.find(m => m.memberId === a.memberId)?.fullNameSinhala || 'N/A'}
                   </td>
                   <td className="px-5 py-5">
-                    <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wide inline-block mb-1">
+                    <span className="bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5] text-[11px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wide inline-block mb-1">
                       {t(a.accountType)}
                     </span>
                   </td>
@@ -3159,10 +3159,10 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   </td>
                   <td className="px-5 py-5">
                     <div className="flex justify-center items-center gap-2">
-                    <button onClick={() => setViewAccount(a)} className="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg hover:bg-blue-100 transition" title={t('View Account')}>
+                    <button onClick={() => setViewAccount(a)} className="px-3 py-1 bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5] text-xs font-semibold rounded-lg hover:bg-[#FCE7F3] transition" title={t('View Account')}>
                       {t('View')}
                     </button>
-                    <button onClick={() => handleViewPassbook(a.accountId!)} className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-semibold rounded-lg hover:bg-indigo-100 transition flex items-center gap-1" title={t('View Passbook')}>
+                    <button onClick={() => handleViewPassbook(a.accountId!)} className="px-3 py-1 bg-[#F4F3FF] text-[#343194] border border-[#343194]/20 text-xs font-semibold rounded-lg hover:bg-indigo-100 transition flex items-center gap-1" title={t('View Passbook')}>
                       <BookOpen size={14} /> {t('Passbook')}
                     </button>
                     <button
@@ -3292,7 +3292,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   {t('Society Account')}
                 </button>
                 <button onClick={() => setAccCustomerType('false')}
-                  className="w-full p-4 rounded-xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 hover:border-blue-500 text-blue-700 font-bold transition flex items-center justify-center gap-3">
+                  className="w-full p-4 rounded-xl border-2 border-[#EBDCE5] bg-[#FDF2F8] hover:bg-[#FCE7F3] hover:border-[#880E4F] text-[#880E4F] font-bold transition flex items-center justify-center gap-3">
                   <Users size={20} />
                   {t('Non-Society Account')}
                 </button>
@@ -3313,21 +3313,21 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         {showPassbook && (
           <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl w-full max-w-4xl shadow-xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
-              <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-indigo-50/50 rounded-t-2xl">
+              <div className="px-6 py-4 border-b border-[#EBDCE5] flex justify-between items-center coop-header-bar rounded-t-2xl">
                 <div>
                   <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <BookOpen size={20} className="text-indigo-600" /> Account Passbook / Statement
+                    <BookOpen size={20} className="text-[#880E4F]" /> Account Passbook / Statement
                   </h3>
                   {passbookData && (
                     <p className="text-xs text-slate-500 mt-1 font-mono">{passbookData.account?.accountNumber}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => printAccountStatement(passbookData)} className="flex items-center gap-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 cursor-pointer border border-indigo-700" title="Print Passbook">
+                  <button onClick={() => printAccountStatement(passbookData)} className="flex items-center gap-2 text-sm font-bold text-white coop-gradient-primary px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 cursor-pointer" title="Print Passbook">
                     <Printer size={17} />
                     <span>මුද්‍රණය (Print)</span>
                   </button>
-                  <button onClick={() => setShowPassbook(null)} className="text-slate-400 hover:text-slate-600 p-2 rounded-lg hover:bg-white transition-colors"><X size={18} /></button>
+                  <button onClick={() => setShowPassbook(null)} className="text-slate-400 hover:text-[#880E4F] p-2 rounded-lg hover:bg-white transition-colors"><X size={18} /></button>
                 </div>
               </div>
               <div className="p-0 overflow-y-auto flex-1">
@@ -3343,7 +3343,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                       </div>
                       <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">වා.පො.</p>
-                        <p className="text-2xl font-black text-indigo-600 font-mono">{(passbookData.account?.annualInterestRate * 100).toFixed(2)}%</p>
+                        <p className="text-2xl font-black text-[#880E4F] font-mono">{(passbookData.account?.annualInterestRate * 100).toFixed(2)}%</p>
                       </div>
                       <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Status</p>
@@ -3358,15 +3358,15 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                         
                         return (
                             <div 
-                              className="bg-blue-50 border border-blue-200 p-4 rounded-xl shadow-sm cursor-pointer hover:bg-blue-100 transition-colors flex flex-col justify-center items-center h-full group"
+                              className="bg-[#FDF2F8] border border-[#EBDCE5] p-4 rounded-xl shadow-sm cursor-pointer hover:bg-[#FCE7F3] transition-colors flex flex-col justify-center items-center h-full group"
                               onClick={() => {
                                 setInterestModalMonth('');
                                 setShowInterestModal(true);
                               }}
                             >
-                              <p className="text-sm font-bold text-blue-600 uppercase tracking-wider flex items-center gap-2 group-hover:scale-105 transition-transform">
+                              <p className="text-sm font-bold text-[#880E4F] uppercase tracking-wider flex items-center gap-2 group-hover:scale-105 transition-transform">
                                 <Calculator size={18} /> {t(`උපයා ඇති පොලිය`)}</p>
-                              <span className="text-[10px] text-blue-400 mt-1 font-semibold uppercase">
+                              <span className="text-[10px] text-[#880E4F]/70 mt-1 font-semibold uppercase">
                                 Click to View Details
                               </span>
                             </div>
@@ -3413,7 +3413,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                   return (
                                     <React.Fragment key={tx.transactionId}>
                                       <tr 
-                                        className={`hover:bg-slate-50 transition-colors ${isInterest ? 'cursor-pointer' : ''}`}
+                                        className={`hover:bg-[#FDF7FA]/60 transition-colors ${isInterest ? 'cursor-pointer' : ''}`}
                                         onClick={() => { 
                                           if(isInterest) {
                                             setInterestModalMonth(txMonthStr);
@@ -3437,7 +3437,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                                tx.transactionType.replace('_', ' ')}
                                             </span>
                                             {isInterest && (
-                                              <span className="text-[10px] text-blue-500 font-semibold bg-blue-50 px-1.5 py-0.5 rounded">
+                                              <span className="text-[10px] text-[#880E4F] font-semibold bg-[#FDF2F8] px-1.5 py-0.5 rounded">
                                                 Details
                                               </span>
                                             )}
@@ -3474,11 +3474,11 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         {showInterestModal && passbookData && (
           <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-              <div className="bg-blue-600 px-6 py-4 flex justify-between items-center shrink-0">
+              <div className="coop-gradient-primary px-6 py-4 flex justify-between items-center shrink-0">
                 <h3 className="font-bold text-white flex items-center gap-2">
                   <Calculator size={18} /> {t('Monthly Interest Details')} (මාසික පොලී විස්තර)
                 </h3>
-                <button onClick={() => setShowInterestModal(false)} className="text-blue-100 hover:text-white transition">
+                <button onClick={() => setShowInterestModal(false)} className="text-white/80 hover:text-white transition">
                   <X size={20} />
                 </button>
               </div>
@@ -3633,17 +3633,17 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
   return (
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-3 gap-4 shrink-0">
-        <StatCard icon={Users}        label={t('මුළු සාමාජිකයින්')}    value={membersLoading ? '...' : members.filter(m => m.isMember !== false).length.toString()} color="text-green-600" />
-        <StatCard icon={CreditCard}   label={t('Total Accounts')}   value={accountsLoading ? '...' : accounts.length.toString()} color="text-blue-600" />
-        <StatCard icon={UserPlus}     label={t('සාමාජික නොවන අය')}   value={membersLoading ? '...' : members.filter(m => m.isMember === false).length.toString()} color="text-purple-600" />
+        <StatCard icon={Users}        label={t('මුළු සාමාජිකයින්')}    value={membersLoading ? '...' : members.filter(m => m.isMember !== false).length.toString()} color="text-[#880E4F]" />
+        <StatCard icon={CreditCard}   label={t('Total Accounts')}   value={accountsLoading ? '...' : accounts.length.toString()} color="text-[#343194]" />
+        <StatCard icon={UserPlus}     label={t('සාමාජික නොවන අය')}   value={membersLoading ? '...' : members.filter(m => m.isMember === false).length.toString()} color="text-[#930C53]" />
       </div>
 
-      <div className="bg-white rounded-2xl p-6 pb-4 shadow-sm border border-slate-100 flex flex-col">
+      <div className="bg-white rounded-2xl p-6 pb-4 shadow-sm border border-[#EBDCE5]/60 flex flex-col">
         <div className="flex items-center justify-between mb-4 shrink-0">
-          <h3 className="font-semibold text-slate-800 flex items-center gap-2"><Users size={16} /> {t('සාමාජිකයින් සහ ගනුදෙනුකරුවන්')}</h3>
+          <h3 className="font-semibold text-slate-800 flex items-center gap-2"><Users size={16} className="text-[#880E4F]" /> {t('සාමාජිකයින් සහ ගනුදෙනුකරුවන්')}</h3>
           {!readOnly && (
             <button onClick={() => setShowMemberChoiceModal(true)}
-              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm">
+              className="flex items-center gap-2 coop-gradient-primary text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm">
               <UserPlus size={14} /> {t('ලියාපදිංචි කරන්න')}
             </button>
           )}
@@ -3652,16 +3652,16 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
           <div className="relative flex-1">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('Search by name or NIC...')}
-              className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-300" />
+              className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
           </div>
           <select value={memberTypeFilter} onChange={e => setMemberTypeFilter(e.target.value as any)}
-            className="w-48 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-300 bg-white text-slate-600 font-medium">
+            className="w-48 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white text-slate-600 font-medium">
             <option value="ALL">{t('සියල්ල')}</option>
             <option value="MEMBERS">{t('සාමාජිකයින්')}</option>
             <option value="NON_MEMBERS">{t('සාමාජික නොවන අය')}</option>
           </select>
           <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)}
-            className="w-40 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-300 bg-white text-slate-600 font-medium">
+            className="w-40 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white text-slate-600 font-medium">
             <option value="ALL">{t('All Ages')}</option>
             <option value="ADULT">{t('Adults Only')}</option>
             <option value="CHILD">{t('Children Only')}</option>
@@ -3685,7 +3685,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 <tr>
                   <td colSpan={7} className="text-center py-12 text-slate-500">
                     <div className="flex flex-col items-center justify-center gap-3">
-                      <Loader2 className="animate-spin text-green-600" size={28} />
+                      <Loader2 className="animate-spin text-[#880E4F]" size={28} />
                       <span className="font-medium animate-pulse">{t('Loading members...')}</span>
                     </div>
                   </td>
@@ -3693,9 +3693,9 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
               ) : filtered.length === 0 ? (
                 <tr><td colSpan={7} className="text-center py-8 text-slate-400">{t('කිසිදු සාමාජිකයෙකු හෝ ගනුදෙනුකරුවෙකු හමු නොවීය.')}</td></tr>
               ) : filtered.slice((membersPage - 1) * MEMBERS_PAGE_SIZE, membersPage * MEMBERS_PAGE_SIZE).map(m => (
-                <tr key={m.memberId} className="hover:bg-slate-50 transition">
+                <tr key={m.memberId} className="hover:bg-[#FDF7FA]/60 transition">
                   <td className="px-4 py-3 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-white font-bold text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-full coop-gradient-primary flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-sm">
                       {m.fullName.charAt(0)}
                     </div>
                     <span className="font-semibold text-slate-800">{m.nameWithInitials || m.fullName}</span>
@@ -3704,7 +3704,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   <td className="px-4 py-3">{m.nic}</td>
                   <td className="px-4 py-3">{getAccountCount(m.memberId)}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${m.isMember !== false ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}`}>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${m.isMember !== false ? 'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]' : 'bg-slate-100 text-slate-600'}`}>
                       {m.isMember !== false ? t('සාමාජික') : t('සාමාජික නොවන')}
                     </span>
                   </td>
@@ -3730,7 +3730,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                           setSelectedMemberForAccounts(m);
                           setShowMemberAccountsModal(true);
                         }}
-                        className="text-xs px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-semibold hover:bg-blue-100 transition flex items-center gap-1.5">
+                        className="text-xs px-3 py-1.5 bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5] rounded-lg font-semibold hover:bg-[#FCE7F3] transition flex items-center gap-1.5">
                         <CreditCard size={12} /> {t('View Accounts')}
                       </button>
                       <button onClick={() => { 
@@ -3800,11 +3800,11 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
       {showMemberAccountsModal && selectedMemberForAccounts && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden">
-            <div className="bg-slate-800 px-6 py-4 flex justify-between items-center border-b-4 border-blue-600">
+            <div className="coop-gradient-sidebar px-6 py-4 flex justify-between items-center border-b-4 border-[#343194]">
               <h3 className="font-bold text-white flex items-center gap-2">
                 <CreditCard size={18} /> {t('Accounts for')} {selectedMemberForAccounts.nameWithInitials || selectedMemberForAccounts.fullName}
               </h3>
-              <button onClick={() => setShowMemberAccountsModal(false)} className="text-slate-300 hover:text-white transition">
+              <button onClick={() => setShowMemberAccountsModal(false)} className="text-white/80 hover:text-white transition">
                 <X size={20} />
               </button>
             </div>
@@ -3834,12 +3834,12 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                 setShowMemberAccountsModal(false); 
                                 if(onTabChange) onTabChange('savings'); 
                               }} 
-                              className="p-3 border border-slate-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition flex justify-between items-center group">
+                              className="p-3 border border-slate-200 rounded-lg hover:border-[#880E4F] hover:bg-[#FDF2F8] cursor-pointer transition flex justify-between items-center group">
                               <div>
-                                <p className="font-bold text-slate-800 group-hover:text-blue-700">{a.accountNumber}</p>
+                                <p className="font-bold text-slate-800 group-hover:text-[#880E4F]">{a.accountNumber}</p>
                                 <p className="text-xs text-slate-500">{a.accountType}</p>
                               </div>
-                              <ChevronRight size={16} className="text-slate-400 group-hover:text-blue-600" />
+                              <ChevronRight size={16} className="text-slate-400 group-hover:text-[#880E4F]" />
                             </div>
                           ))}
                         </div>
@@ -3857,12 +3857,12 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                 setShowMemberAccountsModal(false); 
                                 if(onTabChange) onTabChange('fds'); 
                               }} 
-                              className="p-3 border border-slate-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition flex justify-between items-center group">
+                              className="p-3 border border-slate-200 rounded-lg hover:border-[#880E4F] hover:bg-[#FDF2F8] cursor-pointer transition flex justify-between items-center group">
                               <div>
-                                <p className="font-bold text-slate-800 group-hover:text-blue-700">{f.fdNumber}</p>
+                                <p className="font-bold text-slate-800 group-hover:text-[#880E4F]">{f.fdNumber}</p>
                                 <p className="text-xs text-slate-500">Rs. {Number(f.principalAmount).toLocaleString()}</p>
                               </div>
-                              <ChevronRight size={16} className="text-slate-400 group-hover:text-blue-600" />
+                              <ChevronRight size={16} className="text-slate-400 group-hover:text-[#880E4F]" />
                             </div>
                           ))}
                         </div>
@@ -3885,14 +3885,14 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                                   setShowMemberAccountsModal(false); 
                                   if(onTabChange) onTabChange('loans'); 
                                 }} 
-                                className="p-3 border border-slate-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition flex justify-between items-center group">
+                                className="p-3 border border-slate-200 rounded-lg hover:border-[#880E4F] hover:bg-[#FDF2F8] cursor-pointer transition flex justify-between items-center group">
                                 <div>
-                                  <p className="font-bold text-slate-800 group-hover:text-blue-700">{refNum}</p>
+                                  <p className="font-bold text-slate-800 group-hover:text-[#880E4F]">{refNum}</p>
                                   <p className="text-xs text-slate-500 font-medium mt-0.5">
-                                    {t(typeName)} {amt > 0 ? `• Rs. ${amt.toLocaleString()}` : ''} <span className="text-blue-600 font-semibold">({statusLbl})</span>
+                                    {t(typeName)} {amt > 0 ? `• Rs. ${amt.toLocaleString()}` : ''} <span className="text-[#880E4F] font-semibold">({statusLbl})</span>
                                   </p>
                                 </div>
-                                <ChevronRight size={16} className="text-slate-400 group-hover:text-blue-600" />
+                                <ChevronRight size={16} className="text-slate-400 group-hover:text-[#880E4F]" />
                               </div>
                             );
                           })}
@@ -3911,12 +3911,12 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                               <div key={p.id} onClick={() => { 
                                   setShowMemberAccountsModal(false); 
                                 }} 
-                                className="p-3 border border-slate-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 cursor-pointer transition flex justify-between items-center group">
+                                className="p-3 border border-slate-200 rounded-lg hover:border-[#880E4F] hover:bg-[#FDF2F8] cursor-pointer transition flex justify-between items-center group">
                                 <div>
-                                  <p className="font-bold text-slate-800 group-hover:text-blue-700">{pNum}</p>
+                                  <p className="font-bold text-slate-800 group-hover:text-[#880E4F]">{pNum}</p>
                                   <p className="text-xs text-slate-500">{p.type || (p as any).itemName || 'Pawning'}</p>
                                 </div>
-                                <ChevronRight size={16} className="text-slate-400 group-hover:text-blue-600" />
+                                <ChevronRight size={16} className="text-slate-400 group-hover:text-[#880E4F]" />
                               </div>
                             );
                           })}
@@ -3935,7 +3935,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
       {showMemberChoiceModal && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-slate-800 px-6 py-4 flex items-center justify-between text-white border-b-4 border-green-600">
+            <div className="coop-gradient-primary px-6 py-4 flex items-center justify-between text-white border-b-4 border-[#66093B]">
               <h3 className="font-bold text-sm flex items-center gap-2">
                 <UserPlus size={16} />
                 {t('ලියාපදිංචි කිරීම් වර්ගය තෝරන්න (Select Type)')}
@@ -3959,7 +3959,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                   setShowMemberChoiceModal(false);
                   setShowRegModal(true);
                 }}
-                className="w-full flex items-center justify-center gap-3 bg-green-50 hover:bg-green-100 text-green-700 border-2 border-green-200 py-3.5 rounded-xl font-bold text-sm transition-all"
+                className="w-full flex items-center justify-center gap-3 bg-[#FDF2F8] hover:bg-[#FCE7F3] text-[#880E4F] border-2 border-[#EBDCE5] py-3.5 rounded-xl font-bold text-sm transition-all"
               >
                 <UserPlus size={18} />
                 {t('ඔව්, සාමාජිකයෙක් (Yes, Member)')}
@@ -3986,15 +3986,15 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl w-full max-w-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
             {/* Header / Letterhead */}
-            <div className="bg-slate-800 px-6 py-5 flex justify-between items-center shrink-0 border-b-4 border-green-600">
+            <div className="coop-gradient-primary px-6 py-5 flex justify-between items-center shrink-0 border-b-4 border-[#66093B]">
               <div className="flex items-center gap-4">
                 <img src={logo} alt="HMCS Logo" className="w-12 h-12 rounded-md object-cover border border-white/20 shadow-sm bg-white" />
                 <div>
                   <h2 className="text-xl font-bold text-white tracking-wide uppercase">{user.branchName ? t(user.branchName) : t(getBranchName(user.branchId))}</h2>
-                  <p className="text-slate-300 text-sm">{(form as any).memberId ? t('Edit Profile') : form.isMember ? t('Register New Member') : t('Register Non-Member')}</p>
+                  <p className="text-white/80 text-sm">{(form as any).memberId ? t('Edit Profile') : form.isMember ? t('Register New Member') : t('Register Non-Member')}</p>
                 </div>
               </div>
-              <button onClick={() => setShowRegModal(false)} className="text-slate-400 hover:text-white transition bg-white/10 p-1.5 rounded-full">
+              <button onClick={() => setShowRegModal(false)} className="text-white/80 hover:text-white transition bg-white/10 p-1.5 rounded-full">
                 <X size={20} />
               </button>
             </div>
@@ -4288,7 +4288,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
                 {t(`අවලංගු කරන්න`)}</button>
               <button 
                 onClick={confirmModal.onConfirm} 
-                className="px-4 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition"
+                className="px-4 py-2 text-sm font-bold text-white coop-gradient-primary hover:opacity-95 rounded-lg shadow transition"
               >
                 {t(`තහවුරු කරන්න`)}</button>
             </div>
@@ -4406,17 +4406,17 @@ function FieldHandoversView({ members, loans }: { members: any[]; loans: any[] }
   if (loading) return <div className="text-center p-10"><span className="animate-pulse">Loading...</span></div>;
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+    <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60">
       <div className="flex items-center justify-between mb-6">
         <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-          <Briefcase size={18} className="text-blue-600" /> {t(`පවරා ඇති ක්ෂේත්‍ර නිලධාරී මුදල් භාරගැනීම් (Field Officer Handovers)`)}</h3>
+          <Briefcase size={18} className="text-[#880E4F]" /> {t(`පවරා ඇති ක්ෂේත්‍ර නිලධාරී මුදල් භාරගැනීම් (Field Officer Handovers)`)}</h3>
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-slate-600">{t(`දිනය (Date):`)}</span>
           <input 
             type="date" 
             value={filterDate}
             onChange={(e) => setFilterDate(e.target.value)}
-            className="border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-shadow"
+            className="border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-700 outline-none focus:border-[#880E4F] focus:ring-1 focus:ring-[#880E4F] transition-shadow"
           />
         </div>
       </div>
@@ -4441,10 +4441,10 @@ function FieldHandoversView({ members, loans }: { members: any[]; loans: any[] }
                 const member = members.find(m => m.memberId === loan?.memberId || m.id === loan?.memberId);
                 const officerName = item.fieldOfficerUsername || item.collectedBy;
                 return (
-                  <tr key={i} className="hover:bg-slate-50 transition-colors bg-white">
+                  <tr key={i} className="hover:bg-[#FDF7FA]/60 transition-colors bg-white">
                     <td className="px-6 py-4 border border-slate-200">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#FDF2F8] text-[#880E4F] flex items-center justify-center font-bold shrink-0">
                           <User size={14} />
                         </div>
                         <div>
@@ -4524,7 +4524,7 @@ function BankServiceManagerView() {
         {[
           { name: 'K.D. Perera', amount: 250000, status: 'PENDING', date: '2026-06-01' },
           { name: 'S.M. Silva',  amount: 500000, status: 'PENDING', date: '2026-06-02' },
-        ].map((l, i) => <QueueRow key={i} {...l} actionLabel="Issue Directive" actionColor="bg-purple-600" onAction={() => (window as any).showToast('Directive issued!')} />)}
+        ].map((l, i) => <QueueRow key={i} {...l} actionLabel="Issue Directive" actionColor="coop-gradient-primary" onAction={() => (window as any).showToast('Directive issued!')} />)}
       </div>
     </div>
   );
@@ -4731,23 +4731,23 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
       <div className="space-y-4 animate-fade-in relative z-10">
         
         {/* Compact Welcome Header */}
-        <div className="rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 text-white">
+        <div className="rounded-2xl coop-gradient-sidebar p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 text-white">
           <div>
             <h2 className="text-xl font-bold tracking-tight">ආයුබෝවන්, {user?.fullName?.split(' ')[0] || 'නිලධාරීතුමනි'}!</h2>
-            <p className="text-blue-200 text-xs font-medium mt-0.5">
+            <p className="text-white/80 text-xs font-medium mt-0.5">
               අද දින ක්ෂේත්‍ර රාජකාරි සාරාංශය සහ කාර්යයන්.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <button 
               onClick={() => setTab?.('evaluations')} 
-              className="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm"
+              className="px-3.5 py-2 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm border border-white/20"
             >
               <FileText size={14} /> ණය පරීක්ෂණ
             </button>
             <button 
               onClick={() => { setSearchAccNum(''); setSearchedLoan(null); setShowSearchModal(true); setTab?.('collection'); }} 
-              className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+              className="px-3.5 py-2 bg-white text-[#780B46] hover:bg-[#FDF2F8] rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
             >
               <ClipboardList size={14} /> මුදල් එකතු කිරීම
             </button>
@@ -4757,7 +4757,7 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
         {/* Compact Metric Cards (Row of 3) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div 
-            className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-amber-200 transition cursor-pointer flex items-center justify-between group" 
+            className="bg-white rounded-2xl p-4 shadow-sm border border-[#EBDCE5]/60 hover:border-amber-200 transition cursor-pointer flex items-center justify-between group" 
             onClick={() => setTab?.('evaluations')}
           >
             <div>
@@ -4770,20 +4770,20 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
           </div>
 
           <div 
-            className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-blue-200 transition cursor-pointer flex items-center justify-between group" 
+            className="bg-white rounded-2xl p-4 shadow-sm border border-[#EBDCE5]/60 hover:border-[#880E4F]/40 transition cursor-pointer flex items-center justify-between group" 
             onClick={() => setTab?.('evaluations')}
           >
             <div>
               <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1">අද දින ගමන් වාර</p>
               <h3 className="text-2xl font-black text-slate-800">{todaysCollectionsCount}</h3>
             </div>
-            <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 bg-[#FDF2F8] text-[#880E4F] rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
               <Users size={20} />
             </div>
           </div>
 
           <div 
-            className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-emerald-200 transition cursor-pointer flex items-center justify-between group" 
+            className="bg-white rounded-2xl p-4 shadow-sm border border-[#EBDCE5]/60 hover:border-emerald-200 transition cursor-pointer flex items-center justify-between group" 
             onClick={() => setTab?.('collection')}
           >
             <div>
@@ -4800,14 +4800,14 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           
           {/* Left: Pending Evaluation Quick List */}
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#EBDCE5]/60 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                   <FileText size={16} className="text-amber-600" />
                   ක්ෂේත්‍ර පරීක්ෂණ සාරාංශය ({assignedLoans.length})
                 </h3>
-                <button onClick={() => setTab?.('evaluations')} className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                <button onClick={() => setTab?.('evaluations')} className="text-xs font-bold text-[#880E4F] hover:text-[#66093B] flex items-center gap-1">
                   සියල්ල <ChevronRight size={14} />
                 </button>
               </div>
@@ -4894,40 +4894,40 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
     return (
       <>
       <div className="space-y-4">
-        <div className="bg-gradient-to-r from-amber-600 to-amber-500 rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+        <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center shadow-inner">
               <FileText size={20} className="text-white" />
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight">{t(`ක්ෂේත්‍ර පරීක්ෂණ (Loan Evaluations)`)}</h3>
-              <p className="text-amber-100 text-[11px] font-medium mt-0.5">{t(`පෙර විපරම සහ පසු විපරම`)}</p>
+              <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`පෙර විපරම සහ පසු විපරම`)}</p>
             </div>
           </div>
         </div>
         
-        <div className="flex bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6 w-max">
+        <div className="flex bg-white rounded-xl shadow-sm border border-[#EBDCE5] overflow-hidden mb-6 w-max">
           <button 
             onClick={() => { setEvalTab('pending'); setSelectedLoan(null); }}
-            className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all ${evalTab === 'pending' ? 'bg-amber-50 text-amber-700 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+            className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all ${evalTab === 'pending' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
             {t('පවරා ඇති ණය පරීක්ෂණ (Pending)')}
             {assignedLoans.length > 0 && (
-              <span className={`px-2 py-0.5 rounded-full text-[10px] ${evalTab === 'pending' ? 'bg-amber-200 text-amber-800' : 'bg-slate-200 text-slate-600'}`}>{assignedLoans.length}</span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] ${evalTab === 'pending' ? 'bg-[#F5D0E3] text-[#880E4F]' : 'bg-slate-200 text-slate-600'}`}>{assignedLoans.length}</span>
             )}
           </button>
           <button 
             onClick={() => { setEvalTab('history'); setSelectedLoan(null); }}
-            className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all ${evalTab === 'history' ? 'bg-amber-50 text-amber-700 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+            className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all ${evalTab === 'history' ? 'bg-[#FDF2F8] text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
             {t(`අවසන් කළ ණය පරීක්ෂණ (History)`)}</button>
         </div>
 
         {evalTab === 'pending' ? (
           selectedLoan ? (
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><MapPin size={16} className="text-amber-600" /> {t(`වාර්තාව ඇතුලත් කිරීම`)}</h3>
-              <div className="bg-amber-50 p-6 rounded-xl border border-amber-200">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]">
+              <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><MapPin size={16} className="text-[#880E4F]" /> {t(`වාර්තාව ඇතුලත් කිරීම`)}</h3>
+              <div className="bg-[#FDF7FA] p-6 rounded-xl border border-[#EBDCE5]">
                  {(() => {
                     const evalMember = members.find(m => m.memberId === selectedLoan.memberId || (m as any).id === selectedLoan.memberId || m.nic === selectedLoan.applicationData?.nic);
                     const name = selectedLoan.applicationData?.name || selectedLoan.applicationData?.applicantName || selectedLoan.applicationData?.applicant?.applicantName || evalMember?.nameWithInitials || evalMember?.fullName || 'N/A';
@@ -5084,24 +5084,24 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
 
     return (
       <div className="space-y-4">
-        <div className="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+        <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center shadow-inner">
               <ClipboardList size={20} className="text-white" />
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight">{t(`දෛනික එකතු කිරීම් (Mobile Collection)`)}</h3>
-              <p className="text-emerald-100 text-[11px] font-medium mt-0.5">{t(`ණය සහ ඉතුරුම් වාරික එකතු කිරීම`)}</p>
+              <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`ණය සහ ඉතුරුම් වාරික එකතු කිරීම`)}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5] relative">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="font-semibold text-slate-800 flex items-center gap-2"><MapPin size={16} className="text-emerald-600" /> {t(`මුදල් එකතු කිරීම් ඉතිහාසය (Collection History)`)}</h3>
+            <h3 className="font-semibold text-slate-800 flex items-center gap-2"><MapPin size={16} className="text-[#880E4F]" /> {t(`මුදල් එකතු කිරීම් ඉතිහාසය (Collection History)`)}</h3>
             <button 
               onClick={() => { setSearchAccNum(''); setSearchedLoan(null); setShowSearchModal(true); }}
-              className="px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 flex items-center gap-2 shadow-sm transition-all"
+              className="px-5 py-2.5 coop-gradient-primary text-white rounded-xl text-sm font-bold hover:opacity-95 flex items-center gap-2 shadow-sm transition-all"
             >
               <Plus size={16} /> {t(`අලුත් එකතු කිරීමක් (Add Collection)`)}</button>
           </div>
@@ -5114,7 +5114,7 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
                 placeholder={t(`දිනය, නම හෝ ගිණුම් අංකයෙන් සොයන්න (Search by date, name or account number)`)}
                 value={collectionHistoryFilter}
                 onChange={e => setCollectionHistoryFilter(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#880E4F] focus:ring-1 focus:ring-[#880E4F]"
               />
             </div>
           </div>
@@ -5215,7 +5215,7 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
                   <button 
                     onClick={handleSearchLoan} 
                     disabled={loading}
-                    className="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-sm disabled:opacity-50 flex items-center gap-2 transition-colors h-[50px] self-start"
+                    className="px-6 py-3 coop-gradient-primary hover:opacity-95 text-white rounded-xl font-bold text-sm disabled:opacity-50 flex items-center gap-2 transition-colors h-[50px] self-start"
                   >
                     {loading ? 'සොයමින්...' : 'සොයන්න'}
                   </button>
@@ -5317,23 +5317,23 @@ function FieldOfficerView({ activeTab, setTab }: { activeTab: string; setTab?: (
   if (activeTab === 'handover') {
     return (
       <div className="space-y-4">
-        <div className="bg-gradient-to-r from-blue-700 to-blue-600 rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+        <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center shadow-inner">
               <Banknote size={20} className="text-white" />
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight">{t(`මුදල් භාරදීම (Cash Handover)`)}</h3>
-              <p className="text-blue-100 text-[11px] font-medium mt-0.5">{t(`අද දින එකතු කරන ලද මුදල් ශාඛාවට භාරදීම`)}</p>
+              <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`අද දින එකතු කරන ලද මුදල් ශාඛාවට භාරදීම`)}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center">
-           <Banknote size={48} className="text-blue-200 mx-auto mb-4" />
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60 text-center">
+           <Banknote size={48} className="text-[#880E4F]/30 mx-auto mb-4" />
            <h2 className="text-4xl font-black text-slate-800 mb-2">Rs. {collectionBalance.toLocaleString(undefined, { minimumFractionDigits: 2 })}</h2>
            <p className="text-sm text-slate-500 mb-6">{t(`අද දින එකතු කළ මුළු මුදල (භාරදීමට නියමිත)`)}</p>
-           <button onClick={handleHandover} disabled={collectionBalance <= 0 || submitting} className={`px-6 py-3 font-bold rounded-xl shadow-md transition ${collectionBalance > 0 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}>
+           <button onClick={handleHandover} disabled={collectionBalance <= 0 || submitting} className={`px-6 py-3 font-bold rounded-xl shadow-md transition ${collectionBalance > 0 ? 'coop-gradient-primary text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}>
              {submitting ? 'භාර දෙමින්...' : 'Teller වෙත මුදල් භාරදීම තහවුරු කරන්න'}
            </button>
         </div>
@@ -5384,9 +5384,9 @@ function LedgerView({ branchId }: { branchId?: number }) {
     LedgerService.GL_ACCOUNT_LABELS[code] || code;
 
   const accountColor = (code: string) => {
-    if (code === 'LOAN_RECEIVABLE')  return 'bg-blue-100 text-blue-800';
+    if (code === 'LOAN_RECEIVABLE')  return 'bg-[#F4F3FF] text-[#343194]';
     if (code === 'CASH_IN_VAULT')    return 'bg-emerald-100 text-emerald-800';
-    if (code === 'SAVINGS_DEPOSITS') return 'bg-purple-100 text-purple-800';
+    if (code === 'SAVINGS_DEPOSITS') return 'bg-[#FDF2F8] text-[#880E4F]';
     if (code === 'INTEREST_INCOME')  return 'bg-amber-100 text-amber-800';
     return 'bg-slate-100 text-slate-700';
   };
@@ -5395,13 +5395,13 @@ function LedgerView({ branchId }: { branchId?: number }) {
     <div className="space-y-6">
       {/* Header stats */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#EBDCE5]/60">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Total Entries</p>
           <p className="text-2xl font-black text-slate-800">{filtered.length}</p>
         </div>
-        <div className="bg-blue-50 rounded-2xl p-5 border border-blue-100">
-          <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Total Debit (Loan Assets)</p>
-          <p className="text-2xl font-black text-blue-800">Rs. {totalDebit.toLocaleString()}</p>
+        <div className="bg-[#FDF2F8]/70 rounded-2xl p-5 border border-[#EBDCE5]">
+          <p className="text-xs font-bold text-[#880E4F] uppercase tracking-wider mb-1">Total Debit (Loan Assets)</p>
+          <p className="text-2xl font-black text-[#66093B]">Rs. {totalDebit.toLocaleString()}</p>
         </div>
         <div className="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
           <p className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Total Credit (Cash / Savings)</p>
@@ -5410,22 +5410,22 @@ function LedgerView({ branchId }: { branchId?: number }) {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#EBDCE5]/60">
         <div className="flex flex-wrap items-end gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-500 mb-1">From Date</label>
             <input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)}
-              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300" />
+              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-500 mb-1">To Date</label>
             <input type="date" value={toDate} onChange={e => setToDate(e.target.value)}
-              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300" />
+              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-500 mb-1">Entry Type</label>
             <select value={filterType} onChange={e => setFilterType(e.target.value)}
-              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white">
+              className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white">
               <option value="ALL">All Types</option>
               <option value="DISBURSEMENT">Disbursements</option>
               <option value="REPAYMENT">Repayments</option>
@@ -5433,7 +5433,7 @@ function LedgerView({ branchId }: { branchId?: number }) {
             </select>
           </div>
           <button onClick={fetchEntries}
-            className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition">
+            className="px-5 py-2 coop-gradient-primary text-white text-sm font-bold rounded-xl transition shadow-sm">
             🔍 Apply Filter
           </button>
           <button onClick={() => { setFromDate(''); setToDate(''); setFilterType('ALL'); setTimeout(fetchEntries, 0); }}
@@ -5444,9 +5444,9 @@ function LedgerView({ branchId }: { branchId?: number }) {
       </div>
 
       {/* Ledger Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
-          <BookOpen size={18} className="text-blue-600" />
+          <BookOpen size={18} className="text-[#880E4F]" />
           <h3 className="font-bold text-slate-800">{t(`ණය ලෙජරය — General Ledger`)}</h3>
           <span className="ml-auto text-xs text-slate-400">{filtered.length} entries</span>
         </div>
@@ -5478,9 +5478,9 @@ function LedgerView({ branchId }: { branchId?: number }) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map(entry => (
-                  <tr key={entry.entryId} className="hover:bg-slate-50 transition">
+                  <tr key={entry.entryId} className="hover:bg-[#FDF7FA]/60 transition">
                     <td className="px-5 py-3 font-mono text-xs text-slate-600 whitespace-nowrap">{entry.entryDate}</td>
-                    <td className="px-5 py-3 font-mono text-xs text-blue-700 font-bold whitespace-nowrap">
+                    <td className="px-5 py-3 font-mono text-xs text-[#880E4F] font-bold whitespace-nowrap">
                       {extractAccountRef(entry.referenceNumber, entry.description)}
                     </td>
                     <td className="px-5 py-3 text-slate-700 max-w-xs">
@@ -5500,7 +5500,7 @@ function LedgerView({ branchId }: { branchId?: number }) {
                       {Number(entry.amount).toLocaleString()}
                     </td>
                     <td className="px-5 py-3">
-                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${entry.paymentMethod === 'CASH' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}`}>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${entry.paymentMethod === 'CASH' ? 'bg-green-100 text-green-700' : 'bg-[#FDF2F8] text-[#880E4F]'}`}>
                         {entry.paymentMethod || '—'}
                       </span>
                     </td>
@@ -5511,7 +5511,7 @@ function LedgerView({ branchId }: { branchId?: number }) {
               <tfoot className="bg-slate-50 font-bold text-slate-700 border-t-2 border-slate-200">
                 <tr>
                   <td colSpan={5} className="px-5 py-3 text-right text-sm">TOTALS</td>
-                  <td className="px-5 py-3 text-right font-mono text-base text-blue-800">
+                  <td className="px-5 py-3 text-right font-mono text-base text-[#880E4F]">
                     Rs. {totalDebit.toLocaleString()}
                   </td>
                   <td colSpan={2} />
@@ -5922,7 +5922,7 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
         </div>
       </div>
 
-      <div id="summary-ledger-printable" className="bg-[#FAF8F5] rounded-3xl border-4 border-[#1E40AF]/30 shadow-2xl p-8 relative overflow-hidden select-none"
+      <div id="summary-ledger-printable" className="bg-[#FAF8F5] rounded-3xl border-4 border-[#880E4F]/30 shadow-2xl p-8 relative overflow-hidden select-none"
            style={{
              backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px)',
              backgroundSize: '100% 30px',
@@ -5930,9 +5930,9 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
            }}>
         
         {/* Lined Notebook Header */}
-        <div className="flex justify-between items-center mb-6 border-b-2 border-blue-500/40 pb-3 shrink-0">
-          <div className="text-xs font-bold text-blue-600 font-mono">{t('ශාඛාව (Branch):')} {t(getDynamicBranchName())}</div>
-          <div className="text-xs font-bold text-blue-600 font-mono">
+        <div className="flex justify-between items-center mb-6 border-b-2 border-[#880E4F]/40 pb-3 shrink-0">
+          <div className="text-xs font-bold text-[#880E4F] font-mono">{t('ශාඛාව (Branch):')} {t(getDynamicBranchName())}</div>
+          <div className="text-xs font-bold text-[#880E4F] font-mono">
             {filterMode === 'MONTH' ? (
               <>{t(`මාසය (Month):`)} {t(MONTHS.find(m => m.value === selectedMonth)?.label || '')}</>
             ) : (
@@ -5942,52 +5942,52 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
         </div>
 
         {loading ? (
-          <div className="p-12 text-center text-blue-700 animate-pulse font-bold text-sm">{t(`දත්ත සාරාංශය සකස් කරමින්... (Generating ledger balances...)`)}</div>
+          <div className="p-12 text-center text-[#880E4F] animate-pulse font-bold text-sm">{t(`දත්ත සාරාංශය සකස් කරමින්... (Generating ledger balances...)`)}</div>
         ) : !summaryData ? (
-          <div className="p-12 text-center text-blue-700 font-bold text-sm">{t(`දත්ත ලබා ගැනීමට අපොහොසත් විය.`)}</div>
+          <div className="p-12 text-center text-[#880E4F] font-bold text-sm">{t(`දත්ත ලබා ගැනීමට අපොහොසත් විය.`)}</div>
         ) : (
-          <div className="grid grid-cols-2 border-4 border-[#1E40AF] rounded-2xl overflow-hidden divide-x-4 divide-double divide-[#1E40AF] bg-[#FAF8F5]">
+          <div className="grid grid-cols-2 border-4 border-[#880E4F] rounded-2xl overflow-hidden divide-x-4 divide-double divide-[#880E4F] bg-[#FAF8F5]">
             
             {/* Left Side: Liabilities (Savings & Fixed) */}
             <div>
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b-2 border-[#1E40AF] text-[#1E40AF] font-bold bg-blue-50/30">
-                    <th className="px-3 py-2 border-r border-[#1E40AF]/40 w-[45%]">{t(`ලේඛනය (Category)`)}</th>
-                    <th className="px-3 py-2 border-r border-[#1E40AF]/40 text-center w-[15%]">{t(`ගි/ගණ`)}</th>
+                  <tr className="border-b-2 border-[#880E4F] text-[#780B46] font-bold bg-[#FDF2F8]/60">
+                    <th className="px-3 py-2 border-r border-[#880E4F]/35 w-[45%]">{t(`ලේඛනය (Category)`)}</th>
+                    <th className="px-3 py-2 border-r border-[#880E4F]/35 text-center w-[15%]">{t(`ගි/ගණ`)}</th>
                     <th className="px-3 py-2 text-right w-[40%]" colSpan={2}>{t(`ශේෂය (Balance)`)}</th>
                   </tr>
                 </thead>
-                <tbody className="font-semibold text-[#1D3D8C]">
+                <tbody className="font-semibold text-[#4A062B]">
                   
                   {/* 1. Main Headline */}
-                  <tr className="bg-amber-50/20 text-[#C22727] border-b border-[#1E40AF]/30">
+                  <tr className="bg-amber-50/30 text-[#880E4F] border-b border-[#880E4F]/30">
                     <td className="px-3 py-1 font-bold italic" colSpan={4}>{t(`ඉතුරුම් තැන්පතු (Savings Deposits)`)}</td>
                   </tr>
 
                   {/* 1.1 සාමාජික ගිණුම් (Member Accounts) */}
                   {summaryData.memberActive.length > 0 && (
                     <>
-                      <tr className="bg-blue-50/5 text-slate-700 border-b border-[#1E40AF]/20 font-bold italic text-xs">
+                      <tr className="bg-[#FDF2F8]/30 text-slate-700 border-b border-[#880E4F]/20 font-bold italic text-xs">
                         <td className="px-4 py-0.5 pl-6" colSpan={4}>{t(`සාමාජික ගිණුම් (Member Accounts)`)}</td>
                       </tr>
                       {summaryData.memberActive.map((item, idx) => {
                         const sb = splitBalance(item.balance);
                         return (
-                          <tr key={`sav-ma-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20">
-                            <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-10">{t(item.name.trim())}</td>
-                            <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                            <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                          <tr key={`sav-ma-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20">
+                            <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-10">{t(item.name.trim())}</td>
+                            <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                            <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                             <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                           </tr>
                         );
                       })}
-                      <tr className="border-b border-blue-200 text-blue-900 bg-blue-50/80 font-extrabold shadow-[inset_0_0_10px_rgba(59,130,246,0.15)]">
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික ගිණුම්)`)}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono text-[11px]">
+                      <tr className="border-b border-[#EBDCE5] text-[#4A062B] bg-[#FDF2F8]/80 font-extrabold shadow-[inset_0_0_10px_rgba(136,14,79,0.12)]">
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික ගිණුම්)`)}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono text-[11px]">
                           {summaryData.memberActive.reduce((s, i) => s + i.count, 0)}
                         </td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20 text-[11px]">
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20 text-[11px]">
                           {splitBalance(summaryData.memberActive.reduce((s, i) => s + i.balance, 0)).rupees}
                         </td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6000,26 +6000,26 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   {/* 1.2 සාමාජික නොවන ගිණුම් (Non-Member Accounts) */}
                   {summaryData.nonMemberActive.length > 0 && (
                     <>
-                      <tr className="bg-blue-50/5 text-slate-700 border-b border-[#1E40AF]/20 font-bold italic text-xs">
+                      <tr className="bg-[#FDF2F8]/30 text-slate-700 border-b border-[#880E4F]/20 font-bold italic text-xs">
                         <td className="px-4 py-0.5 pl-6" colSpan={4}>{t(`සාමාජික නොවන ගිණුම් (Non-Member Accounts)`)}</td>
                       </tr>
                       {summaryData.nonMemberActive.map((item, idx) => {
                         const sb = splitBalance(item.balance);
                         return (
-                          <tr key={`sav-nma-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20">
-                            <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-10">{t(item.name.trim())}</td>
-                            <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                            <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                          <tr key={`sav-nma-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20">
+                            <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-10">{t(item.name.trim())}</td>
+                            <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                            <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                             <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                           </tr>
                         );
                       })}
-                      <tr className="border-b border-blue-200 text-blue-900 bg-blue-50/80 font-extrabold shadow-[inset_0_0_10px_rgba(59,130,246,0.15)]">
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික නොවන ගිණුම්)`)}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono text-[11px]">
+                      <tr className="border-b border-[#EBDCE5] text-[#4A062B] bg-[#FDF2F8]/80 font-extrabold shadow-[inset_0_0_10px_rgba(136,14,79,0.12)]">
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික නොවන ගිණුම්)`)}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono text-[11px]">
                           {summaryData.nonMemberActive.reduce((s, i) => s + i.count, 0)}
                         </td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20 text-[11px]">
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20 text-[11px]">
                           {splitBalance(summaryData.nonMemberActive.reduce((s, i) => s + i.balance, 0)).rupees}
                         </td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6032,26 +6032,26 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   {/* 1.3 සාමාජික අක්‍රීය ගිණුම් (Inactive Member Accounts) */}
                   {summaryData.memberInactive.length > 0 && (
                     <>
-                      <tr className="bg-blue-50/5 text-slate-700 border-b border-[#1E40AF]/20 font-bold italic text-xs">
+                      <tr className="bg-[#FDF2F8]/30 text-slate-700 border-b border-[#880E4F]/20 font-bold italic text-xs">
                         <td className="px-4 py-0.5 pl-6" colSpan={4}>{t(`සාමාජික අක්‍රීය ගිණුම් (Inactive Member Accounts)`)}</td>
                       </tr>
                       {summaryData.memberInactive.map((item, idx) => {
                         const sb = splitBalance(item.balance);
                         return (
-                          <tr key={`sav-mi-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20 text-slate-500 bg-blue-50/5">
-                            <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-10">{t(item.name.trim())}</td>
-                            <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                            <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                          <tr key={`sav-mi-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20 text-slate-500 bg-slate-50/40">
+                            <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-10">{t(item.name.trim())}</td>
+                            <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                            <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                             <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                           </tr>
                         );
                       })}
-                      <tr className="border-b border-blue-200 text-blue-900 bg-blue-50/80 font-extrabold shadow-[inset_0_0_10px_rgba(59,130,246,0.15)]">
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික අක්‍රීය)`)}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono text-[11px]">
+                      <tr className="border-b border-[#EBDCE5] text-[#4A062B] bg-[#FDF2F8]/80 font-extrabold shadow-[inset_0_0_10px_rgba(136,14,79,0.12)]">
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික අක්‍රීය)`)}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono text-[11px]">
                           {summaryData.memberInactive.reduce((s, i) => s + i.count, 0)}
                         </td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20 text-[11px]">
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20 text-[11px]">
                           {splitBalance(summaryData.memberInactive.reduce((s, i) => s + i.balance, 0)).rupees}
                         </td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6064,26 +6064,26 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   {/* 1.4 සාමාජික නොවන අක්‍රීය ගිණුම් (Inactive Non-Member Accounts) */}
                   {summaryData.nonMemberInactive.length > 0 && (
                     <>
-                      <tr className="bg-blue-50/5 text-slate-700 border-b border-[#1E40AF]/20 font-bold italic text-xs">
+                      <tr className="bg-[#FDF2F8]/30 text-slate-700 border-b border-[#880E4F]/20 font-bold italic text-xs">
                         <td className="px-4 py-0.5 pl-6" colSpan={4}>{t(`සාමාජික නොවන අක්‍රීය ගිණුම් (Inactive Non-Member Accounts)`)}</td>
                       </tr>
                       {summaryData.nonMemberInactive.map((item, idx) => {
                         const sb = splitBalance(item.balance);
                         return (
-                          <tr key={`sav-nmi-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20 text-slate-500 bg-blue-50/5">
-                            <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-10">{t(item.name.trim())}</td>
-                            <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                            <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                          <tr key={`sav-nmi-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20 text-slate-500 bg-slate-50/40">
+                            <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-10">{t(item.name.trim())}</td>
+                            <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                            <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                             <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                           </tr>
                         );
                       })}
-                      <tr className="border-b border-blue-200 text-blue-900 bg-blue-50/80 font-extrabold shadow-[inset_0_0_10px_rgba(59,130,246,0.15)]">
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික නොවන අක්‍රීය)`)}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono text-[11px]">
+                      <tr className="border-b border-[#EBDCE5] text-[#4A062B] bg-[#FDF2F8]/80 font-extrabold shadow-[inset_0_0_10px_rgba(136,14,79,0.12)]">
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-8 text-[11px] italic">{t(`එකතුව (සාමාජික නොවන අක්‍රීය)`)}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono text-[11px]">
                           {summaryData.nonMemberInactive.reduce((s, i) => s + i.count, 0)}
                         </td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20 text-[11px]">
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20 text-[11px]">
                           {splitBalance(summaryData.nonMemberInactive.reduce((s, i) => s + i.balance, 0)).rupees}
                         </td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6094,15 +6094,15 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   )}
 
                   {/* 1.3 මුළු ඉතුරුම් තැන්පතු එකතුව */}
-                  <tr className="bg-blue-100/80 text-[#1E40AF] font-black border-b-2 border-blue-300 shadow-[inset_0_0_15px_rgba(30,64,175,0.25)]">
-                    <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-6">{t(`එකතුව (ඉතුරුම් තැන්පතු)`)}</td>
-                    <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">
+                  <tr className="bg-[#FCE7F3]/80 text-[#780B46] font-black border-b-2 border-[#880E4F]/40 shadow-[inset_0_0_15px_rgba(136,14,79,0.18)]">
+                    <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-6">{t(`එකතුව (ඉතුරුම් තැන්පතු)`)}</td>
+                    <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">
                       {summaryData.memberActive.reduce((s, i) => s + i.count, 0) +
                        summaryData.memberInactive.reduce((s, i) => s + i.count, 0) +
                        summaryData.nonMemberActive.reduce((s, i) => s + i.count, 0) +
                        summaryData.nonMemberInactive.reduce((s, i) => s + i.count, 0)}
                     </td>
-                    <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">
+                    <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">
                       {splitBalance(summaryData.totalSavings).rupees}
                     </td>
                     <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6111,27 +6111,27 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   </tr>
 
                   {/* 2. Fixed Deposits Section Headline */}
-                  <tr className="bg-amber-50/20 text-[#C22727] border-b border-[#1E40AF]/30">
+                  <tr className="bg-amber-50/30 text-[#880E4F] border-b border-[#880E4F]/30">
                     <td className="px-3 py-1 font-bold italic" colSpan={4}>{t(`ස්ථාවර තැන්පතු (Fixed Deposits)`)}</td>
                   </tr>
                   {summaryData.fds.map((item, idx) => {
                     const sb = splitBalance(item.balance);
                     return (
-                      <tr key={`fd-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20">
-                        <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-6">{t(item.name.trim())}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                      <tr key={`fd-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20">
+                        <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-6">{t(item.name.trim())}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                       </tr>
                     );
                   })}
                   {summaryData.fds.length > 0 && (
-                    <tr className="bg-blue-100/80 text-[#1E40AF] font-black border-b-2 border-blue-300 shadow-[inset_0_0_15px_rgba(30,64,175,0.25)]">
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-6">{t(`එකතුව (ස්ථාවර තැන්පතු)`)}</td>
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">
+                    <tr className="bg-[#FCE7F3]/80 text-[#780B46] font-black border-b-2 border-[#880E4F]/40 shadow-[inset_0_0_15px_rgba(136,14,79,0.18)]">
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-6">{t(`එකතුව (ස්ථාවර තැන්පතු)`)}</td>
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">
                         {summaryData.fds.reduce((s, i) => s + i.count, 0)}
                       </td>
-                      <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">
+                      <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">
                         {splitBalance(summaryData.totalFds).rupees}
                       </td>
                       <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6148,36 +6148,36 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
             <div>
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b-2 border-[#1E40AF] text-[#1E40AF] font-bold bg-blue-50/30">
-                    <th className="px-3 py-2 border-r border-[#1E40AF]/40 w-[45%]">{t(`ලේඛනය (Category)`)}</th>
-                    <th className="px-3 py-2 border-r border-[#1E40AF]/40 text-center w-[15%]">{t(`ගි/ගණ`)}</th>
+                  <tr className="border-b-2 border-[#880E4F] text-[#780B46] font-bold bg-[#FDF2F8]/60">
+                    <th className="px-3 py-2 border-r border-[#880E4F]/35 w-[45%]">{t(`ලේඛනය (Category)`)}</th>
+                    <th className="px-3 py-2 border-r border-[#880E4F]/35 text-center w-[15%]">{t(`ගි/ගණ`)}</th>
                     <th className="px-3 py-2 text-right w-[40%]" colSpan={2}>{t(`ශේෂය (Balance)`)}</th>
                   </tr>
                 </thead>
-                <tbody className="font-semibold text-[#1D3D8C]">
+                <tbody className="font-semibold text-[#4A062B]">
                   
                   {/* 1. Loans Section Headline */}
-                  <tr className="bg-amber-50/20 text-[#C22727] border-b border-[#1E40AF]/30">
+                  <tr className="bg-amber-50/30 text-[#880E4F] border-b border-[#880E4F]/30">
                     <td className="px-3 py-1 font-bold italic" colSpan={4}>{t(`ණය ගිණුම් (Loans & Advances)`)}</td>
                   </tr>
                   {summaryData.loans.map((item, idx) => {
                     const sb = splitBalance(item.balance);
                     return (
-                      <tr key={`loan-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20">
-                        <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-6">{t(item.name.trim())}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                      <tr key={`loan-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20">
+                        <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-6">{t(item.name.trim())}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                       </tr>
                     );
                   })}
                   {summaryData.loans.length > 0 && (
-                    <tr className="bg-blue-100/80 text-[#1E40AF] font-black border-b-2 border-blue-300 shadow-[inset_0_0_15px_rgba(30,64,175,0.25)]">
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-6">{t(`එකතුව (ණය ගිණුම්)`)}</td>
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">
+                    <tr className="bg-[#FCE7F3]/80 text-[#780B46] font-black border-b-2 border-[#880E4F]/40 shadow-[inset_0_0_15px_rgba(136,14,79,0.18)]">
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-6">{t(`එකතුව (ණය ගිණුම්)`)}</td>
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">
                         {summaryData.loans.reduce((s, i) => s + i.count, 0)}
                       </td>
-                      <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">
+                      <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">
                         {splitBalance(summaryData.totalLoans).rupees}
                       </td>
                       <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6187,27 +6187,27 @@ function SummaryLedgerView({ branchId, members }: { branchId?: number; members: 
                   )}
 
                   {/* 2. Pawning Section Headline */}
-                  <tr className="bg-amber-50/20 text-[#C22727] border-b border-[#1E40AF]/30">
+                  <tr className="bg-amber-50/30 text-[#880E4F] border-b border-[#880E4F]/30">
                     <td className="px-3 py-1 font-bold italic" colSpan={4}>{t(`උකස් අත්තිකාරම් (Pawn Advances)`)}</td>
                   </tr>
                   {summaryData.pawning.map((item, idx) => {
                     const sb = splitBalance(item.balance);
                     return (
-                      <tr key={`pawn-${idx}`} className="hover:bg-amber-50/40 border-b border-[#1E40AF]/20">
-                        <td className="px-4 py-1 border-r border-[#1E40AF]/40 pl-6">{t(item.name.trim())}</td>
-                        <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">{item.count}</td>
-                        <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">{sb.rupees}</td>
+                      <tr key={`pawn-${idx}`} className="hover:bg-[#FDF2F8]/60 border-b border-[#880E4F]/20">
+                        <td className="px-4 py-1 border-r border-[#880E4F]/35 pl-6">{t(item.name.trim())}</td>
+                        <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">{item.count}</td>
+                        <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">{sb.rupees}</td>
                         <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">{sb.cents}</td>
                       </tr>
                     );
                   })}
                   {summaryData.pawning.length > 0 && (
-                    <tr className="bg-blue-100/80 text-[#1E40AF] font-black border-b-2 border-blue-300 shadow-[inset_0_0_15px_rgba(30,64,175,0.25)]">
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 pl-6">{t(`එකතුව (උකස් අත්තිකාරම්)`)}</td>
-                      <td className="px-3 py-1 border-r border-[#1E40AF]/40 text-center font-mono">
+                    <tr className="bg-[#FCE7F3]/80 text-[#780B46] font-black border-b-2 border-[#880E4F]/40 shadow-[inset_0_0_15px_rgba(136,14,79,0.18)]">
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 pl-6">{t(`එකතුව (උකස් අත්තිකාරම්)`)}</td>
+                      <td className="px-3 py-1 border-r border-[#880E4F]/35 text-center font-mono">
                         {summaryData.pawning.reduce((s, i) => s + i.count, 0)}
                       </td>
-                      <td className="px-3 py-1 text-right font-mono border-r border-[#1E40AF]/20">
+                      <td className="px-3 py-1 text-right font-mono border-r border-[#880E4F]/20">
                         {splitBalance(summaryData.totalPawn).rupees}
                       </td>
                       <td className="px-1.5 py-1 text-center font-mono text-[10px] w-8">
@@ -6763,7 +6763,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#FAF8F5] rounded-3xl border-4 border-indigo-600/30 shadow-2xl p-8 relative overflow-hidden select-none"
+      <div className="bg-[#FAF8F5] rounded-3xl border-4 border-[#880E4F]/30 shadow-2xl p-8 relative overflow-hidden select-none"
            style={{
              backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px)',
              backgroundSize: '100% 30px',
@@ -6771,31 +6771,31 @@ function VaultCashView({ branchId }: { branchId?: number }) {
            }}>
         
         {/* Header */}
-        <div className="flex flex-wrap justify-between items-center mb-8 border-b-2 border-indigo-500 pb-4 gap-4">
-          <div className="text-sm font-bold text-indigo-600 font-mono">ශාඛාව (Branch): {getBranchName(branchId || 1)}</div>
-          <h3 className="text-xl font-bold text-indigo-700 text-center uppercase tracking-widest font-mono flex-1 pl-4">
+        <div className="flex flex-wrap justify-between items-center mb-8 border-b-2 border-[#880E4F] pb-4 gap-4">
+          <div className="text-sm font-bold text-[#880E4F] font-mono">ශාඛාව (Branch): {getBranchName(branchId || 1)}</div>
+          <h3 className="text-xl font-bold text-[#780B46] text-center uppercase tracking-widest font-mono flex-1 pl-4">
             {t(`මුදල් ශේෂ විස්තරය (VAULT CASH STATEMENT)`)}</h3>
-          <div className="flex items-center gap-4 bg-indigo-50/50 p-2 rounded-xl border border-indigo-100 shadow-sm">
-            <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider pl-2 hidden sm:inline-block">Filter By:</span>
-            <div className="flex border-2 border-indigo-500 rounded-lg overflow-hidden shrink-0 shadow-sm">
+          <div className="flex items-center gap-4 bg-[#FDF2F8]/70 p-2 rounded-xl border border-[#EBDCE5] shadow-sm">
+            <span className="text-xs font-bold text-[#880E4F] uppercase tracking-wider pl-2 hidden sm:inline-block">Filter By:</span>
+            <div className="flex border-2 border-[#880E4F] rounded-lg overflow-hidden shrink-0 shadow-sm">
               <button
-                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'MONTH' ? 'bg-indigo-600 text-white shadow-inner' : 'bg-white text-indigo-700 hover:bg-indigo-50'}`}
+                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'MONTH' ? 'bg-[#880E4F] text-white shadow-inner' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}
                 onClick={() => setFilterMode('MONTH')}
               >
                 {t(`මාසික (Monthly)`)}</button>
               <button
-                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'DAY' ? 'bg-indigo-600 text-white shadow-inner' : 'bg-white text-indigo-700 hover:bg-indigo-50'}`}
+                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'DAY' ? 'bg-[#880E4F] text-white shadow-inner' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}
                 onClick={() => setFilterMode('DAY')}
               >
                 {t(`දෛනික (Daily)`)}</button>
               <button
-                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'PERIOD' ? 'bg-indigo-600 text-white shadow-inner' : 'bg-white text-indigo-700 hover:bg-indigo-50'}`}
+                className={`px-4 py-1.5 text-xs font-bold transition-colors ${filterMode === 'PERIOD' ? 'bg-[#880E4F] text-white shadow-inner' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}
                 onClick={() => setFilterMode('PERIOD')}
               >
                 {t(`කාලය (Period)`)}</button>
             </div>
             
-            <div className="h-8 w-px bg-indigo-200 mx-1"></div>
+            <div className="h-8 w-px bg-[#EBDCE5] mx-1"></div>
             
             {filterMode === 'MONTH' ? (
               <div className="flex gap-2">
@@ -6803,14 +6803,14 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                   <select
                     value={selectedYear}
                     onChange={e => setSelectedYear(Number(e.target.value))}
-                    className="appearance-none border-2 border-indigo-500 bg-white text-indigo-700 font-bold rounded-lg pl-4 pr-8 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm cursor-pointer"
+                    className="appearance-none border-2 border-[#880E4F] bg-white text-[#880E4F] font-bold rounded-lg pl-4 pr-8 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 shadow-sm cursor-pointer"
                   >
                     {[0, 1, 2, 3, 4, 5].map(offset => {
                       const y = new Date().getFullYear() - offset;
                       return <option key={y} value={y}>{y}</option>;
                     })}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-indigo-700">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-[#880E4F]">
                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
                 </div>
@@ -6818,7 +6818,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                   <select
                     value={selectedMonth}
                     onChange={e => setSelectedMonth(Number(e.target.value))}
-                    className="appearance-none border-2 border-indigo-500 bg-white text-indigo-700 font-bold rounded-lg pl-4 pr-8 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm cursor-pointer"
+                    className="appearance-none border-2 border-[#880E4F] bg-white text-[#880E4F] font-bold rounded-lg pl-4 pr-8 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 shadow-sm cursor-pointer"
                   >
                     {MONTHS.map(m => (
                       <option key={m.value} value={m.value}>
@@ -6826,7 +6826,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                       </option>
                     ))}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-indigo-700">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-[#880E4F]">
                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
                 </div>
@@ -6836,7 +6836,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                 type="date" 
                 value={selectedDate}
                 onChange={e => setSelectedDate(e.target.value)}
-                className="border-2 border-indigo-500 bg-white text-indigo-700 font-bold rounded-lg px-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm cursor-pointer"
+                className="border-2 border-[#880E4F] bg-white text-[#880E4F] font-bold rounded-lg px-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 shadow-sm cursor-pointer"
               />
             ) : (
               <div className="flex items-center gap-2">
@@ -6844,14 +6844,14 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                   type="date" 
                   value={startDate}
                   onChange={e => setStartDate(e.target.value)}
-                  className="border-2 border-indigo-500 bg-white text-indigo-700 font-bold rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm cursor-pointer"
+                  className="border-2 border-[#880E4F] bg-white text-[#880E4F] font-bold rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 shadow-sm cursor-pointer"
                 />
-                <span className="text-indigo-400 font-bold"> - </span>
+                <span className="text-[#880E4F] font-bold"> - </span>
                 <input 
                   type="date" 
                   value={endDate}
                   onChange={e => setEndDate(e.target.value)}
-                  className="border-2 border-indigo-500 bg-white text-indigo-700 font-bold rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm cursor-pointer"
+                  className="border-2 border-[#880E4F] bg-white text-[#880E4F] font-bold rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 shadow-sm cursor-pointer"
                 />
               </div>
             )}
@@ -6859,44 +6859,44 @@ function VaultCashView({ branchId }: { branchId?: number }) {
         </div>
 
         {loading ? (
-          <div className="p-12 text-center text-indigo-700 animate-pulse font-bold text-sm">{t(`දත්ත ලබා ගනිමින්... (Loading vault details...)`)}</div>
+          <div className="p-12 text-center text-[#880E4F] animate-pulse font-bold text-sm">{t(`දත්ත ලබා ගනිමින්... (Loading vault details...)`)}</div>
         ) : !cashData ? (
-          <div className="p-12 text-center text-indigo-700 font-bold text-sm">{t(`දත්ත ලබා ගැනීමට අපොහොසත් විය.`)}</div>
+          <div className="p-12 text-center text-[#880E4F] font-bold text-sm">{t(`දත්ත ලබා ගැනීමට අපොහොසත් විය.`)}</div>
         ) : (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 border-4 border-indigo-600 rounded-2xl overflow-hidden divide-x-4 divide-double divide-indigo-600 bg-[#FAF8F5]">
+            <div className="grid grid-cols-2 border-4 border-[#880E4F] rounded-2xl overflow-hidden divide-x-4 divide-double divide-[#880E4F] bg-[#FAF8F5]">
               
               {/* Left Side: Cash Inflow */}
               <div>
-                <div className="bg-indigo-50 p-2 font-bold text-center border-b-2 border-indigo-600 text-indigo-700 text-sm tracking-wide">
+                <div className="bg-[#FDF2F8] p-2 font-bold text-center border-b-2 border-[#880E4F] text-[#780B46] text-sm tracking-wide">
                   {t(`මුදල් ලැබීම් (Cash Inflows / Debits)`)}</div>
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="border-b-2 border-indigo-600 text-indigo-700 font-bold bg-indigo-50/30">
-                      <th className="px-3 py-2 border-r border-indigo-600/40 w-[70%]">{t(`විස්තරය (Description)`)}</th>
+                    <tr className="border-b-2 border-[#880E4F] text-[#780B46] font-bold bg-[#FDF2F8]/50">
+                      <th className="px-3 py-2 border-r border-[#880E4F]/35 w-[70%]">{t(`විස්තරය (Description)`)}</th>
                       <th className="px-3 py-2 text-right w-[30%]" colSpan={2}>{t(`මුදල (Amount)`)}</th>
                       <th className="px-1 py-2 w-8"></th>
                     </tr>
                   </thead>
-                  <tbody className="font-semibold text-indigo-900">
+                  <tbody className="font-semibold text-[#4A062B]">
                     {cashData.inflow.length === 0 && (
-                      <tr><td colSpan={4} className="px-3 py-4 text-center text-indigo-400 font-normal">{t(`ලැබීම් නොමැත (No inflows)`)}</td></tr>
+                      <tr><td colSpan={4} className="px-3 py-4 text-center text-[#880E4F]/50 font-normal">{t(`ලැබීම් නොමැත (No inflows)`)}</td></tr>
                     )}
                     {cashData.inflow.map((item, idx) => {
                       const sb = splitBalance(item.amount);
                       return (
-                        <tr key={`in-${idx}`} onClick={() => setSelectedLedgerTx({...item.raw, accountBranchId: item.parsed.accountBranchId})} className="hover:bg-indigo-50/50 border-b border-indigo-600/20 cursor-pointer transition-colors">
-                          <td className="px-3 py-2 border-r border-indigo-600/40 align-top">
-                            <div className="font-bold text-indigo-900 mb-1">{item.parsed.title}</div>
+                        <tr key={`in-${idx}`} onClick={() => setSelectedLedgerTx({...item.raw, accountBranchId: item.parsed.accountBranchId})} className="hover:bg-[#FDF2F8]/70 border-b border-[#880E4F]/20 cursor-pointer transition-colors">
+                          <td className="px-3 py-2 border-r border-[#880E4F]/35 align-top">
+                            <div className="font-bold text-[#4A062B] mb-1">{item.parsed.title}</div>
                             {item.parsed.details.map((d: string, i: number) => (
-                              <div key={i} className="text-[10px] text-indigo-700 font-mono mt-0.5 opacity-90">• {d}</div>
+                              <div key={i} className="text-[10px] text-[#880E4F] font-mono mt-0.5 opacity-90">• {d}</div>
                             ))}
-                            <div className="text-[9px] bg-indigo-100/70 border border-indigo-200 text-indigo-800 px-1.5 py-0.5 rounded inline-block mt-1.5 font-mono uppercase">
+                            <div className="text-[9px] bg-[#FDF2F8] border border-[#EBDCE5] text-[#780B46] px-1.5 py-0.5 rounded inline-block mt-1.5 font-mono uppercase">
                               {item.parsed.account}
                             </div>
                           </td>
-                          <td className="px-3 py-2 text-right font-mono border-r border-indigo-600/20 align-top pt-3">{sb.rupees}</td>
-                          <td className="px-1.5 py-2 text-center font-mono text-[10px] align-top pt-3.5 w-8 border-r border-indigo-600/20">{sb.cents}</td>
+                          <td className="px-3 py-2 text-right font-mono border-r border-[#880E4F]/20 align-top pt-3">{sb.rupees}</td>
+                          <td className="px-1.5 py-2 text-center font-mono text-[10px] align-top pt-3.5 w-8 border-r border-[#880E4F]/20">{sb.cents}</td>
                           <td className="px-1 py-2 align-middle text-center w-8">
                             {role === 'BRANCH_MANAGER' && (
                               <button onClick={(e) => { e.stopPropagation(); handleEditClick(item.raw); }} className="text-xs bg-red-100 text-red-700 hover:bg-red-200 px-2 py-1 rounded shadow-sm border border-red-200">
@@ -6913,35 +6913,35 @@ function VaultCashView({ branchId }: { branchId?: number }) {
 
               {/* Right Side: Cash Outflow */}
               <div>
-                <div className="bg-indigo-50 p-2 font-bold text-center border-b-2 border-indigo-600 text-indigo-700 text-sm tracking-wide">
+                <div className="bg-[#FDF2F8] p-2 font-bold text-center border-b-2 border-[#880E4F] text-[#780B46] text-sm tracking-wide">
                   {t(`මුදල් ගෙවීම් (Cash Outflows / Credits)`)}</div>
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="border-b-2 border-indigo-600 text-indigo-700 font-bold bg-indigo-50/30">
-                      <th className="px-3 py-2 border-r border-indigo-600/40 w-[70%]">{t(`විස්තරය (Description)`)}</th>
+                    <tr className="border-b-2 border-[#880E4F] text-[#780B46] font-bold bg-[#FDF2F8]/50">
+                      <th className="px-3 py-2 border-r border-[#880E4F]/35 w-[70%]">{t(`විස්තරය (Description)`)}</th>
                       <th className="px-3 py-2 text-right w-[30%]" colSpan={2}>{t(`මුදල (Amount)`)}</th>
                       <th className="px-1 py-2 w-8"></th>
                     </tr>
                   </thead>
-                  <tbody className="font-semibold text-indigo-900">
+                  <tbody className="font-semibold text-[#4A062B]">
                     {cashData.outflow.length === 0 && (
-                      <tr><td colSpan={4} className="px-3 py-4 text-center text-indigo-400 font-normal">{t(`ගෙවීම් නොමැත (No outflows)`)}</td></tr>
+                      <tr><td colSpan={4} className="px-3 py-4 text-center text-[#880E4F]/50 font-normal">{t(`ගෙවීම් නොමැත (No outflows)`)}</td></tr>
                     )}
                     {cashData.outflow.map((item, idx) => {
                       const sb = splitBalance(item.amount);
                       return (
-                        <tr key={`out-${idx}`} onClick={() => setSelectedLedgerTx({...item.raw, accountBranchId: item.parsed.accountBranchId})} className="hover:bg-indigo-50/50 border-b border-indigo-600/20 cursor-pointer transition-colors">
-                          <td className="px-3 py-2 border-r border-indigo-600/40 align-top">
-                            <div className="font-bold text-indigo-900 mb-1">{item.parsed.title}</div>
+                        <tr key={`out-${idx}`} onClick={() => setSelectedLedgerTx({...item.raw, accountBranchId: item.parsed.accountBranchId})} className="hover:bg-[#FDF2F8]/70 border-b border-[#880E4F]/20 cursor-pointer transition-colors">
+                          <td className="px-3 py-2 border-r border-[#880E4F]/35 align-top">
+                            <div className="font-bold text-[#4A062B] mb-1">{item.parsed.title}</div>
                             {item.parsed.details.map((d: string, i: number) => (
-                              <div key={i} className="text-[10px] text-indigo-700 font-mono mt-0.5 opacity-90">• {d}</div>
+                              <div key={i} className="text-[10px] text-[#880E4F] font-mono mt-0.5 opacity-90">• {d}</div>
                             ))}
-                            <div className="text-[9px] bg-indigo-100/70 border border-indigo-200 text-indigo-800 px-1.5 py-0.5 rounded inline-block mt-1.5 font-mono uppercase">
+                            <div className="text-[9px] bg-[#FDF2F8] border border-[#EBDCE5] text-[#780B46] px-1.5 py-0.5 rounded inline-block mt-1.5 font-mono uppercase">
                               {item.parsed.account}
                             </div>
                           </td>
-                          <td className="px-3 py-2 text-right font-mono border-r border-indigo-600/20 align-top pt-3">{sb.rupees}</td>
-                          <td className="px-1.5 py-2 text-center font-mono text-[10px] align-top pt-3.5 w-8 border-r border-indigo-600/20">{sb.cents}</td>
+                          <td className="px-3 py-2 text-right font-mono border-r border-[#880E4F]/20 align-top pt-3">{sb.rupees}</td>
+                          <td className="px-1.5 py-2 text-center font-mono text-[10px] align-top pt-3.5 w-8 border-r border-[#880E4F]/20">{sb.cents}</td>
                           <td className="px-1 py-2 align-middle text-center w-8">
                             {role === 'BRANCH_MANAGER' && (
                               <button onClick={(e) => { e.stopPropagation(); handleEditClick(item.raw); }} className="text-xs bg-red-100 text-red-700 hover:bg-red-200 px-2 py-1 rounded shadow-sm border border-red-200">
@@ -6967,12 +6967,12 @@ function VaultCashView({ branchId }: { branchId?: number }) {
       {editModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+            <div className="coop-header-bar px-6 py-4 border-b border-[#EBDCE5] flex justify-between items-center">
               <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                <Edit3 size={18} className="text-blue-600" />
+                <Edit3 size={18} className="text-[#880E4F]" />
                 {t(`සංස්කරණය (Edit Transaction)`)}
               </h3>
-              <button onClick={() => setEditModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setEditModalOpen(false)} className="text-slate-400 hover:text-[#880E4F]">
                 <X size={20} />
               </button>
             </div>
@@ -6985,7 +6985,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
               )}
               
               {editingTx && (
-                <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100 text-sm space-y-2 mb-2">
+                <div className="bg-[#FDF2F8]/60 p-4 rounded-xl border border-[#EBDCE5] text-sm space-y-2 mb-2">
                   <div className="flex justify-between items-start gap-4">
                     <span className="text-slate-500 font-medium whitespace-nowrap">{t(`විස්තරය (Description):`)}</span>
                     <span className="font-bold text-slate-700 text-right text-xs leading-snug">{formatDescriptionBilingual(editingTx.description)}</span>
@@ -7015,9 +7015,9 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                       </div>
                     ) : null;
                   })()}
-                  <div className="flex justify-between items-center border-t border-blue-100/60 pt-2 mt-2">
+                  <div className="flex justify-between items-center border-t border-[#EBDCE5] pt-2 mt-2">
                     <span className="text-slate-500 font-medium whitespace-nowrap">{t(`පවතින මුදල (Current Amount):`)}</span>
-                    <span className="font-bold text-blue-700 font-mono text-base">Rs. {Number(editingTx.amount || 0).toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+                    <span className="font-bold text-[#880E4F] font-mono text-base">Rs. {Number(editingTx.amount || 0).toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
                   </div>
                 </div>
               )}
@@ -7034,7 +7034,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                     type="number"
                     value={editAmount}
                     onChange={e => setEditAmount(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 font-bold text-slate-800"
+                    className="w-full pl-10 pr-4 py-2 border-2 border-slate-200 rounded-xl focus:border-[#880E4F] focus:ring-4 focus:ring-[#880E4F]/15 font-bold text-slate-800"
                     placeholder="0.00"
                   />
                 </div>
@@ -7047,7 +7047,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                 <textarea
                   value={editReason}
                   onChange={e => setEditReason(e.target.value)}
-                  className="w-full p-3 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 text-sm"
+                  className="w-full p-3 border-2 border-slate-200 rounded-xl focus:border-[#880E4F] focus:ring-4 focus:ring-[#880E4F]/15 text-sm"
                   rows={3}
                   placeholder={t(`සංස්කරණය කිරීමට හේතුව ඇතුලත් කරන්න...`)}
                 />
@@ -7064,7 +7064,7 @@ function VaultCashView({ branchId }: { branchId?: number }) {
               <button 
                 onClick={submitEdit}
                 disabled={editLoading}
-                className="px-6 py-2 text-sm font-bold text-white bg-blue-600 rounded-xl hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2 shadow-sm"
+                className="px-6 py-2 text-sm font-bold text-white coop-gradient-primary rounded-xl disabled:opacity-50 flex items-center gap-2 shadow-sm"
               >
                 {editLoading ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 {t(`සුරකින්න (Save Changes)`)}
@@ -7077,12 +7077,12 @@ function VaultCashView({ branchId }: { branchId?: number }) {
       {selectedLedgerTx && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="bg-indigo-50 px-6 py-4 border-b border-indigo-100 flex justify-between items-center">
-              <h3 className="font-bold text-indigo-900 flex items-center gap-2">
-                <FileText size={18} className="text-indigo-600" />
+            <div className="coop-header-bar px-6 py-4 border-b border-[#EBDCE5] flex justify-between items-center">
+              <h3 className="font-bold text-[#4A062B] flex items-center gap-2">
+                <FileText size={18} className="text-[#880E4F]" />
                 {t('ගනුදෙනු විස්තර (Transaction Details)')}
               </h3>
-              <button onClick={() => setSelectedLedgerTx(null)} className="text-indigo-400 hover:text-indigo-600">
+              <button onClick={() => setSelectedLedgerTx(null)} className="text-slate-400 hover:text-[#880E4F]">
                 <X size={20} />
               </button>
             </div>
@@ -7160,26 +7160,26 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                           .animate-transfer-right { animation: slideRight 1.5s ease-in-out infinite; }
                           .animate-transfer-left { animation: slideLeft 1.5s ease-in-out infinite; }
                         `}</style>
-                        <div className="flex items-center justify-between bg-gradient-to-r from-indigo-50 to-blue-50 p-4 rounded-xl border border-indigo-100 relative overflow-hidden">
-                          <div className="z-10 bg-white p-3 rounded-lg shadow-sm border border-indigo-100 flex-1 text-center relative flex flex-col items-center">
-                            <Home size={18} className="text-indigo-400 mb-1" />
-                            <p className="text-xs text-indigo-500 font-bold mb-1">{t('ගනුදෙනුව සිදුකළ ශාඛාව')} <br/><span className="text-[10px] text-slate-500">(Transaction Branch)</span></p>
-                            <p className="font-semibold text-indigo-900">{formatBranchName(selectedLedgerTx.branchId)}</p>
+                        <div className="flex items-center justify-between coop-hero-banner p-4 rounded-xl border relative overflow-hidden">
+                          <div className="z-10 bg-white p-3 rounded-lg shadow-sm border border-[#EBDCE5] flex-1 text-center relative flex flex-col items-center">
+                            <Home size={18} className="text-[#880E4F] mb-1" />
+                            <p className="text-xs text-[#880E4F] font-bold mb-1">{t('ගනුදෙනුව සිදුකළ ශාඛාව')} <br/><span className="text-[10px] text-slate-500">(Transaction Branch)</span></p>
+                            <p className="font-semibold text-slate-800">{formatBranchName(selectedLedgerTx.branchId)}</p>
                           </div>
                           
                           <div className="z-10 px-4 flex flex-col items-center justify-center min-w-[140px]">
-                             <div className="text-blue-600 font-bold text-xs mb-1.5 animate-pulse">
+                             <div className="text-[#880E4F] font-bold text-xs mb-1.5 animate-pulse">
                                 {isDeposit ? 'Transferred ➜' : '⬅ Transferred'}
                              </div>
-                             <div className="relative w-full h-1.5 bg-blue-100/50 rounded-full overflow-hidden shadow-inner">
-                                <div className={`absolute top-0 left-0 h-full bg-blue-500 rounded-full w-1/3 shadow-md ${isDeposit ? 'animate-transfer-right' : 'animate-transfer-left'}`}></div>
+                             <div className="relative w-full h-1.5 bg-[#FCE7F3] rounded-full overflow-hidden shadow-inner">
+                                <div className={`absolute top-0 left-0 h-full coop-gradient-primary rounded-full w-1/3 shadow-md ${isDeposit ? 'animate-transfer-right' : 'animate-transfer-left'}`}></div>
                              </div>
                           </div>
 
-                          <div className="z-10 bg-white p-3 rounded-lg shadow-sm border border-blue-100 flex-1 text-center relative flex flex-col items-center">
-                            <Home size={18} className="text-blue-400 mb-1" />
-                            <p className="text-xs text-blue-500 font-bold mb-1">{t('ගිණුම පවතින ශාඛාව')} <br/><span className="text-[10px] text-slate-500">(Account Branch)</span></p>
-                            <p className="font-semibold text-blue-900">{formatBranchName(derivedBranchId)}</p>
+                          <div className="z-10 bg-white p-3 rounded-lg shadow-sm border border-[#343194]/25 flex-1 text-center relative flex flex-col items-center">
+                            <Home size={18} className="text-[#343194] mb-1" />
+                            <p className="text-xs text-[#343194] font-bold mb-1">{t('ගිණුම පවතින ශාඛාව')} <br/><span className="text-[10px] text-slate-500">(Account Branch)</span></p>
+                            <p className="font-semibold text-slate-800">{formatBranchName(derivedBranchId)}</p>
                           </div>
                         </div>
                       </div>
@@ -7192,17 +7192,17 @@ function VaultCashView({ branchId }: { branchId?: number }) {
                   return (
                     <>
                       {selectedLedgerTx.branchId && !hasUnresolvedForeignBranch && (
-                        <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100 col-span-2 text-center">
-                          <p className="text-xs text-indigo-500 font-bold mb-1">{t('ශාඛාව (Branch)')}</p>
-                          <p className="font-semibold text-indigo-900 text-lg">{formatBranchName(selectedLedgerTx.branchId)}</p>
+                        <div className="bg-[#FDF2F8] p-3 rounded-lg border border-[#EBDCE5] col-span-2 text-center">
+                          <p className="text-xs text-[#880E4F] font-bold mb-1">{t('ශාඛාව (Branch)')}</p>
+                          <p className="font-semibold text-[#4A062B] text-lg">{formatBranchName(selectedLedgerTx.branchId)}</p>
                         </div>
                       )}
                       {hasUnresolvedForeignBranch && (
                         <>
                           {selectedLedgerTx.branchId && (
-                            <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100">
-                              <p className="text-xs text-indigo-500 font-bold mb-1">{t('ගනුදෙනුව සිදුකළ ශාඛාව (Transaction Branch)')}</p>
-                              <p className="font-semibold text-indigo-900">{formatBranchName(selectedLedgerTx.branchId)}</p>
+                            <div className="bg-[#FDF2F8] p-3 rounded-lg border border-[#EBDCE5]">
+                              <p className="text-xs text-[#880E4F] font-bold mb-1">{t('ගනුදෙනුව සිදුකළ ශාඛාව (Transaction Branch)')}</p>
+                              <p className="font-semibold text-[#4A062B]">{formatBranchName(selectedLedgerTx.branchId)}</p>
                             </div>
                           )}
                           <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
@@ -7445,30 +7445,30 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
   };
 
   return (
-    <div className={`flex ${hideSidebar ? 'flex-1 min-h-0 w-full' : 'min-h-screen bg-slate-50'}`}>
+    <div className={`flex ${hideSidebar ? 'flex-1 min-h-0 w-full' : 'min-h-screen bg-[#F8F7FA]'}`}>
       {/* Sidebar */}
       {!hideSidebar && (
-        <aside className={`w-64 bg-gradient-to-b ${config.gradient} flex flex-col fixed h-full z-10`}>
-        <div className="h-14 flex items-center px-4 border-b border-white/10">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-[#01443b] rounded-xl flex items-center justify-center shadow-sm overflow-hidden">
-              <img src={logo} alt="Logo" className="w-full h-full object-cover" />
+        <aside className={`w-64 coop-gradient-sidebar flex flex-col fixed h-full z-10 border-r border-[#5A0734] shadow-xl`}>
+        <div className="h-16 flex items-center px-4 border-b border-white/10">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 bg-white rounded-full p-0.5 flex items-center justify-center shadow-sm overflow-hidden border border-white/25 shrink-0">
+              <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
             </div>
-            <div>
-              <p className="font-bold text-white text-[14px] leading-tight">{user.organizationName ? t(user.organizationName) : 'HMCS Bank'}</p>
-              <p className="text-white/70 text-[10px] leading-tight">{user.role === 'LOAN_COMMITTEE' ? t('Central Loan Committee') : (user.branchName ? t(user.branchName) : t(getBranchName(user.branchId)))}</p>
+            <div className="min-w-0">
+              <p className="font-bold text-white text-[14px] leading-tight truncate">{user.organizationName ? t(user.organizationName) : 'HMCS Bank'}</p>
+              <p className="text-white/75 text-[10px] leading-tight truncate">{user.role === 'LOAN_COMMITTEE' ? t('Central Loan Committee') : (user.branchName ? t(user.branchName) : t(getBranchName(user.branchId)))}</p>
             </div>
           </div>
         </div>
 
         <div className="px-3 py-2.5 border-b border-white/10">
-          <div className={`${config.bg} bg-opacity-30 rounded-lg px-2.5 py-1.5 flex items-center gap-2`}>
-            <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold text-xs">
+          <div className="bg-white/10 border border-white/15 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-full bg-white text-[#880E4F] flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
               {(user.fullName || user.username)?.charAt(0).toUpperCase()}
             </div>
-            <div>
-              <p className="text-white text-[13px] font-semibold leading-tight">{user.fullName || user.username}</p>
-              <p className="text-white/60 text-[10px] leading-tight">{t(config.label)}</p>
+            <div className="min-w-0">
+              <p className="text-white text-[13px] font-semibold leading-tight truncate">{user.fullName || user.username}</p>
+              <p className="text-white/75 text-[10px] leading-tight truncate">{t(config.label)}</p>
             </div>
           </div>
         </div>
@@ -7478,33 +7478,33 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
             if (item.isSection) {
               return (
                 <div key={`sec-${idx}`} className={idx === 0 ? "mb-1.5 px-4" : "mt-4 mb-1.5 px-4"}>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-white/50">{t(item.label)}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-white/55">{t(item.label)}</p>
                 </div>
               );
             }
             if (item.subItems) {
               return (
                 <div key={item.key} className="relative group">
-                  <button className="flex items-center w-full px-4 py-2.5 mb-1.5 rounded-xl text-[15px] font-bold transition-all border text-left leading-tight bg-white/5 border-white/30 text-white/80 hover:bg-white/15 hover:border-white/50 hover:text-white">
-                    <item.icon size={20} className="mr-3.5 shrink-0 text-white/80" />
+                  <button className="flex items-center w-full px-4 py-2.5 mb-1.5 rounded-xl text-[15px] font-bold transition-all border text-left leading-tight bg-white/5 border-white/20 text-white/85 hover:bg-white/15 hover:border-white/40 hover:text-white">
+                    <item.icon size={20} className="mr-3.5 shrink-0 text-white/85" />
                     <span className="flex-1">{t(item.label)}</span>
                     {item.key === 'loans-parent' && pendingApprovalsCount > 0 && (
                       <span className="bg-red-500 text-white text-[11px] font-black px-2 py-0.5 rounded-full animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.8)] mr-2">
                         {pendingApprovalsCount}
                       </span>
                     )}
-                    <ChevronRight size={18} className="text-white/50 group-hover:rotate-90 transition-transform" />
+                    <ChevronRight size={18} className="text-white/60 group-hover:rotate-90 transition-transform" />
                   </button>
                   <div className="hidden group-hover:block pl-8 space-y-0.5 mb-1">
                     {item.subItems.map((sub: any) => (
                       <button key={sub.key} onClick={() => setTab(sub.key)}
                         className={`flex items-center w-full px-4 py-2 mt-1 rounded-xl text-[14px] font-semibold transition-all border text-left leading-tight ${
                           tab === sub.key 
-                            ? 'bg-white border-white text-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.15)]' 
-                            : 'bg-white/5 border-white/30 text-white/70 hover:text-white hover:bg-white/10'
+                            ? 'bg-white border-white text-[#780B46] shadow-[0_4px_12px_rgba(0,0,0,0.15)]' 
+                            : 'bg-white/5 border-white/20 text-white/80 hover:text-white hover:bg-white/15'
                         }`}>
                         <div className="flex items-center flex-1">
-                          {sub.icon && <sub.icon size={18} className={`mr-2.5 shrink-0 ${tab === sub.key ? config.color : 'text-white/70'}`} />}
+                          {sub.icon && <sub.icon size={18} className={`mr-2.5 shrink-0 ${tab === sub.key ? 'text-[#880E4F]' : 'text-white/75'}`} />}
                           <span className="flex-1">{t(sub.label)}</span>
                         </div>
                         {sub.key === 'loans' && pendingApprovalsCount > 0 && (
@@ -7522,11 +7522,11 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
               <button key={item.key} onClick={() => setTab(item.key!)}
                 className={`flex items-center justify-between w-full px-4 py-2.5 mb-1.5 rounded-xl text-[15px] font-bold transition-all border text-left ${
                   tab === item.key 
-                    ? 'bg-white border-white text-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.15)] scale-[1.02]' 
-                    : 'bg-white/5 border-white/30 text-white/80 hover:bg-white/15 hover:border-white/50 hover:text-white'
+                    ? 'bg-white border-white text-[#780B46] shadow-[0_4px_12px_rgba(0,0,0,0.15)] scale-[1.02]' 
+                    : 'bg-white/5 border-white/20 text-white/85 hover:bg-white/15 hover:border-white/40 hover:text-white'
                 }`}>
                 <div className="flex items-center flex-1">
-                  <item.icon size={20} className={`mr-3.5 shrink-0 ${tab === item.key ? config.color : 'text-white/80'}`} />
+                  <item.icon size={20} className={`mr-3.5 shrink-0 ${tab === item.key ? 'text-[#880E4F]' : 'text-white/80'}`} />
                   <span>{t(item.label)}</span>
                 </div>
                 {(item.key === 'loans' || item.key === 'approvals') && pendingApprovalsCount > 0 && (
@@ -7564,15 +7564,15 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
           })}
         </nav>
 
-        <div className="px-3 py-2 border-t border-white/10">
+        <div className="px-3 py-2.5 border-t border-white/10">
           {onBack ? (
             <button onClick={onBack}
-              className="flex items-center w-full px-3 py-1.5 text-[13px] font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition">
+              className="flex items-center justify-center w-full px-3 py-2 text-[13px] font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition">
               <LogOut size={14} className="mr-2 rotate-180" /> {t('Back to Admin')}
             </button>
           ) : (
             <button onClick={() => { AuthService.logout(); navigate('/login'); }}
-              className="flex items-center w-full px-3 py-1.5 text-[13px] font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition">
+              className="flex items-center justify-center w-full px-3 py-2 text-[13px] font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition">
               <LogOut size={14} className="mr-2" /> {t('Sign Out')}
             </button>
           )}
@@ -7581,32 +7581,32 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
       )}
 
       {/* Main */}
-      <main className={`flex-1 overflow-x-hidden bg-slate-50 relative flex flex-col min-h-0 ${!hideSidebar ? 'md:ml-64' : ''}`}>
+      <main className={`flex-1 overflow-x-hidden bg-[#F8F7FA] relative flex flex-col min-h-0 ${!hideSidebar ? 'md:ml-64' : ''}`}>
         {/* Header — only shown in standalone branch view */}
         {!hideSidebar && (
-          <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
+          <header className="h-16 coop-header-bar border-b flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
             <div>
               <h1 className="text-lg font-bold text-slate-800">
                 {user.role === 'LOAN_COMMITTEE' 
                   ? `${user.organizationName ? t(user.organizationName) : 'HMCS Bank'} - ණය කමිටුව` 
                   : (user.branchName ? t(user.branchName) : t(getBranchName(user.branchId)))}
               </h1>
-              <p className="text-xs text-slate-400">{t(config.label)} {t('Dashboard')}</p>
+              <p className="text-xs text-slate-500">{t(config.label)} {t('Dashboard')}</p>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full flex items-center gap-2">
+              <span className="text-xs font-semibold text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] px-3 py-1.5 rounded-full flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> {t('Branch Online')}
               </span>
               <div className="relative">
                 <div className="relative cursor-pointer" onClick={() => setShowNotifications(!showNotifications)}>
-                  <Bell size={18} className="text-slate-400 hover:text-slate-600" />
+                  <Bell size={18} className="text-slate-500 hover:text-[#880E4F] transition-colors" />
                   {notifications.filter(n => !n.isRead).length > 0 && (
                     <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
                   )}
                 </div>
                 {showNotifications && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white border border-slate-100 shadow-lg rounded-xl z-50 py-2">
-                    <div className="px-4 py-2 border-b border-slate-50 flex justify-between items-center">
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-[#EBDCE5] shadow-lg rounded-xl z-50 py-2">
+                    <div className="px-4 py-2 border-b border-slate-100 flex justify-between items-center">
                       <h4 className="font-semibold text-sm text-slate-800">Notifications</h4>
                       <span className="text-xs text-slate-400">{notifications.length}</span>
                     </div>
@@ -7615,12 +7615,12 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
                         <div className="p-4 text-center text-sm text-slate-400">No new notifications</div>
                       ) : (
                         notifications.map((notif, idx) => (
-                          <div key={idx} className={`p-4 border-b border-slate-50 hover:bg-slate-50 cursor-default ${notif.isRead ? 'opacity-70' : 'bg-blue-50/20'}`}>
+                          <div key={idx} className={`p-4 border-b border-slate-50 hover:bg-[#FDF7FA] cursor-default ${notif.isRead ? 'opacity-70' : 'bg-[#FDF2F8]/50'}`}>
                             <div className="flex gap-3">
                               <div className="mt-0.5">
                                 {notif.type === 'FD_MATURITY' ? <AlertTriangle size={16} className="text-amber-500" /> : 
                                  notif.type === 'PW_MATURITY' ? <Scale size={16} className="text-amber-600" /> : 
-                                 <Bell size={16} className="text-blue-500" />}
+                                 <Bell size={16} className="text-[#880E4F]" />}
                               </div>
                               <div>
                                 <h5 className="text-sm font-medium text-slate-800">{notif.title}</h5>
@@ -7635,19 +7635,19 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
                   </div>
                 )}
               </div>
-            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-1 shadow-sm">
-              <button onClick={() => setLanguage('en')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'en' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</button>
+            <div className="flex items-center bg-white/85 border border-[#EBDCE5] rounded-lg p-1 shadow-sm">
+              <button onClick={() => setLanguage('en')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'en' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</button>
               <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
-              <button onClick={() => setLanguage('si')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'si' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{t(`සිංහල`)}</button>
+              <button onClick={() => setLanguage('si')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'si' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{t(`සිංහල`)}</button>
               <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
-              <button onClick={() => setLanguage('ta')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'ta' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>தமிழ்</button>
+              <button onClick={() => setLanguage('ta')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'ta' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>தமிழ்</button>
             </div>
             <button 
               onClick={() => {
                 AuthService.logout();
                 navigate('/login');
               }} 
-              className="p-2 text-slate-400 hover:text-red-600 rounded-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
+              className="p-2 text-slate-500 hover:text-[#880E4F] rounded-lg hover:bg-[#FDF2F8] transition-colors flex items-center justify-center gap-1.5"
               title={t('Sign Out')}
             >
               <LogOut size={18} />

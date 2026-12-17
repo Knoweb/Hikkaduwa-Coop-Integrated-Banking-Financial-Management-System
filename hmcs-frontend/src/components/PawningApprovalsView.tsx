@@ -88,38 +88,38 @@ export default function PawningApprovalsView() {
       <div className="flex border-b border-slate-200 gap-6 mb-6">
         <button 
           onClick={() => setActiveListTab('pending')}
-          className={`pb-3 text-sm font-bold transition-all relative flex items-center gap-2 ${activeListTab === 'pending' ? 'text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
+          className={`pb-3 text-sm font-bold transition-all relative flex items-center gap-2 ${activeListTab === 'pending' ? 'text-[#880E4F]' : 'text-slate-500 hover:text-slate-700'}`}
         >
           <Clock size={16} />
           <span>{t('අනුමැතිය ලැබිය යුතු')} ({pendingTickets.length})</span>
           {activeListTab === 'pending' && (
-            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 rounded-full" />
+            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#880E4F] rounded-full" />
           )}
         </button>
 
         <button 
           onClick={() => setActiveListTab('approved')}
-          className={`pb-3 text-sm font-bold transition-all relative flex items-center gap-2 ${activeListTab === 'approved' ? 'text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
+          className={`pb-3 text-sm font-bold transition-all relative flex items-center gap-2 ${activeListTab === 'approved' ? 'text-[#880E4F]' : 'text-slate-500 hover:text-slate-700'}`}
         >
           <CheckCircle size={16} />
           <span>{t('පෙර වාර්තා')} ({approvedTickets.length})</span>
           {activeListTab === 'approved' && (
-            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 rounded-full" />
+            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#880E4F] rounded-full" />
           )}
         </button>
       </div>
 
       {activeListTab === 'pending' && (
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-          <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Scale size={16} className="text-amber-600" /> {t('අනුමැතිය ලැබිය යුතු උකස් අයදුම්පත්')}</h3>
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60">
+          <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Scale size={16} className="text-[#880E4F]" /> {t('අනුමැතිය ලැබිය යුතු උකස් අයදුම්පත්')}</h3>
           {pendingTickets.length === 0 ? (
             <p className="text-sm text-slate-400 text-center py-6 border border-dashed border-slate-300 rounded-xl">{t('අනුමැතිය සඳහා පොරොත්තුවෙන් පවතින උකස් අයදුම්පත් නොමැත.')}</p>
           ) : pendingTickets.map(ticket => (
-            <div key={ticket.ticketId} className="mb-4 p-5 border border-slate-200 rounded-xl bg-white hover:border-blue-300 hover:shadow-md transition-all group">
+            <div key={ticket.ticketId} className="mb-4 p-5 border border-slate-200 rounded-xl bg-white hover:border-[#880E4F]/50 hover:shadow-md transition-all group">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t('උකස් ඉල්ලුම්කරු')}</p>
-                  <p className="text-lg font-bold text-slate-800 mb-2 group-hover:text-blue-700 transition-colors">
+                  <p className="text-lg font-bold text-slate-800 mb-2 group-hover:text-[#880E4F] transition-colors">
                     {getMemberDetails(ticket.memberId).name}
                   </p>
                   <p className="text-sm font-semibold text-slate-600 mb-1">
@@ -129,7 +129,7 @@ export default function PawningApprovalsView() {
                     {t('උකස් පත්‍රිකා අංකය:')} <span className="text-amber-800 font-bold">{ticket.ticketNumber}</span>
                   </p>
                   <p className="text-sm font-semibold text-slate-600 mb-3">
-                    {t('ශාඛාව:')} <span className="text-blue-700 font-bold">{getBranchName(ticket.branchId)}</span>
+                    {t('ශාඛාව:')} <span className="text-[#880E4F] font-bold">{getBranchName(ticket.branchId)}</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="flex items-center gap-1.5 bg-yellow-50 text-yellow-800 px-2.5 py-1 rounded-lg text-xs font-bold border border-yellow-200">
@@ -138,7 +138,7 @@ export default function PawningApprovalsView() {
                     <span className="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200">
                       <MapPin size={14} /> {getBranchName(ticket.branchId)}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg text-xs font-bold border border-indigo-100">
+                    <span className="flex items-center gap-1.5 bg-[#FDF2F8] text-[#880E4F] px-2.5 py-1 rounded-lg text-xs font-bold border border-[#EBDCE5]">
                       <Scale size={14} /> {ticket.articleDescription}
                     </span>
                     <span className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-100">
@@ -147,7 +147,7 @@ export default function PawningApprovalsView() {
                   </div>
                 </div>
                 <div className="flex shrink-0">
-                  <button onClick={() => setSelectedTicket(ticket)} className="px-5 py-2.5 bg-blue-600 text-white text-sm rounded-xl font-bold shadow-sm hover:bg-blue-700 hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
+                  <button onClick={() => setSelectedTicket(ticket)} className="px-5 py-2.5 coop-gradient-primary text-white text-sm rounded-xl font-bold shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
                     <Eye size={16} /> {t('පරීක්ෂා කර අනුමත කරන්න')}
                   </button>
                 </div>
@@ -158,7 +158,7 @@ export default function PawningApprovalsView() {
       )}
 
       {activeListTab === 'approved' && (
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60">
           <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><CheckCircle size={16} className="text-emerald-600" /> {t('පෙර උකස් වාර්තා')}</h3>
           {approvedTickets.length === 0 ? (
             <p className="text-sm text-slate-400 text-center py-6 border border-dashed border-slate-300 rounded-xl">{t('පෙර උකස් වාර්තා නොමැත.')}</p>
@@ -167,7 +167,7 @@ export default function PawningApprovalsView() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t('උකස් ඉල්ලුම්කරු')}</p>
-                  <p className="text-lg font-bold text-slate-800 mb-2 group-hover:text-blue-700 transition-colors">
+                  <p className="text-lg font-bold text-slate-800 mb-2 group-hover:text-[#880E4F] transition-colors">
                     {getMemberDetails(ticket.memberId).name}
                   </p>
                   <p className="text-sm font-semibold text-slate-600 mb-1">
@@ -177,7 +177,7 @@ export default function PawningApprovalsView() {
                     {t('උකස් පත්‍රිකා අංකය:')} <span className="text-amber-800 font-bold">{ticket.ticketNumber}</span>
                   </p>
                   <p className="text-sm font-semibold text-slate-600 mb-3">
-                    {t('ශාඛාව:')} <span className="text-blue-700 font-bold">{getBranchName(ticket.branchId)}</span>
+                    {t('ශාඛාව:')} <span className="text-[#880E4F] font-bold">{getBranchName(ticket.branchId)}</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="flex items-center gap-1.5 bg-yellow-50 text-yellow-800 px-2.5 py-1 rounded-lg text-xs font-bold border border-yellow-200">
@@ -186,7 +186,7 @@ export default function PawningApprovalsView() {
                     <span className="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200">
                       <MapPin size={14} /> {getBranchName(ticket.branchId)}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg text-xs font-bold border border-indigo-100">
+                    <span className="flex items-center gap-1.5 bg-[#FDF2F8] text-[#880E4F] px-2.5 py-1 rounded-lg text-xs font-bold border border-[#EBDCE5]">
                       <Scale size={14} /> {ticket.articleDescription}
                     </span>
                     <span className="flex items-center gap-1.5 bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-200">
@@ -324,11 +324,11 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
         onConfirm={confirmDialog.onConfirm}
         onCancel={() => setConfirmDialog(d => ({ ...d, isOpen: false }))}
       />
-      <div className="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col my-auto border border-slate-100">
-        <div className="px-6 py-5 bg-gradient-to-r from-blue-900 to-slate-800 text-white flex items-center justify-between shrink-0">
+      <div className="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col my-auto border border-[#EBDCE5]">
+        <div className="px-6 py-5 coop-gradient-sidebar text-white flex items-center justify-between shrink-0">
           <div>
             <h2 className="text-xl font-bold">උකස් පත්‍රිකා අනුමැතිය (Pawning Approval)</h2>
-            <p className="text-blue-100/80 text-sm mt-0.5">අංකය: {ticket.ticketNumber}</p>
+            <p className="text-white/80 text-sm mt-0.5">අංකය: {ticket.ticketNumber}</p>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors"><Eye size={20} className="opacity-0" /></button>
         </div>
@@ -336,8 +336,8 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
         <div className="p-6 overflow-y-auto max-h-[60vh]">
           {error && <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">{error}</div>}
           
-          <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100/60 mb-5 space-y-2">
-            <p className="text-[11px] font-black text-blue-800 uppercase tracking-widest">උකස් ඉල්ලුම්කරුගේ විස්තර (Pawner Details)</p>
+          <div className="p-4 bg-[#FDF2F8]/60 rounded-2xl border border-[#EBDCE5] mb-5 space-y-2">
+            <p className="text-[11px] font-black text-[#880E4F] uppercase tracking-widest">උකස් ඉල්ලුම්කරුගේ විස්තර (Pawner Details)</p>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">සාමාජිකයාගේ නම</p>
@@ -349,7 +349,7 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
               </div>
               <div className="col-span-2">
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ශාඛාව</p>
-                <p className="text-sm font-bold text-blue-800">{branchName}</p>
+                <p className="text-sm font-bold text-[#880E4F]">{branchName}</p>
               </div>
             </div>
           </div>
@@ -382,7 +382,7 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
                 onChange={e => { setAssessedValue(e.target.value); setError(''); }}
                 onWheel={(e) => (e.target as HTMLElement).blur()}
                 onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); }}
-                className={`w-full border-2 rounded-xl px-4 py-3 font-semibold focus:outline-none ${error && !assessedValue ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-blue-500'}`}
+                className={`w-full border-2 rounded-xl px-4 py-3 font-semibold focus:outline-none ${error && !assessedValue ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-[#880E4F]'}`}
                 placeholder="උදා: 50000.00"
               />
               {error && !assessedValue && (
@@ -394,7 +394,7 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
               <textarea 
                 value={remarks} 
                 onChange={e => setRemarks(e.target.value)}
-                className="w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-500 focus:outline-none"
+                className="w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#880E4F] focus:outline-none"
                 placeholder="කමිටුවේ සටහන මෙහි ඇතුළත් කරන්න..."
                 rows={3}
               />
@@ -409,7 +409,7 @@ function PawningReviewModal({ ticket, onClose, onAction, memberDetails, branchNa
           <button onClick={handleReject} disabled={loading} className="px-6 py-2.5 rounded-xl bg-red-100 text-red-700 font-bold border border-red-300 hover:bg-red-200 transition disabled:opacity-50">
             {loading ? '...' : '❌ ප්‍රතික්ෂේප කරන්න'}
           </button>
-          <button onClick={handleApprove} disabled={loading} className="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition disabled:opacity-50">
+          <button onClick={handleApprove} disabled={loading} className="px-6 py-2.5 rounded-xl coop-gradient-primary text-white font-bold shadow-sm transition disabled:opacity-50">
             {loading ? 'අනුමත කරමින් පවතී...' : '✅ අනුමත කරන්න (Approve)'}
           </button>
         </div>

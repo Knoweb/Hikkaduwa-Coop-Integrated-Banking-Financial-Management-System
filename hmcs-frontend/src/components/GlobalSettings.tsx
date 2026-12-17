@@ -381,7 +381,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                    <span className="w-24 px-3 py-2 text-sm font-bold text-slate-800 bg-white border border-transparent rounded-lg">{sharePrice.toFixed(2)}</span>
                    <button 
                      onClick={() => { setEditRateValue(sharePrice); setEditingRateId('share_price'); }}
-                     className="p-2 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition" title={t('Edit')}>
+                     className="p-2 text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] rounded-lg transition" title={t('Edit')}>
                      <Edit size={16} />
                    </button>
                  </>
@@ -397,14 +397,14 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
     <div className="space-y-6 max-w-5xl">
       {true && (
         <div className="space-y-6 max-w-5xl">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden ring-1 ring-slate-900/5">
+          <div className="bg-white rounded-2xl shadow-xl border border-[#EBDCE5] overflow-hidden ring-1 ring-[#880E4F]/5">
             {/* Tabs Header */}
-            <div className="flex items-center gap-2 p-3 bg-slate-50/80 border-b border-slate-200 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="flex items-center gap-2 p-3 coop-header-bar border-b border-[#EBDCE5] overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {[
-                { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-blue-600', activeBg: 'bg-blue-600 text-white shadow-md shadow-blue-500/20 border-blue-600' },
+                { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-[#880E4F]', activeBg: 'coop-gradient-primary text-white shadow-md border-[#880E4F]' },
                 { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-emerald-600', activeBg: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20 border-emerald-600' },
                 { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-amber-600', activeBg: 'bg-amber-500 text-white shadow-md shadow-amber-500/20 border-amber-500' },
-                { id: 'pawning', label: 'Pawning', icon: Scale, color: 'text-purple-600', activeBg: 'bg-purple-600 text-white shadow-md shadow-purple-500/20 border-purple-600' },
+                { id: 'pawning', label: 'Pawning', icon: Scale, color: 'text-[#343194]', activeBg: 'bg-[#343194] text-white shadow-md border-[#343194]' },
               ].map(tab => {
                 const isActive = rateCategory === tab.id;
                 return (
@@ -694,12 +694,12 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                     <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">{t(`පෙර අනුපාතය (Previous)`)}</p>
                     <p className="text-slate-500 font-mono font-semibold text-lg line-through decoration-slate-300 decoration-2">{Number(Number(confirmRateChange.oldVal).toFixed(4))} <span className="text-sm font-sans">{confirmRateChange.unit === '%' ? '%' : t(confirmRateChange.unit)}</span></p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
-                    <ChevronRight size={16} className="text-blue-400" />
+                  <div className="w-8 h-8 rounded-full bg-[#FDF2F8] flex items-center justify-center">
+                    <ChevronRight size={16} className="text-[#880E4F]" />
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-extrabold text-blue-500 uppercase tracking-widest mb-1.5">{t(`නව අනුපාතය (New Rate)`)}</p>
-                      <p className="text-blue-600 font-mono font-black text-2xl">
+                    <p className="text-[10px] font-extrabold text-[#880E4F] uppercase tracking-widest mb-1.5">{t(`නව අනුපාතය (New Rate)`)}</p>
+                      <p className="text-[#880E4F] font-mono font-black text-2xl">
                         {confirmRateChange.category === 'fd' 
                           ? Number(Number((confirmRateChange.newVal as any).maturity).toFixed(4))
                           : Number(Number(confirmRateChange.newVal).toFixed(4))} 
@@ -710,7 +710,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
               </div>
               <div className="flex justify-end gap-3">
                 <button onClick={() => setConfirmRateChange(null)} className="px-6 py-3 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition">{t(`අවලංගු කරන්න (Cancel)`)}</button>
-                <button onClick={handleConfirmRateUpdate} className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-amber-500/30 transition transform hover:-translate-y-0.5">
+                <button onClick={handleConfirmRateUpdate} className="px-6 py-3 coop-gradient-primary hover:opacity-95 text-white text-sm font-bold rounded-xl shadow-lg shadow-[#880E4F]/25 transition transform hover:-translate-y-0.5">
                   {t(`තහවුරු කරන්න (Confirm)`)}</button>
               </div>
             </div>
@@ -751,7 +751,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                 </div>
                 <div className="flex justify-end gap-3 mt-6">
                   <button onClick={() => setShowTypeForm(false)} className="px-4 py-2 text-sm font-semibold text-slate-600">{t('Cancel')}</button>
-                  <button onClick={handleAddSavingsType} className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold">{t('Save Type')}</button>
+                  <button onClick={handleAddSavingsType} className="px-4 py-2 coop-gradient-primary text-white rounded-lg text-sm font-semibold">{t('Save Type')}</button>
                 </div>
               </div>
             </div>
@@ -783,12 +783,12 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
             </div>
           )}
 
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden ring-1 ring-slate-900/5">
+          <div className="bg-white rounded-2xl shadow-xl border border-[#EBDCE5] overflow-hidden ring-1 ring-slate-900/5">
             {/* Tabs Header */}
-            <div className="flex items-center gap-2 p-3 bg-slate-50/80 border-b border-slate-200 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="flex items-center gap-2 p-3 bg-[#FDF7FA] border-b border-[#EBDCE5] overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {[
-                { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-blue-600', activeBg: 'bg-blue-600 text-white shadow-md shadow-blue-500/20 border-blue-600' },
-                { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-emerald-600', activeBg: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20 border-emerald-600' },
+                { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-[#880E4F]', activeBg: 'coop-gradient-primary text-white shadow-md shadow-[#880E4F]/20 border-[#880E4F]' },
+                { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-[#343194]', activeBg: 'bg-[#343194] text-white shadow-md shadow-[#343194]/20 border-[#343194]' },
                 { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-amber-600', activeBg: 'bg-amber-500 text-white shadow-md shadow-amber-500/20 border-amber-500' },
               ].map(tab => {
                 const isActive = accountCategory === tab.id;
@@ -809,13 +809,13 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                 <>
                   <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-white">
                     <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-                      <Database size={16} className="text-slate-400" />
+                      <Database size={16} className="text-[#880E4F]" />
                       {t('Manage')} {t(accountCategory === 'savings' ? 'Savings' : accountCategory === 'fd' ? 'Fixed Deposits' : 'Pawning')} {t('Account Types')}
                     </h3>
                     {!readOnly && accountCategory === 'savings' && (
                       <button 
                         onClick={() => setShowTypeForm(true)}
-                        className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-semibold text-xs transition flex items-center gap-2 shadow-sm">
+                        className="coop-gradient-primary hover:opacity-95 text-white px-4 py-2 rounded-lg font-semibold text-xs transition flex items-center gap-2 shadow-sm">
                         <Plus size={14} /> {t('Add Type')}
                       </button>
                     )}
@@ -1016,7 +1016,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                     </h3>
                     {!readOnly && (
                       <button onClick={openCreateLoanType}
-                        className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-semibold text-xs transition flex items-center gap-2 shadow-sm">
+                        className="coop-gradient-primary hover:opacity-95 text-white px-4 py-2 rounded-lg font-semibold text-xs transition flex items-center gap-2 shadow-sm">
                         <Plus size={14} /> {t('Add Type')}
                       </button>
                     )}

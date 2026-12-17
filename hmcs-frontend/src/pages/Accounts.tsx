@@ -130,7 +130,7 @@ export default function Accounts() {
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
+            <div className="w-12 h-12 rounded-xl bg-[#FDF2F8] flex items-center justify-center text-[#880E4F]">
               <Wallet size={24} />
             </div>
             <div>
@@ -222,14 +222,14 @@ export default function Accounts() {
                       <td className="px-6 py-4 text-right flex justify-end gap-2">
                         <button 
                           onClick={() => setViewAccount(acc)}
-                          className="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg hover:bg-blue-100 transition-colors"
+                          className="px-3 py-1 bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5] text-xs font-semibold rounded-lg hover:bg-[#FCE7F3] transition-colors"
                           title="View Account"
                         >
                           View
                         </button>
                         <button 
                           onClick={() => handleViewPassbook(acc.accountId!)}
-                          className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-semibold rounded-lg hover:bg-indigo-100 transition-colors flex items-center gap-1"
+                          className="px-3 py-1 bg-[#F4F3FF] text-[#343194] border border-[#E0DEFA] text-xs font-semibold rounded-lg hover:bg-[#EAE8FE] transition-colors flex items-center gap-1"
                           title="View Passbook"
                         >
                           <BookOpen size={14} /> Passbook
@@ -425,7 +425,7 @@ export default function Accounts() {
         {showPassbook && (
           <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl w-full max-w-4xl shadow-xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
-              <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-indigo-50/50 rounded-t-2xl">
+              <div className="px-6 py-4 border-b border-[#EBDCE5] flex justify-between items-center coop-header-bar rounded-t-2xl">
                 <div>
                   <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
                     <BookOpen size={20} className="text-indigo-600" /> Account Passbook / Statement
@@ -435,7 +435,7 @@ export default function Accounts() {
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => printAccountStatement(passbookData)} className="flex items-center gap-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 cursor-pointer border border-indigo-700" title="Print Passbook">
+                  <button onClick={() => printAccountStatement(passbookData)} className="flex items-center gap-2 text-sm font-bold text-white coop-gradient-primary hover:opacity-95 px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 cursor-pointer" title="Print Passbook">
                     <Printer size={17} />
                     <span>මුද්‍රණය (Print)</span>
                   </button>
@@ -455,7 +455,7 @@ export default function Accounts() {
                       </div>
                       <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">වා.පො.</p>
-                        <p className="text-2xl font-black text-indigo-600 font-mono">{(passbookData.account?.annualInterestRate * 100).toFixed(2)}%</p>
+                        <p className="text-2xl font-black text-[#880E4F] font-mono">{(passbookData.account?.annualInterestRate * 100).toFixed(2)}%</p>
                       </div>
                       <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Status</p>
@@ -499,14 +499,14 @@ export default function Accounts() {
                         ) : (
                           <div className="space-y-3">
                             {passbookData.dailyBalances.sort((a,b) => new Date(b.recordDate).getTime() - new Date(a.recordDate).getTime()).map((db: any) => (
-                              <div key={db.id} className="flex justify-between items-center p-3 bg-blue-50/50 border border-blue-100 rounded-lg">
+                              <div key={db.id} className="flex justify-between items-center p-3 bg-[#FDF7FA] border border-[#EBDCE5] rounded-lg">
                                 <div>
                                   <p className="text-sm font-bold text-slate-700">{db.recordDate}</p>
                                   <p className="text-xs text-slate-500 mt-0.5 font-mono">Bal: {db.endOfDayBalance.toLocaleString()}</p>
                                 </div>
                                 <div className="text-right">
                                   <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Interest Added</p>
-                                  <p className="font-mono font-bold text-blue-600">+{db.dailyInterestEarned.toLocaleString()}</p>
+                                  <p className="font-mono font-bold text-[#880E4F]">+{db.dailyInterestEarned.toLocaleString()}</p>
                                 </div>
                               </div>
                             ))}

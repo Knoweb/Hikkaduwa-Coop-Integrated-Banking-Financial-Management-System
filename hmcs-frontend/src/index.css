@@ -1,35 +1,77 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1d4ed8;
-  --color-primary-dark: #1e40af;
-  --color-secondary: #0ea5e9;
+  --color-primary: #880E4F;
+  --color-primary-dark: #66093B;
+  --color-secondary: #343194;
+  --color-surface-rose: #FDF7FA;
+}
+
+:root {
+  --coop-maroon: #880E4F;
+  --coop-maroon-dark: #4A062B;
+  --coop-maroon-mid: #66093B;
+  --coop-magenta: #930C53;
+  --coop-indigo: #343194;
+  --coop-indigo-bright: #3730A3;
+  --coop-surface: #F8F7FA;
+  --coop-header-border: #EBDCE5;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F8F7FA;
+}
+
+.coop-gradient-sidebar {
+  background: linear-gradient(180deg, #780B46 0%, #66093B 52%, #4A062B 100%);
+}
+
+.coop-gradient-primary {
+  background: linear-gradient(90deg, #930C53 0%, #6C1D78 52%, #343194 100%);
+}
+
+.coop-gradient-primary:hover {
+  background: linear-gradient(90deg, #A30F5D 0%, #782285 52%, #3C38A6 100%);
+}
+
+.coop-text-gradient {
+  background: linear-gradient(90deg, #880E4F 0%, #6D1B7B 50%, #343194 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.coop-header-bar {
+  background: linear-gradient(90deg, #FDF7FA 0%, #FFFFFF 55%, #F5F4FF 100%);
+  border-color: #EBDCE5;
+}
+
+.coop-hero-banner {
+  background: linear-gradient(135deg, #FDF5F9 0%, #FFFFFF 58%, #F4F3FF 100%);
+  border-color: #EBDCE5;
 }
 
 @keyframes glow-flow-green {
-  0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-  50% { background-position: 100% 50%; box-shadow: 0 0 30px rgba(20, 184, 166, 0.8); }
-  100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+  0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.35); }
+  50% { background-position: 100% 50%; box-shadow: 0 0 26px rgba(16, 185, 129, 0.65); }
+  100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.35); }
 }
 
 @keyframes glow-flow-blue {
-  0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-  50% { background-position: 100% 50%; box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
-  100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+  0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(136, 14, 79, 0.35); }
+  50% { background-position: 100% 50%; box-shadow: 0 0 28px rgba(52, 49, 148, 0.7); }
+  100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(136, 14, 79, 0.35); }
 }
 
 .tab-glow-green {
-  background: linear-gradient(270deg, #10b981, #059669, #0ea5e9);
+  background: linear-gradient(270deg, #10b981, #059669, #0d9488);
   background-size: 200% 200%;
   animation: glow-flow-green 3s ease infinite;
 }
 
 .tab-glow-blue {
-  background: linear-gradient(270deg, #3b82f6, #2563eb, #8b5cf6);
+  background: linear-gradient(270deg, #930C53, #6C1D78, #343194);
   background-size: 200% 200%;
   animation: glow-flow-blue 3s ease infinite;
 }

@@ -25,26 +25,26 @@ import logo from '../assets/logo.jpg';
 
 const ROLE_COLORS: Record<string, string> = {
   AUDITOR:              'bg-slate-100 text-slate-700 border border-slate-200',
-  BRANCH_MANAGER:       'bg-blue-100 text-blue-700 border border-blue-200',
-  BANK_SERVICE_MANAGER: 'bg-indigo-100 text-indigo-700 border border-indigo-200',
+  BRANCH_MANAGER:       'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]',
+  BANK_SERVICE_MANAGER: 'bg-[#F4F3FF] text-[#343194] border border-[#343194]/20',
   LOAN_COMMITTEE:       'bg-amber-100 text-amber-700 border border-amber-200',
   FIELD_OFFICER:        'bg-green-100 text-green-700 border border-green-200',
   TELLER:               'bg-red-100 text-red-700 border border-red-200',
   VALUER:               'bg-yellow-100 text-yellow-700 border border-yellow-200',
   ORGANIZATION_ADMIN:   'bg-slate-100 text-slate-700 border border-slate-200',
-  FED_ADMIN:            'bg-purple-100 text-purple-700 border border-purple-200',
+  FED_ADMIN:            'bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5]',
 };
 
 const ROLE_AVATARS: Record<string, string> = {
   AUDITOR:              'bg-gradient-to-tr from-slate-500 to-gray-500 text-white',
-  BRANCH_MANAGER:       'bg-gradient-to-tr from-blue-500 to-cyan-500 text-white',
-  BANK_SERVICE_MANAGER: 'bg-gradient-to-tr from-indigo-500 to-purple-500 text-white',
+  BRANCH_MANAGER:       'coop-gradient-primary text-white',
+  BANK_SERVICE_MANAGER: 'bg-gradient-to-tr from-[#343194] to-[#6C1D78] text-white',
   LOAN_COMMITTEE:       'bg-gradient-to-tr from-amber-500 to-orange-500 text-white',
   FIELD_OFFICER:        'bg-gradient-to-tr from-emerald-500 to-teal-500 text-white',
-  TELLER:               'bg-gradient-to-tr from-rose-500 to-orange-500 text-white',
+  TELLER:               'bg-gradient-to-tr from-[#880E4F] to-[#930C53] text-white',
   VALUER:               'bg-gradient-to-tr from-yellow-500 to-amber-500 text-white',
-  ORGANIZATION_ADMIN:   'bg-gradient-to-tr from-slate-600 to-slate-800 text-white',
-  FED_ADMIN:            'bg-gradient-to-tr from-purple-600 to-indigo-600 text-white',
+  ORGANIZATION_ADMIN:   'bg-gradient-to-tr from-[#780B46] to-[#4A062B] text-white',
+  FED_ADMIN:            'coop-gradient-primary text-white',
 };
 
 const DEMO_USERS = [
@@ -206,14 +206,14 @@ function SocietyUsersPanel({
   const isAuditor = AuthService.getCurrentUser()?.role === 'AUDITOR';
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 p-6">
       <div className="flex justify-between items-center mb-4">
         <h3 className="font-bold text-slate-800 flex items-center gap-2">
-          <Users size={18} className="text-blue-600" />
+          <Users size={18} className="text-[#880E4F]" />
           {title}
         </h3>
         {!isAuditor && (
-          <button onClick={() => { setError(''); setShowAddUser(true); }} className="text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg flex items-center gap-1 transition">
+          <button onClick={() => { setError(''); setShowAddUser(true); }} className="text-xs font-bold px-3 py-1.5 bg-[#FDF2F8] text-[#880E4F] hover:bg-[#FCE7F3] border border-[#EBDCE5] rounded-lg flex items-center gap-1 transition">
             <Plus size={14} /> Add User
           </button>
         )}
@@ -223,7 +223,7 @@ function SocietyUsersPanel({
         <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
           {societyUsers.length === 0 && <p className="text-slate-400 text-sm italic">No users found.</p>}
           {societyUsers.map(u => (
-            <div key={u.userId} onClick={() => { if (!isAuditor) handleEditClick(u); }} className={`flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 transition ${!isAuditor ? 'cursor-pointer hover:border-blue-300' : ''}`}>
+            <div key={u.userId} onClick={() => { if (!isAuditor) handleEditClick(u); }} className={`flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 transition ${!isAuditor ? 'cursor-pointer hover:border-[#880E4F]/40' : ''}`}>
               <div className="flex items-center gap-3">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${ROLE_AVATARS[u.role] || 'bg-slate-200 text-slate-600'}`}>
                   {(u.fullName || u.username || 'U').charAt(0)}
@@ -299,7 +299,7 @@ function SocietyUsersPanel({
                     checked={userForm.mfaType !== 'NONE'}
                     onChange={e => setUserForm({ ...userForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE' })}
                   />
-                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#880E4F]"></div>
                 </label>
                 <div>
                   <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
@@ -309,7 +309,7 @@ function SocietyUsersPanel({
 
               <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
                 <button type="button" onClick={() => setShowAddUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Add User</button>
+                <button type="submit" className="px-4 py-2 coop-gradient-primary text-white font-semibold rounded-xl shadow-sm transition">Add User</button>
               </div>
             </form>
           </div>
@@ -318,10 +318,10 @@ function SocietyUsersPanel({
 
       {showEditUser && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-[#EBDCE5] w-full max-w-md">
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                <Edit size={18} className="text-blue-600" />
+                <Edit size={18} className="text-[#880E4F]" />
                 Edit User
               </h3>
               <button onClick={() => setShowEditUser(false)} className="text-slate-400 hover:text-slate-600">
@@ -332,17 +332,17 @@ function SocietyUsersPanel({
             <form onSubmit={handleUpdateUser} className="space-y-4">
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name</label>
-                <input type="text" value={editUserForm.fullName} onChange={e => setEditUserForm({ ...editUserForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required />
+                <input type="text" value={editUserForm.fullName} onChange={e => setEditUserForm({ ...editUserForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" required />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Username</label>
-                  <input type="text" value={editUserForm.username} onChange={e => setEditUserForm({ ...editUserForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50" readOnly />
+                  <input type="text" value={editUserForm.username} onChange={e => setEditUserForm({ ...editUserForm, username: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-slate-50" readOnly />
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">New Password</label>
                   <div className="relative">
-                    <input type={showEditPassword ? 'text' : 'password'} value={editUserForm.password} onChange={e => setEditUserForm({ ...editUserForm, password: e.target.value })} placeholder="Leave blank to keep current" className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
+                    <input type={showEditPassword ? 'text' : 'password'} value={editUserForm.password} onChange={e => setEditUserForm({ ...editUserForm, password: e.target.value })} placeholder="Leave blank to keep current" className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
                     <button type="button" onClick={() => setShowEditPassword(!showEditPassword)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
                       {showEditPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -352,7 +352,7 @@ function SocietyUsersPanel({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Status</label>
-                  <select value={editUserForm.status} onChange={e => setEditUserForm({ ...editUserForm, status: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
+                  <select value={editUserForm.status} onChange={e => setEditUserForm({ ...editUserForm, status: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white" required>
                     <option value="ACTIVE">ACTIVE</option>
                     <option value="INACTIVE">INACTIVE</option>
                     <option value="SUSPENDED">SUSPENDED</option>
@@ -360,7 +360,7 @@ function SocietyUsersPanel({
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Role</label>
-                  <select value={editUserForm.role} onChange={e => setEditUserForm({ ...editUserForm, role: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 bg-white" required>
+                  <select value={editUserForm.role} onChange={e => setEditUserForm({ ...editUserForm, role: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 bg-white" required>
                     {roles.filter(r => ['LOAN_COMMITTEE', 'ORGANIZATION_ADMIN', 'AUDITOR'].includes(r.roleName)).map(r => (
                       <option key={r.roleId} value={r.roleName}>{r.roleName.replace(/_/g, ' ')}</option>
                     ))}
@@ -369,7 +369,7 @@ function SocietyUsersPanel({
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Email Address</label>
-                <input type="email" value={editUserForm.email} onChange={e => setEditUserForm({ ...editUserForm, email: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" placeholder="Optional" />
+                <input type="email" value={editUserForm.email} onChange={e => setEditUserForm({ ...editUserForm, email: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30" placeholder="Optional" />
               </div>
               <div className="flex items-center gap-3 pt-1">
                 <label className="relative inline-flex items-center cursor-pointer">
@@ -379,7 +379,7 @@ function SocietyUsersPanel({
                     checked={editUserForm.mfaType !== 'NONE'}
                     onChange={e => setEditUserForm({ ...editUserForm, mfaType: e.target.checked ? 'ENABLED' : 'NONE' })}
                   />
-                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#880E4F]"></div>
                 </label>
                 <div>
                   <p className="text-sm font-bold text-slate-700">Require Multi-Factor Authentication</p>
@@ -393,7 +393,7 @@ function SocietyUsersPanel({
                 </button>
                 <div className="flex gap-2">
                   <button type="button" onClick={() => setShowEditUser(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">Cancel</button>
-                  <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl transition hover:bg-blue-700">Save</button>
+                  <button type="submit" className="px-4 py-2 coop-gradient-primary text-white font-semibold rounded-xl shadow-sm transition">Save</button>
                 </div>
               </div>
             </form>
@@ -403,7 +403,7 @@ function SocietyUsersPanel({
 
       {qrModal.show && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 w-full max-w-sm text-center">
+          <div className="bg-white rounded-2xl p-8 shadow-xl border border-[#EBDCE5] w-full max-w-sm text-center">
             <div className="mb-4 text-center">
               <h3 className="font-bold text-slate-800 text-lg">Google Authenticator Setup</h3>
               <p className="text-slate-500 text-sm mt-1">Scan this QR Code using the Google Authenticator app for user <strong>{qrModal.username}</strong>.</p>
@@ -415,7 +415,7 @@ function SocietyUsersPanel({
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Manual Entry Secret</p>
               <p className="font-mono text-sm text-slate-800 select-all">{qrModal.secret}</p>
             </div>
-            <button onClick={() => setQrModal({ show: false, username: '', secret: '' })} className="w-full px-4 py-3 bg-indigo-600 text-white font-bold rounded-xl transition hover:bg-indigo-700">
+            <button onClick={() => setQrModal({ show: false, username: '', secret: '' })} className="w-full px-4 py-3 coop-gradient-primary text-white font-bold rounded-xl shadow-sm transition">
               Done
             </button>
           </div>
@@ -465,9 +465,9 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
         {/* Branches */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 p-6">
           <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <Building size={18} className="text-indigo-600" />
+            <Building size={18} className="text-[#880E4F]" />
             Branches
           </h3>
           {loading ? <p className="text-slate-500 text-sm">Loading branches...</p> : (
@@ -581,7 +581,7 @@ function AddOrganizationModal({
           {!fixedFederationId && federations && federations.length > 0 && (
             <div>
               <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Federation')}</label>
-              <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
+              <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" required>
                 {federations.map(f => (
                   <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
                 ))}
@@ -599,7 +599,7 @@ function AddOrganizationModal({
                   const autoSlug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
                   setForm({ ...form, name: val, subdomain: val.trim() ? (autoSlug || 'society') : '' });
                 }}
-                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]"
                 placeholder={t('e.g. Polonnaruwa Cooperative Bank')}
                 required
               />
@@ -618,15 +618,15 @@ function AddOrganizationModal({
           </div>
 
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-3">{t('Initial Setup (Admin & Branch)')}</p>
+            <p className="text-[10px] font-bold text-[#880E4F] uppercase tracking-wider mb-3">{t('Initial Setup (Admin & Branch)')}</p>
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
                 <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Main Branch Name')}</label>
-                <input type="text" value={form.branchName} onChange={e => setForm({ ...form, branchName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t('e.g. Polonnaruwa Main Branch')} required />
+                <input type="text" value={form.branchName} onChange={e => setForm({ ...form, branchName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" placeholder={t('e.g. Polonnaruwa Main Branch')} required />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Admin Username')}</label>
-                <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({ ...form, adminUsername: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t('e.g. admin_polo')} required />
+                <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({ ...form, adminUsername: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" placeholder={t('e.g. admin_polo')} required />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t('Admin Password')}</label>
@@ -638,7 +638,7 @@ function AddOrganizationModal({
                     onChange={e => setForm({ ...form, adminPassword: e.target.value })}
                     className={`w-full border rounded-xl px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:outline-none ${
                       !pwd
-                        ? 'border-slate-200 focus:ring-indigo-500'
+                        ? 'border-slate-200 focus:ring-[#880E4F]/30 focus:border-[#880E4F]'
                         : isPwdValid
                           ? 'border-emerald-400 focus:ring-emerald-500'
                           : 'border-red-300 focus:ring-red-400'
@@ -674,7 +674,7 @@ function AddOrganizationModal({
 
           <div className="flex justify-end gap-3 pt-2">
             <button type="button" onClick={onClose} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition whitespace-nowrap">{t('Cancel')}</button>
-            <button type="submit" disabled={submitting} className="px-5 py-2 bg-indigo-600 text-white font-semibold rounded-xl transition hover:bg-indigo-700 disabled:opacity-50 whitespace-nowrap">
+            <button type="submit" disabled={submitting} className="px-5 py-2 coop-gradient-primary text-white font-semibold rounded-xl transition shadow-sm disabled:opacity-50 whitespace-nowrap">
               {submitting ? 'Creating...' : t('Create Society')}
             </button>
           </div>
@@ -840,7 +840,7 @@ function TenantsTab() {
             <p className="text-slate-500 text-sm">Select a federation via View to manage its cooperative societies, admins, and security logs.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="coop-gradient-primary text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition shadow-sm text-sm">
               <Plus size={18} /> Add Federation
             </button>
           </div>
@@ -849,7 +849,7 @@ function TenantsTab() {
         <div className="mb-6 space-y-4">
           <div className="flex flex-wrap justify-between items-end gap-4">
             <div>
-              <button onClick={() => { setSelectedFederation(null); setFedSubTab('societies'); }} className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 mb-2">
+              <button onClick={() => { setSelectedFederation(null); setFedSubTab('societies'); }} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#880E4F] hover:text-[#66093B] mb-2">
                 <ArrowLeft size={14} /> Back to Federations
               </button>
               <h2 className="text-2xl font-bold text-slate-800 mb-1">{selectedFederation.name} — Societies</h2>
@@ -860,25 +860,25 @@ function TenantsTab() {
                 setFedError('');
                 setFedForm({ fullName: '', username: '', password: '', email: '', federationId: String(selectedFederation.federationId) });
                 setShowAddFedAdmin(true);
-              }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              }} className="bg-[#343194] hover:bg-[#2a277a] text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition shadow-sm text-sm">
                 <Users size={16} /> Add Federation Admin
               </button>
-              <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+              <button onClick={() => setShowAdd(true)} className="coop-gradient-primary text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition shadow-sm text-sm">
                 <Plus size={18} /> Add Organization
               </button>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-[#EBDCE5]">
             <button
               onClick={() => setFedSubTab('societies')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'societies' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'societies' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
             >
               <Building size={14} /> {t('Societies & Admins')}
             </button>
             <button
               onClick={() => setFedSubTab('security_logs')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'security_logs' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'security_logs' ? 'bg-white text-[#880E4F] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
             >
               <Shield size={14} /> {t('Security Logs')}
             </button>
@@ -888,7 +888,7 @@ function TenantsTab() {
 
       {showAddFed && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-md">
+          <div className="bg-white rounded-2xl p-6 shadow-xl border border-[#EBDCE5] w-full max-w-md">
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-slate-800">Create Federation</h3>
               <button onClick={() => setShowAddFed(false)} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
@@ -897,15 +897,15 @@ function TenantsTab() {
             <form onSubmit={handleCreateFederation} className="space-y-4">
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Federation Name</label>
-                <input type="text" value={newFedForm.name} onChange={e => setNewFedForm({ ...newFedForm, name: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="e.g. Southern Province Cooperative Federation" required />
+                <input type="text" value={newFedForm.name} onChange={e => setNewFedForm({ ...newFedForm, name: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" placeholder="e.g. Southern Province Cooperative Federation" required />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Code (Optional Slug)</label>
-                <input type="text" value={newFedForm.code} onChange={e => setNewFedForm({ ...newFedForm, code: e.target.value.toLowerCase() })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="e.g. southern-prov" />
+                <input type="text" value={newFedForm.code} onChange={e => setNewFedForm({ ...newFedForm, code: e.target.value.toLowerCase() })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" placeholder="e.g. southern-prov" />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setShowAddFed(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Cancel</button>
-                <button type="submit" disabled={savingNewFed} className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold disabled:opacity-50">{savingNewFed ? 'Creating...' : 'Create Federation'}</button>
+                <button type="submit" disabled={savingNewFed} className="px-5 py-2 rounded-xl coop-gradient-primary text-white text-sm font-bold disabled:opacity-50 shadow-sm">{savingNewFed ? 'Creating...' : 'Create Federation'}</button>
               </div>
             </form>
           </div>
@@ -979,7 +979,7 @@ function TenantsTab() {
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setShowAddFedAdmin(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Cancel</button>
-                <button type="submit" disabled={savingFed} className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold disabled:opacity-50">{savingFed ? 'Creating...' : 'Create FED_ADMIN'}</button>
+                <button type="submit" disabled={savingFed} className="px-5 py-2 rounded-xl coop-gradient-primary text-white text-sm font-bold disabled:opacity-50 shadow-sm">{savingFed ? 'Creating...' : 'Create FED_ADMIN'}</button>
               </div>
             </form>
           </div>
@@ -1028,7 +1028,7 @@ function TenantsTab() {
                       <td className="py-4 px-6 font-semibold text-slate-400">#{fed.federationId}</td>
                       <td className="py-4 px-6 font-bold text-slate-800">{fed.name}</td>
                       <td className="py-4 px-6">
-                        <span className="font-mono text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md text-xs font-semibold">{fed.code}</span>
+                        <span className="font-mono text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] px-2.5 py-1 rounded-md text-xs font-semibold">{fed.code}</span>
                       </td>
                       <td className="py-4 px-6">
                         {adminsForFed.length === 0 ? (
@@ -1036,7 +1036,7 @@ function TenantsTab() {
                         ) : (
                           <div className="flex flex-wrap gap-1.5">
                             {adminsForFed.map(a => (
-                              <span key={a.userId || a.username} className={`px-2 py-0.5 rounded-md text-xs font-semibold ${a.status === 'ACTIVE' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-slate-100 text-slate-500 line-through'}`}>
+                              <span key={a.userId || a.username} className={`px-2 py-0.5 rounded-md text-xs font-semibold ${a.status === 'ACTIVE' ? 'bg-[#F4F3FF] text-[#343194] border border-[#343194]/20' : 'bg-slate-100 text-slate-500 line-through'}`}>
                                 {a.username}
                               </span>
                             ))}
@@ -1055,7 +1055,7 @@ function TenantsTab() {
                         <button onClick={() => toggleFederationStatus(fed.federationId, fed.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${fed.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
                           {fed.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
                         </button>
-                        <button onClick={() => { setSelectedFederation(fed); setFedSubTab('societies'); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                        <button onClick={() => { setSelectedFederation(fed); setFedSubTab('societies'); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#EBDCE5] text-[#880E4F] hover:bg-[#FDF2F8] transition flex items-center gap-1">
                           <Eye size={14} /> View
                         </button>
                       </td>
@@ -1075,10 +1075,10 @@ function TenantsTab() {
       ) : (
         <div className="space-y-6">
           {/* Federation Admins Section for Selected Federation */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-            <div className="px-6 py-3.5 bg-purple-50/50 border-b border-purple-100 flex items-center justify-between">
+          <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 overflow-hidden">
+            <div className="px-6 py-3.5 coop-header-bar border-b border-[#EBDCE5] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users size={16} className="text-purple-600" />
+                <Users size={16} className="text-[#880E4F]" />
                 <h3 className="text-sm font-bold text-slate-800">
                   Federation Administrators ({fedAdmins.filter(a => a.federationId === selectedFederation.federationId).length})
                 </h3>
@@ -1087,22 +1087,22 @@ function TenantsTab() {
             </div>
             {fedAdmins.filter(a => a.federationId === selectedFederation.federationId).length === 0 ? (
               <div className="px-6 py-4 text-xs text-slate-500">
-                No Federation Admins assigned to {selectedFederation.name} yet. Click <span className="font-semibold text-purple-700">Add Federation Admin</span> above to create one.
+                No Federation Admins assigned to {selectedFederation.name} yet. Click <span className="font-semibold text-[#880E4F]">Add Federation Admin</span> above to create one.
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
                 {fedAdmins
                   .filter(a => a.federationId === selectedFederation.federationId)
                   .map(admin => (
-                    <div key={admin.userId || admin.username} className="px-6 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/60">
+                    <div key={admin.userId || admin.username} className="px-6 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#FDF7FA]/60">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-[#FDF2F8] text-[#880E4F] border border-[#EBDCE5] font-bold text-xs flex items-center justify-center">
                           {(admin.fullName || admin.username || 'F').charAt(0).toUpperCase()}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-sm text-slate-800">{admin.fullName}</span>
-                            <span className="font-mono text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md font-semibold">@{admin.username}</span>
+                            <span className="font-mono text-xs bg-[#F4F3FF] text-[#343194] px-2 py-0.5 rounded-md font-semibold">@{admin.username}</span>
                             <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${admin.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
                               {admin.status}
                             </span>
@@ -1130,7 +1130,7 @@ function TenantsTab() {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-100">
@@ -1148,11 +1148,11 @@ function TenantsTab() {
                 <tr><td colSpan={5} className="py-8 text-center text-slate-500">No societies found in {selectedFederation.name}. Click "+ Add Organization" to create one.</td></tr>
               ) : (
                 filteredTenants.map(org => (
-                  <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-slate-50/50">
+                  <tr key={org.organizationId} className="border-b border-slate-50 hover:bg-[#FDF7FA]/60">
                     <td className="py-4 px-6 font-semibold text-slate-400">#{org.organizationId}</td>
                     <td className="py-4 px-6 font-bold text-slate-800">{org.name}</td>
                     <td className="py-4 px-6">
-                      <span className="font-mono text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
+                      <span className="font-mono text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] px-2 py-1 rounded-md text-xs font-semibold">{org.subdomain}.cooperation.com</span>
                     </td>
                     <td className="py-4 px-6">
                       <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${org.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
@@ -1163,7 +1163,7 @@ function TenantsTab() {
                       <button onClick={() => toggleStatus(org.organizationId, org.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${org.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
                         {org.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
                       </button>
-                      <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                      <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#EBDCE5] text-[#880E4F] hover:bg-[#FDF2F8] transition flex items-center gap-1">
                         <Eye size={14} /> View
                       </button>
                       {org.organizationId > 1 && (
@@ -1410,9 +1410,9 @@ function FederationOverviewTab({
       <div className="space-y-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { icon: Layers,      label: t('Total Federations'),  value: loading ? '...' : federations.length.toString(), sub: t('Federations'), color: 'text-indigo-600', bg: 'bg-indigo-50' },
-            { icon: CheckCircle, label: t('Active Federations'), value: loading ? '...' : `${activeFedCount} / ${federations.length}`, sub: t('All online'), color: 'text-green-600', bg: 'bg-green-50' },
-            { icon: Building,    label: t('Total Societies'),    value: loading ? '...' : totalSocietyCount.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600', bg: 'bg-blue-50' },
+            { icon: Layers,      label: t('Total Federations'),  value: loading ? '...' : federations.length.toString(), sub: t('Federations'), color: 'text-[#880E4F]', bg: 'bg-[#FDF2F8]' },
+            { icon: CheckCircle, label: t('Active Federations'), value: loading ? '...' : `${activeFedCount} / ${federations.length}`, sub: t('All online'), color: 'text-emerald-600', bg: 'bg-emerald-50' },
+            { icon: Building,    label: t('Total Societies'),    value: loading ? '...' : totalSocietyCount.toString(), sub: t('Cooperative Societies'), color: 'text-[#343194]', bg: 'bg-[#F4F3FF]' },
             buildUptimeCard(systemStatus, statusLoading, t),
           ].map(c => (
             <div key={c.label} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
@@ -1502,8 +1502,8 @@ function FederationOverviewTab({
     <div className="space-y-8">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Building, label: t('Total Societies'),  value: loading ? '...' : societies.length.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600',    bg: 'bg-blue-50' },
-          { icon: CheckCircle, label: t('Active Societies'), value: loading ? '...' : `${activeCount} / ${societies.length}`, sub: t('All online'), color: 'text-green-600',   bg: 'bg-green-50' },
+          { icon: Building, label: t('Total Societies'),  value: loading ? '...' : societies.length.toString(), sub: t('Cooperative Societies'), color: 'text-[#880E4F]',    bg: 'bg-[#FDF2F8]' },
+          { icon: CheckCircle, label: t('Active Societies'), value: loading ? '...' : `${activeCount} / ${societies.length}`, sub: t('All online'), color: 'text-emerald-600',   bg: 'bg-emerald-50' },
           buildUptimeCard(systemStatus, statusLoading, t),
           buildBackupCard(systemStatus, statusLoading, t),
         ].map(c => (
@@ -1717,9 +1717,9 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
     <div className="space-y-8">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Users,    label: t('Branch Staff'),       value: branchStaffCount.toString(), sub: t('Across all branches'), color: 'text-blue-600', bg: 'bg-blue-50' },
+          { icon: Users,    label: t('Branch Staff'),       value: branchStaffCount.toString(), sub: t('Across all branches'), color: 'text-[#880E4F]', bg: 'bg-[#FDF2F8]' },
           ...(resolvedTenantId && resolvedTenantId !== 0 ? [{
-            icon: UserCheck, label: t('Total Members'), value: memberCount !== null ? memberCount.toString() : '...', sub: t('Registered customers'), color: 'text-indigo-600', bg: 'bg-indigo-50'
+            icon: UserCheck, label: t('Total Members'), value: memberCount !== null ? memberCount.toString() : '...', sub: t('Registered customers'), color: 'text-[#343194]', bg: 'bg-[#F4F3FF]'
           }] : []),
           { icon: Building, label: t('Active Branches'),    value: `${branches.filter(b => b.status === 'ACTIVE').length} / ${branches.length}`,   sub: t('All online'),           color: 'text-green-600',   bg: 'bg-green-50' },
           buildUptimeCard(systemStatus, statusLoading, t),
@@ -2069,16 +2069,16 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
       </div>
 
       {/* Branch Header */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
+      <div className="coop-hero-banner rounded-2xl p-5 border shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center text-white font-bold text-xl">B{branch.branchId}</div>
+          <div className="w-14 h-14 rounded-2xl coop-gradient-primary flex items-center justify-center text-white font-bold text-xl shadow-sm">B{branch.branchId}</div>
           <div>
             <h2 className="text-xl font-bold text-slate-800">{t(branch.branchName)}</h2>
-            <p className="text-sm text-slate-400">{t(branch.location)} · {branchUsers.length} {t('staff accounts')}</p>
+            <p className="text-sm text-slate-500">{t(branch.location)} · {branchUsers.length} {t('staff accounts')}</p>
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-2 text-sm font-semibold text-emerald-600 bg-emerald-50 px-4 py-2 rounded-xl">
+          <span className="flex items-center gap-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> {t('Active')}
           </span>
         </div>
@@ -2090,7 +2090,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
       {innerTab === 'users' && (
         <div className="space-y-4">
           <div className="flex justify-end">
-            <button onClick={() => { resetUserForm(); setShowForm(true); }} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition">
+            <button onClick={() => { resetUserForm(); setShowForm(true); }} className="flex items-center gap-2 coop-gradient-primary text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition">
               <Plus size={16} /> {t('Add User')}
             </button>
           </div>
@@ -2206,7 +2206,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
                           checked={form.mfaType !== 'NONE'}
                           onChange={e => setForm(p => ({ ...p, mfaType: e.target.checked ? 'TOTP' : 'NONE' }))}
                         />
-                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#880E4F]"></div>
                       </label>
                       <div>
                         <p className="text-sm font-bold text-slate-700">{t('Require Multi-Factor Authentication')}</p>
@@ -2218,7 +2218,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
 
                 <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-100 shrink-0 bg-white rounded-b-2xl">
                   <button onClick={() => { setShowForm(false); resetUserForm(); }} className="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-200 transition">{t('Cancel')}</button>
-                  <button onClick={handleSubmit} className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 shadow-sm transition">
+                  <button onClick={handleSubmit} className="px-5 py-2.5 coop-gradient-primary text-white rounded-xl text-sm font-semibold shadow-sm transition">
                     {editingUser ? t('Save Changes') : t('Create User')}
                   </button>
                 </div>
@@ -2226,7 +2226,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
             </div>
           )}
 
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/60 overflow-hidden">
             {branchUsers.length === 0 ? (
               <div className="text-center py-16 text-slate-400">
                 <Users size={40} className="mx-auto mb-3 opacity-30" />
@@ -2242,7 +2242,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {branchUsers.map(u => (
-                    <tr key={u.userId || u.username} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={u.userId || u.username} className="hover:bg-[#FDF7FA]/60 transition-colors">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shadow-sm ${ROLE_AVATARS[u.role] || 'bg-slate-200 text-slate-600'}`}>
@@ -2286,34 +2286,34 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
       {/* ── Branch Config Tab ── */}
       {innerTab === 'config' && (
         <div className="space-y-5 max-w-2xl">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-semibold text-slate-800 mb-5 flex items-center gap-2"><Building size={16} /> {t('Branch Information')}</h3>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60">
+            <h3 className="font-semibold text-slate-800 mb-5 flex items-center gap-2"><Building size={16} className="text-[#880E4F]" /> {t('Branch Information')}</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-slate-500 mb-1">{t('Branch Name')}</label>
-                <input value={config.name} onChange={e => setConfig({...config, name: e.target.value})} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400" />
+                <input value={config.name} onChange={e => setConfig({...config, name: e.target.value})} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-500 mb-1">{t('Location')}</label>
-                <input value={config.location} onChange={e => setConfig({...config, location: e.target.value})} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400" />
+                <input value={config.location} onChange={e => setConfig({...config, location: e.target.value})} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
               </div>
             </div>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Shield size={16} /> {t('Branch Status')}</h3>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#EBDCE5]/60">
+            <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2"><Shield size={16} className="text-[#880E4F]" /> {t('Branch Status')}</h3>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-700">{t('Mark branch as Active / Inactive')}</p>
                 <p className="text-xs text-slate-400 mt-0.5">{t('Inactive branches cannot process transactions.')}</p>
               </div>
-              <select value={config.status} onChange={e => setConfig({...config, status: e.target.value})} className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+              <select value={config.status} onChange={e => setConfig({...config, status: e.target.value})} className="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30">
                 <option value="ACTIVE">{t('Active')}</option>
                 <option value="INACTIVE">INACTIVE</option>
               </select>
             </div>
           </div>
           <div className="flex justify-end">
-            <button onClick={handleSaveConfig} disabled={savingConfig} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition">
+            <button onClick={handleSaveConfig} disabled={savingConfig} className="flex items-center gap-2 coop-gradient-primary text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition">
               <Save size={16} /> {savingConfig ? t('Saving...') : t('Save Config')}
             </button>
           </div>
@@ -2322,10 +2322,10 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
       {/* QR Code Modal for Branch Detail View */}
       {qrModal.show && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 w-full max-w-sm text-center transform transition-all animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-2xl p-8 shadow-xl border border-[#EBDCE5] w-full max-w-sm text-center transform transition-all animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
-                <Smartphone className="text-blue-600" size={20} /> Two-Factor Auth
+                <Smartphone className="text-[#880E4F]" size={20} /> Two-Factor Auth
               </h3>
               <button onClick={() => setQrModal({show: false, username: '', secret: ''})} className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg">
                 <X size={18} />
@@ -2339,7 +2339,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
               <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">Secret Key:</p>
               <p className="font-mono text-sm text-slate-800 select-all">{qrModal.secret}</p>
             </div>
-            <button onClick={() => setQrModal({show: false, username: '', secret: ''})} className="w-full px-4 py-3 bg-slate-900 text-white font-bold rounded-xl transition hover:bg-slate-800">
+            <button onClick={() => setQrModal({show: false, username: '', secret: ''})} className="w-full px-4 py-3 coop-gradient-primary text-white font-bold rounded-xl transition shadow-sm">
               Done
             </button>
           </div>
@@ -2579,13 +2579,13 @@ export default function SystemAdminDashboard() {
   if (!user) { navigate('/login'); return null; }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[#F8F7FA] flex">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 flex flex-col fixed h-full z-10 border-r border-slate-800">
-        <div className="h-20 flex items-center px-6">
-          <img src={logo} alt="HMCS" className="w-8 h-8 rounded-lg object-cover mr-3 shadow-sm ring-1 ring-white/10" />
-          <div>
-            <p className="font-bold text-white text-sm tracking-wide">
+      <aside className="w-64 coop-gradient-sidebar flex flex-col fixed h-full z-10 border-r border-[#5A0734] text-white shadow-xl">
+        <div className="h-20 flex items-center px-6 border-b border-white/10">
+          <img src={logo} alt="HMCS" className="w-9 h-9 rounded-full object-cover mr-3 shadow-sm bg-white p-0.5 border border-white/25" />
+          <div className="min-w-0">
+            <p className="font-bold text-white text-sm tracking-wide truncate">
               {activeTenant
                 ? activeTenant.name
                 : (isPlatformAdmin
@@ -2594,7 +2594,7 @@ export default function SystemAdminDashboard() {
                     ? (activeFederation?.name || user?.federationName || t('Federation Admin'))
                     : (user?.organizationName || t('HMCS Bank'))))}
             </p>
-            <p className="text-slate-400 text-[10px] uppercase tracking-widest mt-0.5">
+            <p className="text-white/70 text-[10px] uppercase tracking-widest mt-0.5 truncate">
               {isPlatformAdmin
                 ? t('Global Administration')
                 : (isFedAdmin && !activeTenant
@@ -2607,18 +2607,18 @@ export default function SystemAdminDashboard() {
         <nav className="flex-1 flex flex-col px-3 py-3 space-y-1 overflow-hidden">
           {/* Main System Tabs */}
           {!activeBranch && (
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {isPlatformAdmin ? (
                 // Platform Admin Tabs (Tenant 0)
                 <>
                   <button onClick={() => { handleClearBranch(); setMainTab('tenants'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'tenants' ? 'bg-indigo-600/10 text-indigo-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <Building size={18} className="mr-3" />{t('Organizations (SaaS)')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'tenants' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <Building size={18} className={`mr-3 ${mainTab === 'tenants' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Organizations (SaaS)')}
                   </button>
                   <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-white/5 hover:text-slate-200">
-                    <ExternalLink size={18} className="mr-3 text-orange-500" />
-                    <span className="text-orange-500 font-bold">{t('Grafana Dashboard')}</span>
+                    className="flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-white/85 hover:bg-white/10 hover:text-white">
+                    <ExternalLink size={18} className="mr-3 text-amber-300" />
+                    <span className="text-amber-200 font-semibold">{t('Grafana Dashboard')}</span>
                   </a>
                 </>
               ) : (isFedAdmin && !activeTenant) ? (
@@ -2626,23 +2626,23 @@ export default function SystemAdminDashboard() {
                 <>
                   {(!activeFederation && !scopedFederationId) ? (
                     <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
-                      className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
-                      <Layers size={18} className="mr-3" />{t('Federations')}
+                      className="flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-[#780B46] shadow-sm">
+                      <Layers size={18} className="mr-3 text-[#880E4F]" />{t('Federations')}
                     </button>
                   ) : (
                     <>
                       <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
-                        className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab !== 'audit_logs' ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                        <Building size={18} className="mr-3" />{t('Societies')}
+                        className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab !== 'audit_logs' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                        <Building size={18} className={`mr-3 ${mainTab !== 'audit_logs' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Societies')}
                       </button>
                       <button onClick={() => { handleClearBranch(); setMainTab('audit_logs'); }}
-                        className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'audit_logs' ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                        <Shield size={18} className="mr-3" />{t('Security Logs')}
+                        className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'audit_logs' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                        <Shield size={18} className={`mr-3 ${mainTab === 'audit_logs' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Security Logs')}
                       </button>
                       {!scopedFederationId && (
-                        <div className="pt-3 mt-3 border-t border-slate-800/80">
+                        <div className="pt-3 mt-3 border-t border-white/15">
                           <button onClick={handleClearFederation}
-                            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-[13px] font-bold transition shadow-sm border border-slate-700 group">
+                            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-[13px] font-semibold transition shadow-sm border border-white/20 group">
                             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" /> {t('Back to Federations')}
                           </button>
                         </div>
@@ -2654,34 +2654,34 @@ export default function SystemAdminDashboard() {
                 // Society Admin Tabs (e.g. Tenant 1, or FED_ADMIN drilled into a Society)
                 <>
                   <button onClick={() => { setActiveBranch(null); setMainTab('overview'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'overview' && !activeBranch ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <LayoutDashboard size={18} className="mr-3" />{t('Overview')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'overview' && !activeBranch ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <LayoutDashboard size={18} className={`mr-3 ${mainTab === 'overview' && !activeBranch ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Overview')}
                   </button>
                   <button onClick={() => { handleClearBranch(); setMainTab('rates'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'rates' ? 'bg-emerald-600/10 text-emerald-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <Percent size={18} className="mr-3" />{t('Interest Rates')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'rates' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <Percent size={18} className={`mr-3 ${mainTab === 'rates' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Interest Rates')}
                   </button>
                   <button onClick={() => { handleClearBranch(); setMainTab('account_types'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'account_types' ? 'bg-amber-600/10 text-amber-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <PiggyBank size={18} className="mr-3" />{t('Account Types')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'account_types' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <PiggyBank size={18} className={`mr-3 ${mainTab === 'account_types' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Account Types')}
                   </button>
                   <button onClick={() => { handleClearBranch(); setMainTab('settings'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'settings' ? 'bg-slate-600/10 text-slate-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <Settings size={18} className="mr-3" />{t('Settings')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'settings' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <Settings size={18} className={`mr-3 ${mainTab === 'settings' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Settings')}
                   </button>
                   <button onClick={() => { handleClearBranch(); setMainTab('auditor_comments'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'auditor_comments' ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <MessageSquare size={18} className="mr-3" />{t('Auditor Comments')}
+                    className={`flex items-center w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${mainTab === 'auditor_comments' ? 'bg-white text-[#780B46] shadow-sm font-semibold' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}>
+                    <MessageSquare size={18} className={`mr-3 ${mainTab === 'auditor_comments' ? 'text-[#880E4F]' : 'text-white/75'}`} />{t('Auditor Comments')}
                     {pendingAuditorCommentsCount > 0 && (
-                      <span className="ml-auto bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm shadow-red-500/20">
+                      <span className="ml-auto bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
                         {pendingAuditorCommentsCount}
                       </span>
                     )}
                   </button>
                   {isFedAdmin && activeTenant && (
-                    <div className="pt-3 mt-3 border-t border-slate-800/80">
+                    <div className="pt-3 mt-3 border-t border-white/15">
                       <button onClick={handleClearTenant}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-[13px] font-bold transition shadow-sm border border-slate-700 group">
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-[13px] font-semibold transition shadow-sm border border-white/20 group">
                         <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" /> {t('Back to Societies')}
                       </button>
                     </div>
@@ -2693,9 +2693,9 @@ export default function SystemAdminDashboard() {
           
           {activeBranch && (
             <div className="mt-1 mb-1 flex flex-col flex-1 h-full overflow-hidden">
-              <div className="px-3 mb-2 flex items-center gap-2 bg-slate-800/30 py-2 rounded-lg border border-slate-700/50 shrink-0">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)] animate-pulse shrink-0"></div>
-                <p className="text-[11px] font-bold text-slate-300 uppercase tracking-wider line-clamp-1">{t(activeBranch.branchName)}</p>
+              <div className="px-3 mb-2 flex items-center gap-2 bg-white/10 py-2 rounded-xl border border-white/15 shrink-0">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse shrink-0"></div>
+                <p className="text-[11px] font-bold text-white uppercase tracking-wider line-clamp-1">{t(activeBranch.branchName)}</p>
               </div>
               <div className="flex flex-col flex-1 px-1 gap-1 overflow-y-auto pb-2">
                 {[
@@ -2716,25 +2716,25 @@ export default function SystemAdminDashboard() {
                   { key: 'config', label: 'Branch Config', icon: Settings }
                 ].map(item => (
                   item.isSection ? (
-                    <p key={item.label} className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-2 mb-0.5 px-3 shrink-0">
+                    <p key={item.label} className="text-[10px] font-bold text-white/55 uppercase tracking-wider mt-2 mb-0.5 px-3 shrink-0">
                       {t(item.label)}
                     </p>
                   ) : (
                   <button key={item.key} onClick={() => setActiveTab(item.key!)}
                     className={`w-full flex items-center px-3 py-2 rounded-xl text-[13px] font-semibold transition-all border shrink-0 ${
                       activeTab === item.key 
-                        ? 'bg-blue-500/15 border-blue-500/50 text-blue-400 shadow-sm' 
-                        : 'bg-slate-800/20 border-slate-700/40 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 hover:border-slate-600'
+                        ? 'bg-white border-white text-[#780B46] shadow-sm' 
+                        : 'bg-white/5 border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/25'
                     }`}>
-                    <item.icon size={16} className={`mr-2.5 shrink-0 ${activeTab === item.key ? 'text-blue-400' : 'text-slate-500'}`} />
+                    <item.icon size={16} className={`mr-2.5 shrink-0 ${activeTab === item.key ? 'text-[#880E4F]' : 'text-white/75'}`} />
                     <span className="flex-1 text-left tracking-wide whitespace-normal break-words leading-tight">{t(item.label)}</span>
                   </button>
                   )
                 ))}
               </div>
-              <div className="px-2 mt-3 pt-3 border-t border-slate-800/80 shrink-0">
+              <div className="px-2 mt-3 pt-3 border-t border-white/15 shrink-0">
                 <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
-                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-white rounded-xl text-[14px] font-bold transition shadow-sm border border-slate-700 group">
+                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-[14px] font-semibold transition shadow-sm border border-white/20 group">
                   <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> {t('Back')}
                 </button>
               </div>
@@ -2742,21 +2742,21 @@ export default function SystemAdminDashboard() {
           )}
         </nav>
 
-        <div className="p-4">
-          <div className="bg-slate-800/40 rounded-xl p-3 flex items-center justify-between group border border-slate-700/50">
+        <div className="p-4 border-t border-white/10">
+          <div className="bg-white/10 rounded-xl p-3 flex items-center justify-between group border border-white/15">
             <div className="flex items-center gap-3 overflow-hidden">
-              <div className="w-9 h-9 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-sm">
+              <div className="w-9 h-9 shrink-0 rounded-full bg-white text-[#880E4F] flex items-center justify-center font-bold shadow-sm">
                 {user.username?.charAt(0).toUpperCase()}
               </div>
               <div className="truncate">
-                <p className="text-slate-200 text-sm font-semibold truncate leading-tight">{user.username}</p>
-                <p className="text-slate-500 text-[10px] uppercase tracking-wider truncate mt-0.5">
+                <p className="text-white text-sm font-semibold truncate leading-tight">{user.username}</p>
+                <p className="text-white/70 text-[10px] uppercase tracking-wider truncate mt-0.5">
                   {user?.role === 'AUDITOR' ? t('Internal Auditor') : (user?.role === 'FED_ADMIN' ? t('Federation Admin') : (user?.tenantId === 0 ? t('SaaS Platform Admin') : t('Society Admin')))}
                 </p>
               </div>
             </div>
             <button onClick={() => { AuthService.logout(); navigate('/login'); }}
-              className="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-700 transition" title={t('Sign Out')}>
+              className="text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/15 transition" title={t('Sign Out')}>
               <LogOut size={16} />
             </button>
           </div>
@@ -2765,7 +2765,7 @@ export default function SystemAdminDashboard() {
 
       {/* Main */}
       <main className={`flex-1 md:ml-64 flex flex-col ${mainTab === 'auditor_comments' ? 'h-screen' : 'min-h-screen'}`}>
-        <header className="h-16 shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
+        <header className="h-16 shrink-0 coop-header-bar border-b flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="text-lg font-bold text-slate-800">
               {activeBranch
@@ -2776,7 +2776,7 @@ export default function SystemAdminDashboard() {
                     ? (activeFederation?.name || user?.federationName || t('Federation Administration Panel'))
                     : `${activeTenant?.name || user?.organizationName || t('HMCS Bank')} - ${t('System Administration Panel')}`))}
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               {isPlatformAdmin
                 ? t('Managing All Organizations')
                 : (isFedAdmin && !activeTenant
@@ -2785,12 +2785,12 @@ export default function SystemAdminDashboard() {
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-1 shadow-sm">
-              <button onClick={() => setLanguage('en')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'en' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</button>
+            <div className="flex items-center bg-white/85 border border-[#EBDCE5] rounded-lg p-1 shadow-sm">
+              <button onClick={() => setLanguage('en')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'en' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</button>
               <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
-              <button onClick={() => setLanguage('si')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'si' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{t(`සිංහල`)}</button>
+              <button onClick={() => setLanguage('si')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'si' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{t(`සිංහල`)}</button>
               <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
-              <button onClick={() => setLanguage('ta')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'ta' ? 'text-blue-600 bg-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>தமிழ்</button>
+              <button onClick={() => setLanguage('ta')} className={`px-2.5 py-1 text-xs font-bold rounded-md transition ${language === 'ta' ? 'text-[#880E4F] bg-[#FCE7F3]/75 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>தமிழ்</button>
             </div>
             {user?.role !== 'AUDITOR' && !isPlatformAdmin && (!isFedAdmin || activeTenant) && (
               <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5">
@@ -2800,7 +2800,7 @@ export default function SystemAdminDashboard() {
             {user?.role === 'AUDITOR' && (
               <button
                 onClick={() => setShowCommentModal(true)}
-                className="text-sm bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white px-5 py-2 rounded-full font-black flex items-center gap-2 transition-all shadow-lg shadow-red-500/30 hover:shadow-red-500/50 hover:-translate-y-0.5 border-2 border-white/20"
+                className="text-sm coop-gradient-primary text-white px-5 py-2 rounded-full font-bold flex items-center gap-2 transition-all shadow-md hover:-translate-y-0.5 border border-white/20"
                 title={t('Add Audit Comment')}
               >
                 <MessageSquare size={16} className="animate-pulse" /> {t('විගණක අදහස් එක් කරන්න')}
@@ -2808,7 +2808,7 @@ export default function SystemAdminDashboard() {
             )}
             <button
               onClick={() => { AuthService.logout(); navigate('/login'); }}
-              className="p-2 text-slate-400 hover:text-red-600 rounded-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
+              className="p-2 text-slate-500 hover:text-[#880E4F] rounded-lg hover:bg-[#FDF2F8] transition-colors flex items-center justify-center gap-1.5"
               title={t('Sign Out')}
             >
               <LogOut size={18} />
@@ -2846,7 +2846,7 @@ export default function SystemAdminDashboard() {
                   (activeTab === 'staff' || activeTab === 'config') ? (
                     <BranchDetail branch={activeBranch} allUsers={allUsers} onRefresh={fetchUsers} onBack={() => handleClearBranch()} innerTab={activeTab === 'staff' ? 'users' : 'config'} navigate={navigate} />
                   ) : (
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex-1 flex flex-col">
+                    <div className="bg-white rounded-2xl shadow-sm border border-[#EBDCE5]/70 flex-1 flex flex-col">
                       <div className="flex-1 flex flex-col">
                         <BranchDashboard key={`${effectiveTenantId || '0'}-${activeBranch.branchId}`} overrideActiveTab={activeTab} hideSidebar={true} overrideRole="SENIOR_OFFICER" readOnly={true} />
                       </div>
@@ -2861,15 +2861,15 @@ export default function SystemAdminDashboard() {
         </div>
       {showAddBranch && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-100">
-            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-[#EBDCE5]">
+            <div className="px-6 py-5 border-b border-[#EBDCE5] flex items-center justify-between coop-header-bar">
               <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-[#FDF2F8] text-[#880E4F] flex items-center justify-center border border-[#EBDCE5]">
                   <Building size={16} />
                 </div>
                 {t('Add New Branch')}
               </h3>
-              <button onClick={() => setShowAddBranch(false)} className="text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-2 rounded-full transition-colors">
+              <button onClick={() => setShowAddBranch(false)} className="text-slate-400 hover:text-[#880E4F] hover:bg-[#FDF2F8] p-2 rounded-full transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -2877,12 +2877,12 @@ export default function SystemAdminDashboard() {
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1.5">{t('Branch Name')}</label>
                 <input type="text" value={addBranchForm.branchName} onChange={e => setAddBranchForm({ ...addBranchForm, branchName: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400" placeholder={t('e.g. Colombo Main Branch')} autoFocus />
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/20 focus:border-[#880E4F] transition-all placeholder:text-slate-400" placeholder={t('e.g. Colombo Main Branch')} autoFocus />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1.5">{t('Location')}</label>
                 <input type="text" value={addBranchForm.location} onChange={e => setAddBranchForm({ ...addBranchForm, location: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400" placeholder={t('e.g. Colombo 03')} />
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/20 focus:border-[#880E4F] transition-all placeholder:text-slate-400" placeholder={t('e.g. Colombo 03')} />
               </div>
             </div>
             <div className="px-6 py-5 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
@@ -2890,7 +2890,7 @@ export default function SystemAdminDashboard() {
                 {t('Cancel')}
               </button>
               <button onClick={handleCreateBranch} disabled={!addBranchForm.branchName || addingBranch}
-                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-sm font-bold rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
+                className="px-6 py-2.5 coop-gradient-primary disabled:opacity-50 text-white text-sm font-bold rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
                 {addingBranch ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Plus size={16} />}
                 {t('Create Branch')}
               </button>

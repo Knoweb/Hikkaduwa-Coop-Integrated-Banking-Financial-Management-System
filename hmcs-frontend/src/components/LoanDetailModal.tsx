@@ -441,10 +441,10 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
       <div className="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-700 to-purple-700 p-6 text-white flex items-start justify-between">
+        <div className="coop-gradient-primary p-6 text-white flex items-start justify-between">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <p className="text-indigo-200 text-xs font-bold uppercase tracking-widest">
+              <p className="text-white/80 text-xs font-bold uppercase tracking-widest">
                 Loan Application
               </p>
               {(loan as any).applicationNumber && (
@@ -455,13 +455,13 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
             </div>
             <h2 className="text-2xl font-black">{memberName}</h2>
             <div className="flex items-center gap-3 mt-2">
-              <span className="text-indigo-200 text-sm font-mono">
+              <span className="text-white/85 text-sm font-mono">
                 Rs. {Number(loan.requestedAmount).toLocaleString()}
               </span>
-              <span className="text-indigo-300">·</span>
-              <span className="text-indigo-200 text-sm">{loan.loanType?.name}</span>
-              <span className="text-indigo-300">·</span>
-              <span className="text-indigo-200 text-sm">{loan.termMonths} months</span>
+              <span className="text-white/60">·</span>
+              <span className="text-white/85 text-sm">{loan.loanType?.name}</span>
+              <span className="text-white/60">·</span>
+              <span className="text-white/85 text-sm">{loan.termMonths} months</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -534,7 +534,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
           {(['overview', 'schedule', 'payments', 'history'] as const).map(tabName => (
             <button key={tabName} onClick={() => setTab(tabName)}
               className={`px-6 py-3.5 text-sm font-bold capitalize transition border-b-2 ${
-                tab === tabName ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50' : 'border-transparent text-slate-500 hover:text-slate-700'
+                tab === tabName ? 'border-[#880E4F] text-[#880E4F] bg-[#FDF2F8]/60' : 'border-transparent text-slate-500 hover:text-slate-700'
               }`}>
               {tabName === 'overview' ? t('📋 දළ විශ්ලේෂණය (Overview)') : tabName === 'schedule' ? t('📅 ණය සැලසුම (Schedule)') : tabName === 'payments' ? t('💵 වාරික ගෙවීම් (Payments)') : t('📜 අනුමත ඉතිහාසය (History)')}
             </button>
@@ -551,15 +551,15 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
               <div className={`rounded-2xl p-4 flex items-center gap-4 ${
                 loan.status === 'REJECTED' ? 'bg-red-50 border border-red-200' :
                 loan.status === 'APPROVED' ? 'bg-emerald-50 border border-emerald-200' :
-                'bg-indigo-50 border border-indigo-200'
+                'bg-[#FDF2F8] border border-[#EBDCE5]'
               }`}>
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                   loan.status === 'REJECTED' ? 'bg-red-100' :
-                  loan.status === 'APPROVED' ? 'bg-emerald-100' : 'bg-indigo-100'
+                  loan.status === 'APPROVED' ? 'bg-emerald-100' : 'bg-white border border-[#EBDCE5]'
                 }`}>
                   {loan.status === 'REJECTED' ? <XCircle size={22} className="text-red-600" /> :
                    loan.status === 'APPROVED' ? <BadgeCheck size={22} className="text-emerald-600" /> :
-                   <Clock size={22} className="text-indigo-600" />}
+                   <Clock size={22} className="text-[#880E4F]" />}
                 </div>
                 <div>
                   <p className="font-bold text-slate-800 text-sm">
@@ -594,9 +594,9 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
 
               {/* Quick EMI calc */}
               {loan.termMonths && loan.interestRate && (
-                <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-5 border border-indigo-100">
-                  <h4 className="font-bold text-indigo-900 mb-3 flex items-center gap-2">
-                    <Calculator size={16} className="text-indigo-600" /> {t(`මූලික වාරික ඇස්තමේන්තුව (Quick EMI Estimate)`)}</h4>
+                <div className="coop-hero-banner rounded-2xl p-5 border">
+                  <h4 className="font-bold text-[#4A062B] mb-3 flex items-center gap-2">
+                    <Calculator size={16} className="text-[#880E4F]" /> {t(`මූලික වාරික ඇස්තමේන්තුව (Quick EMI Estimate)`)}</h4>
                   <div className="grid grid-cols-3 gap-3 text-center">
                     {(() => {
                       const p = Number(loan.requestedAmount);
@@ -610,22 +610,22 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
                         { label: t('= මාසික වාරිකය'), value: `${t('රු.')} ${(monthlyPrincipal + monthlyInterest).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, highlight: true },
                       ];
                     })().map(item => (
-                      <div key={item.label} className={`rounded-xl p-3 ${(item as any).highlight ? 'bg-indigo-600 text-white' : 'bg-white border border-indigo-100'}`}>
-                        <p className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${(item as any).highlight ? 'text-indigo-200' : 'text-slate-400'}`}>{item.label}</p>
+                      <div key={item.label} className={`rounded-xl p-3 ${(item as any).highlight ? 'coop-gradient-primary text-white shadow-sm' : 'bg-white border border-[#EBDCE5]'}`}>
+                        <p className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${(item as any).highlight ? 'text-white/80' : 'text-slate-400'}`}>{item.label}</p>
                         <p className={`font-black text-sm ${(item as any).highlight ? 'text-white' : 'text-slate-800'}`}>{item.value}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[10px] text-indigo-400 mt-3">{t(`සූත්‍රය: පොලිය = (මූලික මුදල × දින ගණන × අනුපාතය%) ÷ 36,500`)}</p>
+                  <p className="text-[10px] text-[#880E4F]/75 mt-3">{t(`සූත්‍රය: පොලිය = (මූලික මුදල × දින ගණන × අනුපාතය%) ÷ 36,500`)}</p>
                 </div>
               )}
 
               {/* Application Data (Sinhala + Sections) */}
               {loan.applicationData && Object.keys(loan.applicationData).length > 0 && (
-                <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                  <div className="px-6 py-4 bg-indigo-50 border-b border-indigo-100">
-                    <h4 className="font-bold text-indigo-900 text-base flex items-center gap-2">
-                      <FileText size={18} className="text-indigo-600" /> {t(`අයදුම්පත් දත්ත (Application Form Data)`)}</h4>
+                <div className="bg-white rounded-2xl border border-[#EBDCE5]/70 overflow-hidden shadow-sm">
+                  <div className="px-6 py-4 coop-header-bar border-b border-[#EBDCE5]">
+                    <h4 className="font-bold text-[#4A062B] text-base flex items-center gap-2">
+                      <FileText size={18} className="text-[#880E4F]" /> {t(`අයදුම්පත් දත්ත (Application Form Data)`)}</h4>
                   </div>
                   <div className="p-6 space-y-8">
                     {(() => {
@@ -732,45 +732,45 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
             <div>
               {loadingSchedule ? (
                 <div className="flex items-center justify-center py-16">
-                  <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-4 border-[#880E4F] border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : (
                 <>
-                  <div className="mb-4 bg-indigo-50 p-4 rounded-xl border border-indigo-100 space-y-3">
+                  <div className="mb-4 bg-[#FDF7FA] p-4 rounded-xl border border-[#EBDCE5] space-y-3">
                     <div className="flex items-start gap-3 text-sm text-slate-600">
-                      <Info size={16} className="text-indigo-600 shrink-0 mt-0.5" />
+                      <Info size={16} className="text-[#880E4F] shrink-0 mt-0.5" />
                       <span>{t('රු.')} {Number(loan.requestedAmount).toLocaleString()} {t('ක මුදලක් සඳහා මාස')} {loan.termMonths} {t('ක කාලයකට අදාළ වන')} {loan.interestRate}% {t('ක වාර්ෂික පොලී අනුපාතය යටතේ සකසන ලද ණය ආපසු ගෙවීමේ සැලසුම.')}</span>
                     </div>
-                    <div className="bg-white rounded-xl border border-indigo-100 p-4 space-y-2">
-                      <p className="text-xs font-bold text-indigo-900 uppercase tracking-wider mb-3">{t(`📐 ගණනය කිරීමේ ක්‍රමය (Calculation Method)`)}</p>
+                    <div className="bg-white rounded-xl border border-[#EBDCE5] p-4 space-y-2">
+                      <p className="text-xs font-bold text-[#880E4F] uppercase tracking-wider mb-3">{t(`📐 ගණනය කිරීමේ ක්‍රමය (Calculation Method)`)}</p>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                         <div className="bg-slate-50 rounded-lg p-3 border border-slate-100">
                           <p className="font-bold text-slate-600 mb-1">{t(`🔢 මාසික මූලික මුදල`)}</p>
                           <p className="text-slate-500 font-mono">{t(`= ණය මුදල ÷ මාස ගණන`)}</p>
-                          <p className="text-indigo-700 font-black mt-1">= {t('රු.')} {Number(loan.requestedAmount).toLocaleString()} ÷ {loan.termMonths}</p>
+                          <p className="text-[#880E4F] font-black mt-1">= {t('රු.')} {Number(loan.requestedAmount).toLocaleString()} ÷ {loan.termMonths}</p>
                           <p className="text-emerald-700 font-black">= {t('රු.')} {(Number(loan.requestedAmount) / (loan.termMonths || 1)).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
                         </div>
                         <div className="bg-slate-50 rounded-lg p-3 border border-slate-100">
                           <p className="font-bold text-slate-600 mb-1">{t(`📈 1 වැනි මාසයේ පොලිය`)}</p>
                           <p className="text-slate-500 font-mono">{t(`= ශේෂය × (අනු. ÷ 36500) × 30`)}</p>
-                          <p className="text-indigo-700 font-black mt-1">= {t('රු.')} {Number(loan.requestedAmount).toLocaleString()} × ({loan.interestRate}÷36500) × 30</p>
+                          <p className="text-[#880E4F] font-black mt-1">= {t('රු.')} {Number(loan.requestedAmount).toLocaleString()} × ({loan.interestRate}÷36500) × 30</p>
                           <p className="text-rose-600 font-black">= {t('රු.')} {(Number(loan.requestedAmount) * Number(loan.interestRate) * 30 / 36500).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
                         </div>
-                        <div className="bg-indigo-600 rounded-lg p-3 text-white">
-                          <p className="font-bold text-indigo-200 mb-1">{t(`💡 ගෙවීම් ක්‍රමය`)}</p>
-                          <p className="text-xs text-indigo-200">{t(`හීන වන ශේෂ (Declining Balance)`)}</p>
-                          <p className="text-xs text-indigo-200 mt-1">{t(`සෑම මාසයකම මූලික මුදල සමාන. ශේෂය අඩු වන විට පොලියද අඩු වේ.`)}</p>
-                          <p className="text-xs text-indigo-200 font-mono mt-1">P × r × 30 ÷ 36500</p>
+                        <div className="coop-gradient-primary rounded-lg p-3 text-white">
+                          <p className="font-bold text-white/90 mb-1">{t(`💡 ගෙවීම් ක්‍රමය`)}</p>
+                          <p className="text-xs text-white/80">{t(`හීන වන ශේෂ (Declining Balance)`)}</p>
+                          <p className="text-xs text-white/80 mt-1">{t(`සෑම මාසයකම මූලික මුදල සමාන. ශේෂය අඩු වන විට පොලියද අඩු වේ.`)}</p>
+                          <p className="text-xs text-white/90 font-mono mt-1">P × r × 30 ÷ 36500</p>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 overflow-hidden">
+                  <div className="rounded-2xl border border-[#EBDCE5] overflow-hidden">
                     <table className="w-full text-sm">
-                      <thead className="bg-indigo-50 border-b border-indigo-100">
+                      <thead className="bg-[#FDF7FA] border-b border-[#EBDCE5]">
                         <tr>
                           {['#', t('ගෙවිය යුතු දිනය'), t('දිනගණන'), t('මූලික මුදල'), t('පොලිය'), t('වාරිකය'), t('ඉතිරි ශේෂය')].map(h => (
-                            <th key={h} className="px-4 py-3 text-left text-xs font-bold text-indigo-900 uppercase tracking-wide">{h}</th>
+                            <th key={h} className="px-4 py-3 text-left text-xs font-bold text-[#880E4F] uppercase tracking-wide">{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -783,10 +783,10 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
                           <tr key={row.installmentNumber || row.installmentNo} className="hover:bg-slate-50 transition">
                             <td className="px-4 py-3 font-bold text-slate-500 text-center w-10">{row.installmentNumber || row.installmentNo}</td>
                             <td className="px-4 py-3 text-slate-600 font-mono text-xs">{row.dueDate}</td>
-                             <td className="px-4 py-3 text-center"><span className="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">{row.daysInPeriod || 30}{t('d')}</span></td>
+                             <td className="px-4 py-3 text-center"><span className="text-xs font-bold bg-[#FDF2F8] text-[#880E4F] px-2 py-0.5 rounded-full">{row.daysInPeriod || 30}{t('d')}</span></td>
                             <td className="px-4 py-3 font-semibold text-slate-800">{t('රු.')} {Number(principal).toLocaleString()}</td>
                             <td className="px-4 py-3 text-rose-600 font-semibold">{t('රු.')} {Number(interest).toLocaleString()}</td>
-                            <td className="px-4 py-3 font-black text-indigo-700">{t('රු.')} {Number(expectedAmount).toLocaleString()}</td>
+                            <td className="px-4 py-3 font-black text-[#880E4F]">{t('රු.')} {Number(expectedAmount).toLocaleString()}</td>
                             <td className="px-4 py-3 text-slate-500 font-mono">{t('රු.')} {Number(row.outstandingBalance || 0).toLocaleString()}</td>
                           </tr>
                         )})}
@@ -807,23 +807,23 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
           {/* ── Payments Tab ── */}
           {tab === 'payments' && (
             <div className="space-y-6">
-              <div className="flex justify-between items-center bg-indigo-50 p-4 rounded-2xl border border-indigo-100">
+              <div className="flex justify-between items-center bg-[#FDF7FA] p-4 rounded-2xl border border-[#EBDCE5]">
                 <div>
-                  <h3 className="text-sm font-bold text-indigo-900 mb-1">{t(`ණය වාරික ගෙවීම් (Installment Payments)`)}</h3>
-                  <p className="text-xs text-indigo-600">
+                  <h3 className="text-sm font-bold text-[#880E4F] mb-1">{t(`ණය වාරික ගෙවීම් (Installment Payments)`)}</h3>
+                  <p className="text-xs text-[#66093B]">
                     {t(`හීන වන ශේෂ ක්‍රමය යටතේ ගෙවීම් කර ඇති ආකාරය සහ ණය ශේෂය මෙහි දැක්වේ.`)}</p>
                 </div>
               </div>
 
               {/* Top Section Summary */}
               <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
-                <div className="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                <div className="bg-[#FDF7FA] p-4 rounded-xl border border-[#EBDCE5]">
                   <p className="text-xs font-bold text-slate-500 uppercase">{t(`ණය මුදල`)}</p>
-                  <p className="text-lg font-black text-indigo-900">රු. {Number(loan.requestedAmount).toLocaleString()}</p>
+                  <p className="text-lg font-black text-[#880E4F]">රු. {Number(loan.requestedAmount).toLocaleString()}</p>
                 </div>
-                <div className="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                <div className="bg-[#FDF7FA] p-4 rounded-xl border border-[#EBDCE5]">
                   <p className="text-xs font-bold text-slate-500 uppercase">{t(`වාර්ෂික පොලිය`)}</p>
-                  <p className="text-lg font-black text-indigo-900">{loan.interestRate}%</p>
+                  <p className="text-lg font-black text-[#880E4F]">{loan.interestRate}%</p>
                 </div>
               </div>
 
@@ -835,7 +835,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
                       setPaymentDate(new Date().toLocaleDateString('en-CA'));
                       setShowPaymentModal(true);
                     }}
-                    className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-bold hover:bg-indigo-700 shadow-sm transition flex items-center gap-2">
+                    className="px-6 py-2.5 coop-gradient-primary text-white rounded-xl text-sm font-bold hover:opacity-95 shadow-sm transition flex items-center gap-2">
                     {t(`වාරිකයක් ගෙවන්න`)}</button>
                 )}
               </div>
@@ -1060,7 +1060,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
               )}
               {canAdvance && currentIdx < STAGE_ORDER.length - 1 && (
                 <button onClick={handleAdvance} disabled={actionLoading}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition disabled:opacity-60 shadow-md shadow-indigo-300">
+                  className="flex items-center gap-2 px-5 py-2.5 coop-gradient-primary hover:opacity-95 text-white font-bold rounded-xl text-sm transition disabled:opacity-60 shadow-md shadow-[#880E4F]/25">
                   <ChevronRight size={16} />
                   {actionLoading ? 'Processing...' : `Advance → ${nextStage}`}
                 </button>
@@ -1068,19 +1068,19 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
             </div>
           </div>
         ) : (loan.status === 'APPROVED' || loan.currentStage === 'STAGE_3_APPROVED') ? (
-          <div className="p-5 border-t border-slate-100 bg-slate-50/80 flex justify-end">
+          <div className="p-5 border-t border-slate-100 bg-slate-50/80 flex justify-end gap-2">
             <button onClick={() => printLoanAgreement(loan, ad)}
-              className="px-5 py-2.5 rounded-xl border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              className="px-5 py-2.5 rounded-xl border border-[#EBDCE5] text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] font-bold text-sm shadow-sm transition flex items-center gap-2">
               <FileText size={16} /> {t(`🖨 ගිවිසුම මුද්‍රණය (Print Agreement)`)}</button>
             {((userRole === 'SENIOR_OFFICER' || userRole === 'BRANCH_MANAGER' || userRole === 'ORGANIZATION_ADMIN' || userRole === 'PLATFORM_ADMIN') && (loan.status === 'APPROVED' || loan.currentStage === 'STAGE_3_APPROVED')) && (
-              <button onClick={() => setShowDisburseModal(true)} className="px-5 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition flex items-center gap-2">
+              <button onClick={() => setShowDisburseModal(true)} className="px-5 py-2 text-sm font-bold text-white coop-gradient-primary hover:opacity-95 rounded-lg shadow-sm transition flex items-center gap-2">
                 {t(`💰 ණය මුදා හරින්න (Disburse)`)}</button>
             )}
             {(loan.currentStage === 'DISBURSED' || loan.status === 'ACTIVE' || loan.status === 'COMPLETED') && (
               <button onClick={() => {
                 const ad = typeof loan.applicationData === 'string' ? JSON.parse(loan.applicationData) : (loan.applicationData || {});
                 printDisbursementReceipt(loan, ad, user?.username || 'system');
-              }} className="px-5 py-2 text-sm font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg shadow-sm transition flex items-center gap-2 border border-blue-200">
+              }} className="px-5 py-2 text-sm font-bold text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] rounded-lg shadow-sm transition flex items-center gap-2 border border-[#EBDCE5]">
                 {t(`🖨 රිසිට් පත (Print Receipt)`)}</button>
             )}
           </div>
@@ -1091,7 +1091,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
       {showDisburseModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 flex justify-between items-center">
+            <div className="coop-gradient-primary px-6 py-4 flex justify-between items-center">
               <h4 className="font-bold text-white flex items-center gap-2 text-lg">
                 {t(`💰 ණය මුදා හරින්න`)}</h4>
               <button onClick={() => setShowDisburseModal(false)} className="text-white/70 hover:text-white transition">
@@ -1101,29 +1101,29 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
             
             <div className="p-6">
               <div className="mb-4">
-                <p className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">{t(`💳 ණය ගෙවීමේ ක්‍රමය (Disbursement Method)`)}</p>
-                <div className="flex rounded-xl overflow-hidden border border-blue-200">
+                <p className="text-xs font-bold text-[#880E4F] uppercase tracking-wider mb-2">{t(`💳 ණය ගෙවීමේ ක්‍රමය (Disbursement Method)`)}</p>
+                <div className="flex rounded-xl overflow-hidden border border-[#EBDCE5]">
                   <button
                     onClick={() => setDisbursePaymentMethod('CASH')}
-                    className={`flex-1 py-2 text-sm font-bold transition ${disbursePaymentMethod === 'CASH' ? 'bg-blue-700 text-white' : 'bg-white text-blue-600 hover:bg-blue-50'}`}>
+                    className={`flex-1 py-2 text-sm font-bold transition ${disbursePaymentMethod === 'CASH' ? 'coop-gradient-primary text-white' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}>
                     {t(`💵 අතින් මුදල් (Cash)`)}</button>
                   <button
                     onClick={() => setDisbursePaymentMethod('SAVINGS_TRANSFER')}
-                    className={`flex-1 py-2 text-sm font-bold transition ${disbursePaymentMethod === 'SAVINGS_TRANSFER' ? 'bg-blue-700 text-white' : 'bg-white text-blue-600 hover:bg-blue-50'}`}>
+                    className={`flex-1 py-2 text-sm font-bold transition ${disbursePaymentMethod === 'SAVINGS_TRANSFER' ? 'coop-gradient-primary text-white' : 'bg-white text-[#880E4F] hover:bg-[#FDF2F8]'}`}>
                     {t(`🏦 ඉතුරුම් ගිණුමට`)}</button>
                 </div>
               </div>
               
               {disbursePaymentMethod === 'SAVINGS_TRANSFER' && (
                 <div className="mb-4">
-                  <label className="block text-xs font-semibold text-blue-700 mb-1">{t(`බැර කළ යුතු ඉතුරුම් ගිණුම (Savings Account)`)}</label>
+                  <label className="block text-xs font-semibold text-[#880E4F] mb-1">{t(`බැර කළ යුතු ඉතුරුම් ගිණුම (Savings Account)`)}</label>
                   {fetchingAccounts ? (
                     <p className="text-xs text-slate-500 animate-pulse">Fetching accounts...</p>
                   ) : disburseMemberAccounts.length > 0 ? (
                     <select
                       value={disburseSelectedSavingsAcc}
                       onChange={e => setDisburseSelectedSavingsAcc(e.target.value)}
-                      className="w-full border border-blue-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      className="w-full border border-[#EBDCE5] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]"
                     >
                       {disburseMemberAccounts.map(acc => (
                         <option key={acc.accountNumber} value={acc.accountNumber}>
@@ -1138,20 +1138,20 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
               )}
               
               <div className="mb-2">
-                <label className="block text-xs font-semibold text-blue-700 mb-1">{t(`ණය ගිණුම් අංකය (Loan Account Number)`)}<span className="text-red-500">*</span></label>
+                <label className="block text-xs font-semibold text-[#880E4F] mb-1">{t(`ණය ගිණුම් අංකය (Loan Account Number)`)}<span className="text-red-500">*</span></label>
                 <input
                   type="text"
                   value={disburseLoanAccountNumber}
                   onChange={e => setDisburseLoanAccountNumber(e.target.value)}
                   placeholder="e.g. LN-12345"
-                  className="w-full border border-blue-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full border border-[#EBDCE5] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]"
                 />
               </div>
             </div>
 
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex gap-3 justify-end">
               <button onClick={() => setShowDisburseModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-500 hover:bg-slate-200 rounded-xl transition">{t(`අවලංගු කරන්න`)}</button>
-              <button onClick={handleDisburse} disabled={actionLoading || (disbursePaymentMethod === 'SAVINGS_TRANSFER' && disburseMemberAccounts.length === 0) || !disburseLoanAccountNumber.trim()} className="px-6 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-2">
+              <button onClick={handleDisburse} disabled={actionLoading || (disbursePaymentMethod === 'SAVINGS_TRANSFER' && disburseMemberAccounts.length === 0) || !disburseLoanAccountNumber.trim()} className="px-6 py-2.5 text-sm font-bold text-white coop-gradient-primary hover:opacity-95 rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-2">
                 {actionLoading ? 'Processing...' : 'මුදා හරින්න'}
               </button>
             </div>
@@ -1163,17 +1163,17 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
       {showPaymentModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4 flex justify-between items-center">
+            <div className="coop-gradient-primary px-6 py-4 flex justify-between items-center">
               <h4 className="font-bold text-white flex items-center gap-2 text-lg">
-                <BadgeCheck size={20} className="text-indigo-200" /> {t(`වාරිකයක් ගෙවන්න`)}</h4>
+                <BadgeCheck size={20} className="text-white/80" /> {t(`වාරිකයක් ගෙවන්න`)}</h4>
               <button onClick={() => setShowPaymentModal(false)} className="text-white/70 hover:text-white transition">
                 <X size={20} />
               </button>
             </div>
             
             <div className="p-6">
-              <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-5 flex flex-col gap-2">
-                <div className="flex justify-between items-center text-xs font-bold text-indigo-700 bg-white/50 px-3 py-2 rounded-lg border border-indigo-100/60 flex-col gap-1.5 items-stretch">
+              <div className="bg-[#FDF7FA] border border-[#EBDCE5] rounded-xl p-4 mb-5 flex flex-col gap-2">
+                <div className="flex justify-between items-center text-xs font-bold text-[#880E4F] bg-white/80 px-3 py-2 rounded-lg border border-[#EBDCE5] flex-col gap-1.5 items-stretch">
                   <div className="flex justify-between">
                     <span>📅 ආරම්භක දිනය ({repayments.length > 0 ? 'අන්තිම ගෙවීම' : 'මුදාහළ දිනය'}):</span>
                     <span className="font-mono font-black">{modalLastDate.toLocaleDateString()}</span>
@@ -1268,17 +1268,17 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[95vh] flex flex-col overflow-hidden">
             
             {/* Modal Header */}
-            <div className="bg-slate-900 p-5 text-white flex items-center justify-between">
+            <div className="coop-gradient-primary p-5 text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-black flex items-center gap-2">
-                  <Printer size={18} className="text-amber-400" />
+                  <Printer size={18} className="text-white/90" />
                   ණය හිඟ මුදල් දැනුම්දීමේ ලිපිය (Loan Overdue Notice)
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-white/80 mt-0.5">
                   සති 2න් 2ට අනුරූප අදියර ලිපිය තෝරාගෙන මුද්‍රණය කරන්න (Automatic Bi-weekly Notice Generator)
                 </p>
               </div>
-              <button onClick={() => setShowNoticeModal(false)} className="text-slate-400 hover:text-white p-2 hover:bg-slate-800 rounded-xl transition">
+              <button onClick={() => setShowNoticeModal(false)} className="text-white/80 hover:text-white p-2 hover:bg-white/15 rounded-xl transition">
                 <X size={20} />
               </button>
             </div>
@@ -1298,7 +1298,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
                     onClick={() => setNoticeType(n.id as any)}
                     className={`px-3 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
                       noticeType === n.id
-                        ? (n.id === 5 ? 'bg-red-600 text-white shadow-md' : 'bg-indigo-600 text-white shadow-md')
+                        ? (n.id === 5 ? 'bg-red-600 text-white shadow-md' : 'coop-gradient-primary text-white shadow-md')
                         : 'text-slate-600 hover:bg-slate-100'
                     }`}
                   >

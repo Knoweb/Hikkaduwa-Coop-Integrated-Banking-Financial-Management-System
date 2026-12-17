@@ -203,7 +203,7 @@ export default function AuditLogsView() {
                       {log.managerId || 'SYSTEM'}
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <button onClick={() => setSelectedLog(log)} className="text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition-colors">
+                      <button onClick={() => setSelectedLog(log)} className="text-[#880E4F] hover:text-[#66093B] bg-[#FDF2F8] hover:bg-[#FCE7F3] p-2 rounded-lg transition-colors">
                         <Eye size={18} />
                       </button>
                     </td>
@@ -219,9 +219,9 @@ export default function AuditLogsView() {
       {selectedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 flex items-center justify-between">
+            <div className="coop-gradient-primary px-6 py-4 flex items-center justify-between">
               <h3 className="text-white font-bold text-lg">ගනුදෙනු සංශෝධන විස්තර (Transaction Correction Details)</h3>
-              <button onClick={() => setSelectedLog(null)} className="text-blue-100 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-1.5 rounded-full">
+              <button onClick={() => setSelectedLog(null)} className="text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-1.5 rounded-full">
                 <X size={20} />
               </button>
             </div>

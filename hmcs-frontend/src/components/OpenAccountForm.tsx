@@ -291,19 +291,19 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
     <div className="w-full mx-auto bg-white overflow-hidden border-0 mt-0 font-sans rounded-2xl flex flex-col min-h-[85vh] max-h-[90vh]">
       
       {/* Header */}
-      <div className="bg-[#025a4e] text-white p-5 border-b-4 border-amber-500 shrink-0">
+      <div className="coop-gradient-primary text-white p-5 border-b-4 border-[#66093B] shrink-0">
         <div className="flex justify-between items-start">
           <div>
-            <p className="text-xs text-emerald-200/80 mb-1 font-semibold">{t('විවිධ සේවා සමුපකාර සමිතිය')}</p>
+            <p className="text-xs text-white/80 mb-1 font-semibold">{t('විවිධ සේවා සමුපකාර සමිතිය')}</p>
             <h2 className="text-xl font-bold tracking-wide flex items-center gap-4">
-              {t('මුදල් ඉතිරිකිරීමේ තැන්පත් ගිණුම් පෝරමය')}<span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-md ${isSocietyMember ? 'bg-emerald-500 text-white border border-emerald-400' : 'bg-amber-500 text-[#01443b] border border-amber-400'}`}>
+              {t('මුදල් ඉතිරිකිරීමේ තැන්පත් ගිණුම් පෝරමය')}<span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-md ${isSocietyMember ? 'bg-emerald-500 text-white border border-emerald-400' : 'bg-white/20 text-white border border-white/30'}`}>
                 {isSocietyMember ? t('සමාජික ගිණුමක්') : t('සමාජික නොවන ගිණුමක්')}
               </span>
             </h2>
           </div>
           <div className="flex items-start gap-4">
-            <div className="text-right bg-[#01443b] p-2 rounded-lg border border-emerald-700 text-xs shadow-inner">
-              <div className="font-mono font-bold text-amber-400 text-[13px]">ආ. ප. 1108</div>
+            <div className="text-right bg-black/20 p-2 rounded-lg border border-white/20 text-xs shadow-inner">
+              <div className="font-mono font-bold text-white text-[13px]">ආ. ප. 1108</div>
               <div>{t('දිනය:')} {formData.date}</div>
             </div>
             {onClose && (
@@ -316,27 +316,27 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
       </div>
 
       {/* Stepper Progress */}
-      <div className="px-6 py-4 bg-gray-50 border-b border-gray-100 flex justify-between items-center text-xs font-semibold text-gray-500 uppercase tracking-wider shrink-0 shadow-sm z-10 relative">
-        <div className={`flex items-center whitespace-nowrap ${step >= 1 ? 'text-[#025a4e]' : ''}`}>
-          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 1 ? 'border-[#025a4e] bg-[#025a4e] text-white shadow-md' : 'border-gray-300'}`}>1</span>
+      <div className="px-6 py-4 bg-[#FDF7FA] border-b border-[#EBDCE5] flex justify-between items-center text-xs font-semibold text-gray-500 uppercase tracking-wider shrink-0 shadow-sm z-10 relative">
+        <div className={`flex items-center whitespace-nowrap ${step >= 1 ? 'text-[#880E4F]' : ''}`}>
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 1 ? 'border-[#880E4F] bg-[#880E4F] text-white shadow-md' : 'border-gray-300'}`}>1</span>
           {t('ආයතනික')}</div>
         <div className="flex-1 h-0.5 bg-gray-200 mx-2 hidden sm:block">
-          <div className="h-full bg-[#025a4e] transition-all duration-500" style={{ width: step > 1 ? '100%' : '0%' }}></div>
+          <div className="h-full bg-[#880E4F] transition-all duration-500" style={{ width: step > 1 ? '100%' : '0%' }}></div>
         </div>
-        <div className={`flex items-center whitespace-nowrap ${step >= 2 ? 'text-[#025a4e]' : ''}`}>
-          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 2 ? 'border-[#025a4e] bg-[#025a4e] text-white shadow-md' : 'border-gray-300'}`}>2</span>
+        <div className={`flex items-center whitespace-nowrap ${step >= 2 ? 'text-[#880E4F]' : ''}`}>
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 2 ? 'border-[#880E4F] bg-[#880E4F] text-white shadow-md' : 'border-gray-300'}`}>2</span>
           {t('අයදුම්කරු')}</div>
         <div className="flex-1 h-0.5 bg-gray-200 mx-2 hidden sm:block">
-          <div className="h-full bg-[#025a4e] transition-all duration-500" style={{ width: step > 2 ? '100%' : '0%' }}></div>
+          <div className="h-full bg-[#880E4F] transition-all duration-500" style={{ width: step > 2 ? '100%' : '0%' }}></div>
         </div>
-        <div className={`flex items-center whitespace-nowrap ${step >= 3 ? 'text-[#025a4e]' : ''}`}>
-          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 3 ? 'border-[#025a4e] bg-[#025a4e] text-white shadow-md' : 'border-gray-300'}`}>3</span>
+        <div className={`flex items-center whitespace-nowrap ${step >= 3 ? 'text-[#880E4F]' : ''}`}>
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 3 ? 'border-[#880E4F] bg-[#880E4F] text-white shadow-md' : 'border-gray-300'}`}>3</span>
           {t('සාක්ෂි')}</div>
         <div className="flex-1 h-0.5 bg-gray-200 mx-2 hidden sm:block">
-          <div className="h-full bg-[#025a4e] transition-all duration-500" style={{ width: step > 3 ? '100%' : '0%' }}></div>
+          <div className="h-full bg-[#880E4F] transition-all duration-500" style={{ width: step > 3 ? '100%' : '0%' }}></div>
         </div>
-        <div className={`flex items-center whitespace-nowrap ${step >= 4 ? 'text-[#025a4e]' : ''}`}>
-          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 4 ? 'border-[#025a4e] bg-[#025a4e] text-white shadow-md' : 'border-gray-300'}`}>4</span>
+        <div className={`flex items-center whitespace-nowrap ${step >= 4 ? 'text-[#880E4F]' : ''}`}>
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center border-2 mr-2 ${step >= 4 ? 'border-[#880E4F] bg-[#880E4F] text-white shadow-md' : 'border-gray-300'}`}>4</span>
           {t('තැන්පතු')}</div>
       </div>
 
@@ -353,11 +353,11 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                 <label className="block text-sm font-medium text-gray-700 mb-2">{t('අයදුම්කරුගේ වර්ගය (Client Type)')}</label>
                 <div className="flex gap-4">
                   <label className="flex items-center bg-gray-50 border p-3 rounded-lg w-full cursor-pointer hover:bg-gray-100">
-                    <input type="radio" name="clientType" value="adult" checked={clientType === 'adult'} onChange={handleInputChange} className="text-[#025a4e] focus:ring-[#025a4e]" />
+                    <input type="radio" name="clientType" value="adult" checked={clientType === 'adult'} onChange={handleInputChange} className="text-[#880E4F] focus:ring-[#880E4F]" />
                     <span className="ml-2 text-sm text-gray-700 font-medium">{t('වැඩිහිටි (Adult)')}</span>
                   </label>
                   <label className="flex items-center bg-gray-50 border p-3 rounded-lg w-full cursor-pointer hover:bg-gray-100">
-                    <input type="radio" name="clientType" value="child" checked={clientType === 'child'} onChange={handleInputChange} className="text-[#025a4e] focus:ring-[#025a4e]" />
+                    <input type="radio" name="clientType" value="child" checked={clientType === 'child'} onChange={handleInputChange} className="text-[#880E4F] focus:ring-[#880E4F]" />
                     <span className="ml-2 text-sm text-gray-700 font-medium">{t('ළමා (Child)')}</span>
                   </label>
                 </div>
@@ -365,7 +365,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">{t('ගිණුම් ස්වභාවය (Account Mode)')}</label>
-                <select name="accountMode" value={formData.accountMode} onChange={(e) => { handleInputChange(e); setAccountMode(e.target.value); }} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" disabled={clientType === 'child'}>
+                <select name="accountMode" value={formData.accountMode} onChange={(e) => { handleInputChange(e); setAccountMode(e.target.value); }} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" disabled={clientType === 'child'}>
                   <option value="single">{t('තනි ගිණුමක් (Single Account)')}</option>
                   <option value="joint">{t('හවුල් ගිණුමක් (Joint Account)')}</option>
                 </select>
@@ -374,7 +374,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">{t('ගිණුම් අංකය (Account Number)')}</label>
-                <input type="text" name="accountNumber" value={formData.accountNumber} onChange={handleInputChange} placeholder={t('උදා: ACC-123456')} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                <input type="text" name="accountNumber" value={formData.accountNumber} onChange={handleInputChange} placeholder={t('උදා: ACC-123456')} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
               </div>
 
               <div>
@@ -388,7 +388,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                   showMonthDropdown
                   showYearDropdown
                   dropdownMode="select"
-                  className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" 
+                  className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" 
                   required 
                 />
                 {formData.openedDate !== formData.date && (
@@ -411,8 +411,8 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
           <div className="space-y-6">
             
             {/* Search Applicant Top Bar */}
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100 shadow-sm relative">
-              <h3 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
+            <div className="bg-[#FDF7FA] p-5 rounded-xl border border-[#EBDCE5] shadow-sm relative">
+              <h3 className="text-sm font-bold text-[#880E4F] mb-3 flex items-center gap-2">
                 <Search size={16} /> 
                 {isSocietyMember ? t('සාමාජිකයෙකු සොයන්න (Search Member)') : t('පුද්ගලයෙකු සොයන්න (Search Non-Member)')}
               </h3>
@@ -424,19 +424,19 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch(e)}
                   placeholder={clientType === 'child' ? t('උප්පැන්න සහතික අංකය / නම / සාමාජික අංකය...') : t('ජා.හැ.අ (NIC) / නම / සාමාජික අංකය...')} 
 
-                  className="flex-1 border border-blue-200 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white"
+                  className="flex-1 border border-[#EBDCE5] rounded-lg p-2.5 text-sm focus:ring-[#880E4F] focus:border-[#880E4F] bg-white"
                 />
                 <button 
                   type="button" 
                   onClick={handleSearch}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"
+                  className="coop-gradient-primary hover:opacity-95 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"
                 >
                   {isSearching ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />} {t('සොයන්න')}</button>
               </div>
 
               {/* Search Results Dropdown */}
               {searchResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-blue-100 z-50 max-h-60 overflow-y-auto overflow-hidden">
+                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-[#EBDCE5] z-50 max-h-60 overflow-y-auto overflow-hidden">
                   <div className="p-2 bg-slate-50 border-b border-gray-100 text-xs font-semibold text-gray-500 flex justify-between">
                     <span>{t('ප්‍රතිඵල')} {searchResults.filter(m => (clientType === 'child' ? m.ageCategory === 'CHILD' : m.ageCategory !== 'CHILD')).length} {t('ක් හමුවිය')}</span>
                     <button type="button" onClick={() => setSearchResults([])} className="text-red-500 hover:underline">{t('වසන්න')}</button>
@@ -446,7 +446,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                       key={result.memberId}
                       type="button"
                       onClick={() => selectApplicant(result, 1)}
-                      className="w-full text-left p-3 hover:bg-blue-50 border-b border-gray-50 last:border-0 transition-colors"
+                      className="w-full text-left p-3 hover:bg-[#FDF2F8] border-b border-gray-50 last:border-0 transition-colors"
                     >
                       <div className="font-semibold text-sm text-gray-800">{result.fullName || result.fullNameSinhala}</div>
                       <div className="flex items-center gap-3 text-xs text-gray-500 mt-1">
@@ -467,37 +467,37 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
 
             {/* 1 වන අයදුම්කරු */}
             <div className="border border-gray-200 p-4 rounded-xl space-y-4">
-              <h3 className="text-sm font-bold text-[#025a4e] border-b pb-1 uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-[#880E4F] border-b pb-1 uppercase tracking-wider">
                 {clientType === 'adult' ? t('1. පළමුවන අයදුම්කරුගේ විස්තර') : t('1. දරුවාගේ (Minor) මූලික විස්තර')}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{t('නම සම්පූර්ණයෙන් (Full Name)')}</label>
-                  <input type="text" name="fullName1" value={formData.fullName1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                  <input type="text" name="fullName1" value={formData.fullName1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                 </div>
                 {clientType === 'child' && (
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('උපන් දිනය (DOB)')}</label>
-                    <input type="date" name="dob1" value={formData.dob1} max={new Date().toLocaleDateString('en-CA')} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="date" name="dob1" value={formData.dob1} max={new Date().toLocaleDateString('en-CA')} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                 )}
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">{t('වයස (Age)')}</label>
-                  <input type="number" name="age1" value={formData.age1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                  <input type="number" name="age1" value={formData.age1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">
                     {clientType === 'adult' ? t('පුරවැසි හැඳුනුම්පත් අංකය (NIC No)') : t('උප්පැන්න සහතිකයේ ලියාපදිංචි අංකය')}
                   </label>
-                  <input type="text" name="idNumber1" value={formData.idNumber1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                  <input type="text" name="idNumber1" value={formData.idNumber1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">{t('රක්ෂාව (Occupation)')}</label>
-                  <input type="text" name="occupation1" value={formData.occupation1} onChange={handleInputChange} placeholder={clientType === 'child' ? 'Student' : ''} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                  <input type="text" name="occupation1" value={formData.occupation1} onChange={handleInputChange} placeholder={clientType === 'child' ? 'Student' : ''} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{t('ලිපිනය (Address)')}</label>
-                  <input type="text" name="address1" value={formData.address1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                  <input type="text" name="address1" value={formData.address1} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                 </div>
               </div>
             </div>
@@ -511,22 +511,22 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('නම සම්පූර්ණයෙන්')}</label>
-                    <input type="text" name="fullName2" value={formData.fullName2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="text" name="fullName2" value={formData.fullName2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('පුරවැසි හැඳුනුම්පත් අංකය (NIC)')}</label>
-                    <input type="text" name="idNumber2" value={formData.idNumber2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="text" name="idNumber2" value={formData.idNumber2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('රක්ෂාව සහ වයස')}</label>
                     <div className="flex gap-2">
-                      <input type="text" name="occupation2" placeholder={t('රක්ෂාව')} value={formData.occupation2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
-                      <input type="number" name="age2" placeholder={t('වයස')} value={formData.age2} onChange={handleInputChange} className="w-24 border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                      <input type="text" name="occupation2" placeholder={t('රක්ෂාව')} value={formData.occupation2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
+                      <input type="number" name="age2" placeholder={t('වයස')} value={formData.age2} onChange={handleInputChange} className="w-24 border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                     </div>
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('ලිපිනය')}</label>
-                    <input type="text" name="address2" value={formData.address2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="text" name="address2" value={formData.address2} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                 </div>
               </div>
@@ -539,22 +539,22 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('නම සම්පූර්ණයෙන්')}</label>
-                    <input type="text" name="fullName3" value={formData.fullName3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" />
+                    <input type="text" name="fullName3" value={formData.fullName3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('පුරවැසි හැඳුනුම්පත් අංකය (NIC)')}</label>
-                    <input type="text" name="idNumber3" value={formData.idNumber3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" />
+                    <input type="text" name="idNumber3" value={formData.idNumber3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('රක්ෂාව සහ වයස')}</label>
                     <div className="flex gap-2">
-                      <input type="text" name="occupation3" placeholder={t('රක්ෂාව')} value={formData.occupation3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" />
-                      <input type="number" name="age3" placeholder={t('වයස')} value={formData.age3} onChange={handleInputChange} className="w-24 border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" />
+                      <input type="text" name="occupation3" placeholder={t('රක්ෂාව')} value={formData.occupation3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" />
+                      <input type="number" name="age3" placeholder={t('වයස')} value={formData.age3} onChange={handleInputChange} className="w-24 border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" />
                     </div>
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-gray-600 mb-1">{t('ලිපිනය')}</label>
-                    <input type="text" name="address3" value={formData.address3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#025a4e] focus:border-[#025a4e]" />
+                    <input type="text" name="address3" value={formData.address3} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-[#880E4F] focus:border-[#880E4F]" />
                   </div>
                 </div>
               </div>
@@ -570,7 +570,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
               <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">{t('මුදල් ආපසු ලබාගැනීමේ රීති (Mode of Operation)')}</h3>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">{t('මුදල් ආපසු ලබාගන්නේ කවුරුන් විසින්ද?')}</label>
-                <select name="modeOfOperation" value={formData.modeOfOperation} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]">
+                <select name="modeOfOperation" value={formData.modeOfOperation} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]">
                   {accountMode === 'single' ? (
                     <option value="self">{t('තනිවම (ගිණුම්හිමියා / භාරකරු විසින් පමණි)')}</option>
                   ) : (
@@ -594,11 +594,11 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                 <div className="space-y-3">
                   <div>
                     <label className="block text-[11px] font-medium text-gray-600 mb-1">{t('සාක්ෂිකරුගේ නම')}</label>
-                    <input type="text" name="witnessName" value={formData.witnessName || ''} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="text" name="witnessName" value={formData.witnessName || ''} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                   <div>
                     <label className="block text-[11px] font-medium text-gray-600 mb-1">{t('ලිපිනය (හෝ සාමාජික අංකය)')}</label>
-                    <input type="text" name="witnessAddress" value={formData.witnessAddress || ''} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="text" name="witnessAddress" value={formData.witnessAddress || ''} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                 </div>
                 <p className="text-[10px] text-gray-400 italic leading-tight">
@@ -630,7 +630,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                       <div className="flex flex-wrap justify-center gap-2 mt-1">
                         <button type="button" className="px-3 py-1.5 bg-gray-200 text-gray-700 text-[10px] font-bold rounded hover:bg-gray-300 transition-colors">
                           {t('ස්කෑන් (Scan)')}</button>
-                        <label className="cursor-pointer px-3 py-1.5 bg-[#025a4e]/10 text-[#025a4e] text-[10px] font-bold rounded border border-[#025a4e]/20 hover:bg-[#025a4e]/20 transition-colors inline-block text-center">
+                        <label className="cursor-pointer px-3 py-1.5 bg-[#FDF2F8] text-[#880E4F] text-[10px] font-bold rounded border border-[#EBDCE5] hover:bg-[#FCE7F3] transition-colors inline-block text-center">
                           {t('පින්තූරයක් (Upload)')}<input type="file" accept="image/jpeg,image/png" onChange={handleSignatureUpload} className="hidden" />
                         </label>
                       </div>
@@ -664,7 +664,7 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <span className="text-gray-600 font-bold sm:text-sm">රු.</span>
                     </div>
-                    <input type="number" name="initialDeposit" value={formData.initialDeposit} onChange={handleInputChange} placeholder="0.00" className="w-full border border-gray-300 rounded-lg pl-9 p-2 text-sm font-bold text-gray-900 focus:ring-[#025a4e] focus:border-[#025a4e]" required />
+                    <input type="number" name="initialDeposit" value={formData.initialDeposit} onChange={handleInputChange} placeholder="0.00" className="w-full border border-gray-300 rounded-lg pl-9 p-2 text-sm font-bold text-gray-900 focus:ring-[#880E4F] focus:border-[#880E4F]" required />
                   </div>
                   {formData.openedDate !== formData.date && (
                     <p className="text-[10px] text-amber-700 mt-1 italic">
@@ -675,9 +675,9 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
             </div>
 
             {/* ඉතුරුම් ගිණුම් වර්ගය */}
-            <div className="border border-gray-200 p-4 rounded-xl space-y-2 bg-emerald-50/30">
+            <div className="border border-[#EBDCE5] p-4 rounded-xl space-y-2 bg-[#FDF7FA]">
               <label className="block text-sm font-medium text-gray-700 mb-2">{t('ඉතුරුම් ගිණුම් වර්ගය (Savings Account Type)')}</label>
-              <select name="accountType" value={formData.accountType} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#025a4e] focus:border-[#025a4e]">
+              <select name="accountType" value={formData.accountType} onChange={handleInputChange} className="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-sm focus:ring-[#880E4F] focus:border-[#880E4F]">
                 {clientType === 'adult' ? (
                   <>
                     <option value="NORMAL">{t('සාමාන්‍ය ඉතුරුම් (Normal Savings)')}</option>
@@ -702,10 +702,10 @@ const OpenAccountForm = ({ isSocietyMember = true, onClose }: { isSocietyMember?
             {t('පසුපසට (Back)')}</button>
 
           {step < 4 ? (
-            <button type="button" onClick={nextStep} className="px-5 py-2 text-xs font-semibold rounded-lg text-white bg-[#025a4e] hover:bg-[#01443b] transition">
+            <button type="button" onClick={nextStep} className="px-5 py-2 text-xs font-semibold rounded-lg text-white coop-gradient-primary hover:opacity-95 transition">
               {t('ඉදිරියට (Next)')}</button>
           ) : (
-            <button type="submit" disabled={isSubmitting} className="px-6 py-2 text-xs font-bold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition disabled:bg-emerald-400">
+            <button type="submit" disabled={isSubmitting} className="px-6 py-2 text-xs font-bold rounded-lg text-white coop-gradient-primary hover:opacity-95 shadow-md transition disabled:opacity-50">
               {isSubmitting ? t('ගිණුම සකසමින් පවතී...') : t('ගිණුම විවෘත කරන්න (Open Account)')}
             </button>
           )}
