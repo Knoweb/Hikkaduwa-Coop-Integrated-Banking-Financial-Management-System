@@ -521,6 +521,7 @@ function TenantsTab() {
   const [fedError, setFedError] = useState('');
   const [savingFed, setSavingFed] = useState(false);
   const [form, setForm] = useState({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: '' });
+  const [showOrgAdminPassword, setShowOrgAdminPassword] = useState(false);
   const [error, setError] = useState('');
 
   const fetchFederations = async () => {
@@ -891,11 +892,56 @@ function TenantsTab() {
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ පරිශීලක නාමය (Username)`)}</label>
-                    <input type="text" value={form.adminUsername} onChange={e => setForm({...form, adminUsername: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: admin_polo`)} required />
+                    <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({...form, adminUsername: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: admin_polo`)} required />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ මුරපදය (Password)`)}</label>
-                    <input type="password" value={form.adminPassword} onChange={e => setForm({...form, adminPassword: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder="••••••••" required pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}" title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)" />
+                    <div className="relative">
+                      <input
+                        type={showOrgAdminPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        value={form.adminPassword}
+                        onChange={e => setForm({...form, adminPassword: e.target.value})}
+                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:ring-indigo-500"
+                        placeholder="••••••••"
+                        required
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}"
+                        title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowOrgAdminPassword(v => !v)}
+                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                        tabIndex={-1}
+                      >
+                        {showOrgAdminPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="col-span-2 -mt-2">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      {[
+                        { ok: form.adminPassword.length >= 8, label: '8+ chars' },
+                        { ok: /[A-Z]/.test(form.adminPassword), label: 'A-Z' },
+                        { ok: /[a-z]/.test(form.adminPassword), label: 'a-z' },
+                        { ok: /\d/.test(form.adminPassword), label: '0-9' },
+                        { ok: /[@$#&*]/.test(form.adminPassword), label: '@$#&*' },
+                        { ok: /^[A-Za-z\d@$#&*]*$/.test(form.adminPassword), label: 'No other symbols' },
+                      ].map(rule => (
+                        <span
+                          key={rule.label}
+                          className={`px-2 py-0.5 rounded-md font-semibold ${
+                            !form.adminPassword
+                              ? 'bg-slate-100 text-slate-500'
+                              : rule.ok
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : 'bg-red-50 text-red-600 border border-red-200'
+                          }`}
+                        >
+                          {form.adminPassword ? (rule.ok ? '✓ ' : '✗ ') : ''}{rule.label}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
