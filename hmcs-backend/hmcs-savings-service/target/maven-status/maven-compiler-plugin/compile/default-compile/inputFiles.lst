@@ -6,6 +6,8 @@ C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\controller\FixedDepositTypeController.java
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\controller\SavingsAccountTypeController.java
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\controller\SavingsController.java
+C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\dto\AccountSummaryDto.java
+C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\dto\FixedDepositSummaryDto.java
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\entity\Account.java
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\entity\DailyBalance.java
 C:\Users\USER\OneDrive - itum.mrt.ac.lk\Desktop\Hikkaduwa bank\hmcs-backend\hmcs-savings-service\src\main\java\com\hmcs\savings\entity\FixedDeposit.java

@@ -4,7 +4,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import Swal from 'sweetalert2';
 import {
   LogOut, LayoutDashboard, Building, Plus, Edit, Trash2,
-  CheckCircle, Server, Database, Clock, Shield, Key, Users, UserMinus,
+  CheckCircle, Server, Database, Clock, Shield, Key, Users, UserCheck, UserMinus,
   Settings, ChevronRight, ChevronDown, ChevronUp, Save, ArrowLeft, X, Eye, EyeOff, Percent, PiggyBank,
   Lock, Briefcase, Scale, AlertTriangle, FileText, Banknote, ClipboardList, MapPin, MessageSquare, Search, MoreVertical, ExternalLink, Activity, Smartphone, Mail, Layers
 } from 'lucide-react';
@@ -1681,17 +1681,29 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
 }) {
   const { t } = useLanguage();
   const [schedulerStatus, setSchedulerStatus] = useState<Record<string, AccountService.SchedulerLog> | null>(null);
+  const [memberCount, setMemberCount] = useState<number | null>(null);
   const { systemStatus, statusLoading } = useLiveSystemStatus();
   const resolvedTenantId = effectiveTenantId ?? user?.tenantId;
+  const branchStaffCount = allUsers.filter(
+    u => u.role !== 'ORGANIZATION_ADMIN' && u.role !== 'AUDITOR' && u.role !== 'FED_ADMIN' && u.role !== 'PLATFORM_ADMIN'
+  ).length;
 
   useEffect(() => {
+    let active = true;
     if (resolvedTenantId && resolvedTenantId !== 0) {
+      setMemberCount(null);
       AccountService.getSchedulerStatus()
         .then(res => {
-          if (res.data) setSchedulerStatus(res.data);
+          if (active && res.data) setSchedulerStatus(res.data);
         })
         .catch(err => console.error("Failed to fetch scheduler status", err));
+      AccountService.getMemberCount(resolvedTenantId)
+        .then(total => {
+          if (active) setMemberCount(total);
+        })
+        .catch(err => console.error("Failed to fetch member count", err));
     }
+    return () => { active = false; };
   }, [resolvedTenantId]);
 
   const formatDateTime = (dateStr: string) => {
@@ -1703,9 +1715,12 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
 
   return (
     <div className="space-y-8">
-      <div className={`grid grid-cols-2 ${resolvedTenantId && resolvedTenantId !== 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-4'} gap-4`}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Users,    label: t('Total System Users'), value: allUsers.length.toString(),      sub: t('Across all branches'), color: 'text-blue-600',    bg: 'bg-blue-50' },
+          { icon: Users,    label: t('Branch Staff'),       value: branchStaffCount.toString(), sub: t('Across all branches'), color: 'text-blue-600', bg: 'bg-blue-50' },
+          ...(resolvedTenantId && resolvedTenantId !== 0 ? [{
+            icon: UserCheck, label: t('Total Members'), value: memberCount !== null ? memberCount.toString() : '...', sub: t('Registered customers'), color: 'text-indigo-600', bg: 'bg-indigo-50'
+          }] : []),
           { icon: Building, label: t('Active Branches'),    value: `${branches.filter(b => b.status === 'ACTIVE').length} / ${branches.length}`,   sub: t('All online'),           color: 'text-green-600',   bg: 'bg-green-50' },
           buildUptimeCard(systemStatus, statusLoading, t),
           buildBackupCard(systemStatus, statusLoading, t),

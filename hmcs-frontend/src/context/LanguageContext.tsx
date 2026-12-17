@@ -247,6 +247,7 @@ const translations: Translations = {
   'Security and login activity logs for this federation and its societies.': { en: 'Security and login activity logs for this federation and its societies.', si: 'මෙම සම්මේලනය සහ එහි සමිති සඳහා ආරක්ෂක සහ පිවිසුම් වාර්තා.' },
   'Deactivate': { en: 'Deactivate', si: 'අක්‍රිය කරන්න' },
   'Activate': { en: 'Activate', si: 'සක්‍රිය කරන්න' },
+  'Registered customers': { en: 'Registered customers', si: 'ලියාපදිංචි ගනුදෙනුකරුවන්' },
   'HMCS Bank': { en: 'HMCS Bank', si: 'HMCS බැංකුව' },
   'System Administration': { en: 'System Administration', si: 'පද්ධති පරිපාලනය' },
   'Live Branch Network — Click to Manage': { en: 'Live Branch Network — Click to Manage', si: 'සජීවී ශාඛා ජාලය — කළමනාකරණය කිරීමට ක්ලික් කරන්න' },
@@ -1411,7 +1412,9 @@ const tamilDict: Record<string, string> = {
   "Security and login activity logs for this federation and its societies.": "இந்த கூட்டமைப்பு மற்றும் அதன் சங்கங்களுக்கான பாதுகாப்பு மற்றும் உள்நுழைவு பதிவுகள்.",
   "Deactivate": "செயலிழக்கச் செய்",
   "Activate": "செயல்படுத்து",
-  "Delete": "நீக்கு"
+  "Delete": "நீக்கு",
+  "Branch Staff": "கிளை ஊழியர்கள்",
+  "Registered customers": "பதிவுசெய்யப்பட்ட வாடிக்கையாளர்கள்"
 };
 
 interface LanguageContextType {

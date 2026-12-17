@@ -24,6 +24,11 @@ public class MemberController {
         this.branchContext = branchContext;
     }
 
+    @GetMapping("/count")
+    public ResponseEntity<java.util.Map<String, Long>> getMemberCount() {
+        return ResponseEntity.ok(java.util.Map.of("total", memberRepository.count()));
+    }
+
     @GetMapping
     public ResponseEntity<?> getMembers(
             HttpServletRequest request,

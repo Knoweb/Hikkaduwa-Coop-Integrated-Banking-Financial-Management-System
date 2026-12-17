@@ -83,6 +83,14 @@ export const getMembers = async (): Promise<MemberData[]> => {
   return res.data;
 };
 
+export const getMemberCount = async (tenantId?: number | null): Promise<number> => {
+  const scopeKey = tenantId ?? getActiveBranchCacheKey();
+  return cachedFetch(`tenant:${scopeKey}:member-count`, async () => {
+    const res = await axios.get<{ total: number }>(API_URL + 'members/count', { headers: authHeader() });
+    return res.data?.total ?? 0;
+  }, 30000);
+};
+
 // Returns ONLY current branch members (summary without Base64 photos/signatures)
 export const getBranchMembers = async (): Promise<MemberData[]> => {
   return cachedFetch(`branch:${getActiveBranchCacheKey()}:members`, async () => {
@@ -104,6 +112,7 @@ export const searchMembers = async (q: string): Promise<MemberData[]> => {
 export const registerMember = async (data: MemberData): Promise<MemberData> => {
   const res = await axios.post(API_URL + 'members', data, { headers: authHeader() });
   invalidateCache('branch:');
+  invalidateCache('tenant:');
   return res.data;
 };
 
