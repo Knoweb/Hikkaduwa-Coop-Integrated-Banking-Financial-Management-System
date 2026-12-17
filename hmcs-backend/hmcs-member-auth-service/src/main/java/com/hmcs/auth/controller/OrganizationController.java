@@ -33,6 +33,13 @@ public class OrganizationController {
 
     @PostMapping
     public ResponseEntity<?> createOrganization(@RequestBody java.util.Map<String, String> request) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        boolean isAuthorized = auth != null && auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_PLATFORM_ADMIN".equals(a.getAuthority()) || "ROLE_FED_ADMIN".equals(a.getAuthority()));
+        if (!isAuthorized) {
+            return ResponseEntity.status(403).body("Only PLATFORM_ADMIN or FED_ADMIN can create organizations");
+        }
+
         String name = request.get("name");
         String subdomain = request.get("subdomain");
         String branchName = request.get("branchName");
@@ -77,8 +84,11 @@ public class OrganizationController {
             suffix++;
         }
 
+        Integer scopedFedId = FederationController.resolveCallerFederationScope(jdbcTemplate);
         Integer federationId = null;
-        if (federationIdRaw != null && !federationIdRaw.trim().isEmpty()) {
+        if (scopedFedId != null) {
+            federationId = scopedFedId;
+        } else if (federationIdRaw != null && !federationIdRaw.trim().isEmpty()) {
             try {
                 federationId = Integer.parseInt(federationIdRaw.trim());
             } catch (NumberFormatException e) {

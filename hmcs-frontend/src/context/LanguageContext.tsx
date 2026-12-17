@@ -431,6 +431,7 @@ const translations: Translations = {
   'Loading federations...': { en: 'Loading federations...', si: 'සම්මේලන පූරණය වෙමින් පවතී...' },
   'No federations found.': { en: 'No federations found.', si: 'සම්මේලන හමු නොවීය.' },
   'Society Users (Head Office / All Branches)': { en: 'Society Users (Head Office / All Branches)', si: 'සමිති මට්ටමේ පරිශීලකයින් (ප්‍රධාන කාර්යාලය / සියලුම ශාඛා)' },
+  'Add Society': { en: 'Add Society', si: 'සමිතියක් එක් කරන්න' },
 };
 
 
@@ -1354,7 +1355,8 @@ const tamilDict: Record<string, string> = {
   "Federations Network - Click to Manage": "சம்மேளன வலையமைப்பு - நிர்வகிக்க கிளிக் செய்க",
   "Loading federations...": "சம்மேளனங்கள் ஏற்றப்படுகின்றன...",
   "No federations found.": "சம்மேளனங்கள் எதுவும் கிடைக்கவில்லை.",
-  "Society Users (Head Office / All Branches)": "சங்க பயனர்கள் (தலைமை அலுவலகம் / அனைத்து கிளைகளும்)"
+  "Society Users (Head Office / All Branches)": "சங்க பயனர்கள் (தலைமை அலுவலகம் / அனைத்து கிளைகளும்)",
+  "Add Society": "சங்கத்தைச் சேர்க்கவும் (Add Society)"
 };
 
 interface LanguageContextType {

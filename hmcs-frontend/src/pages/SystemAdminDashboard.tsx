@@ -501,6 +501,189 @@ function TenantInsightsView({ tenantId, tenantName, onBack }: { tenantId: number
   );
 }
 
+// ── Reusable Register New Organization / Society Modal ─────────────────────────
+function AddOrganizationModal({
+  federations,
+  fixedFederationId,
+  onClose,
+  onCreated,
+}: {
+  federations?: AuthService.FederationDTO[];
+  fixedFederationId?: number | null;
+  onClose: () => void;
+  onCreated: () => void;
+}) {
+  const { t } = useLanguage();
+  const [form, setForm] = useState({
+    name: '',
+    subdomain: '',
+    branchName: '',
+    adminUsername: '',
+    adminPassword: '',
+    federationId: fixedFederationId
+      ? String(fixedFederationId)
+      : String(((federations || []).find(f => f.code === 'main') || (federations || [])[0])?.federationId || ''),
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  const pwd = form.adminPassword;
+  const pwdChecks = [
+    { ok: pwd.length >= 8, label: '8+ chars' },
+    { ok: /[A-Z]/.test(pwd), label: 'A-Z' },
+    { ok: /[a-z]/.test(pwd), label: 'a-z' },
+    { ok: /\d/.test(pwd), label: '0-9' },
+    { ok: /[@$#&*]/.test(pwd), label: '@$#&*' },
+  ];
+  const hasInvalidSymbol = pwd.length > 0 && !/^[A-Za-z\d@$#&*]*$/.test(pwd);
+  const missingLabels = pwdChecks.filter(c => !c.ok).map(c => c.label);
+  const isPwdValid = pwd.length > 0 && missingLabels.length === 0 && !hasInvalidSymbol;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.branchName || !form.adminUsername || !form.adminPassword) return;
+    setSubmitting(true);
+    try {
+      setError('');
+      const payload = {
+        ...form,
+        federationId: fixedFederationId ? String(fixedFederationId) : form.federationId,
+      };
+      const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
+      await axios.post(`${baseUrl}/organizations`, payload, {
+        headers: AuthService.authHeader(0),
+        withCredentials: true,
+      });
+      onCreated();
+      onClose();
+    } catch (err: any) {
+      const errMsg = typeof err.response?.data === 'string'
+        ? err.response.data
+        : (err.response?.data?.message || 'Failed to create organization. Username might already exist.');
+      setError(errMsg);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-lg">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-bold text-slate-800">{t(`නව සමිතියක් ලියාපදිංචි කරන්න (Register New Organization)`)}</h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+            <X size={20} />
+          </button>
+        </div>
+        {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {!fixedFederationId && federations && federations.length > 0 && (
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
+              <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
+                {federations.map(f => (
+                  <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
+              <input
+                type="text"
+                value={form.name}
+                onChange={e => {
+                  const val = e.target.value;
+                  const autoSlug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                  setForm({ ...form, name: val, subdomain: val.trim() ? (autoSlug || 'society') : '' });
+                }}
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
+                placeholder={t(`උදා: පොළොන්නරුව සමුපකාර බැංකුව`)}
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`උප වසම් කේතය (Subdomain)`)} (Auto)</label>
+              <input
+                type="text"
+                value={form.subdomain}
+                readOnly
+                tabIndex={-1}
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-100 text-slate-500 cursor-not-allowed select-none"
+                placeholder="Auto-filled from name"
+              />
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100">
+            <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-3">{t(`මූලික සැකසුම් (Admin & Branch)`)}</p>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2">
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`ප්‍රධාන ශාඛාවේ නම`)}</label>
+                <input type="text" value={form.branchName} onChange={e => setForm({ ...form, branchName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: පොළොන්නරුව ප්‍රධාන ශාඛාව`)} required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ පරිශීලක නාමය (Username)`)}</label>
+                <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({ ...form, adminUsername: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: admin_polo`)} required />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ මුරපදය (Password)`)}</label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={form.adminPassword}
+                    onChange={e => setForm({ ...form, adminPassword: e.target.value })}
+                    className={`w-full border rounded-xl px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:outline-none ${
+                      !pwd
+                        ? 'border-slate-200 focus:ring-indigo-500'
+                        : isPwdValid
+                          ? 'border-emerald-400 focus:ring-emerald-500'
+                          : 'border-red-300 focus:ring-red-400'
+                    }`}
+                    placeholder="••••••••"
+                    required
+                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}"
+                    title="8+ chars, uppercase, lowercase, number, and @$#&*"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(v => !v)}
+                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+            {!pwd ? (
+              <p className="text-[11px] text-slate-400 mt-1.5">Use 8+ chars with A-Z, a-z, 0-9, and @$#&*</p>
+            ) : isPwdValid ? (
+              <p className="text-[11px] font-medium text-emerald-600 mt-1.5">✓ Strong password</p>
+            ) : (
+              <p className="text-[11px] font-medium text-red-500 mt-1.5">
+                {hasInvalidSymbol
+                  ? 'Only @$#&* special characters are allowed'
+                  : `Missing: ${missingLabels.join(', ')}`}
+              </p>
+            )}
+          </div>
+
+          <div className="flex justify-end gap-3 pt-2">
+            <button type="button" onClick={onClose} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition whitespace-nowrap">{t(`අවලංගු කරන්න`)}</button>
+            <button type="submit" disabled={submitting} className="px-5 py-2 bg-indigo-600 text-white font-semibold rounded-xl transition hover:bg-indigo-700 disabled:opacity-50 whitespace-nowrap">
+              {submitting ? 'Creating...' : t(`නව සමිතිය නිර්මාණය කරන්න`)}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 // ── Tenants Tab ──────────────────────────────────────────────────────────────
 function TenantsTab() {
   const { t } = useLanguage();
@@ -520,9 +703,6 @@ function TenantsTab() {
   const [fedForm, setFedForm] = useState({ fullName: '', username: '', password: '', email: '', federationId: '' });
   const [fedError, setFedError] = useState('');
   const [savingFed, setSavingFed] = useState(false);
-  const [form, setForm] = useState({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: '' });
-  const [showOrgAdminPassword, setShowOrgAdminPassword] = useState(false);
-  const [error, setError] = useState('');
 
   const fetchFederations = async () => {
     setLoading(true);
@@ -530,10 +710,6 @@ function TenantsTab() {
       const feds = await AuthService.getFederations();
       const list = Array.isArray(feds) ? feds : [];
       setFederations(list);
-      const defaultMain = list.find(f => f.code === 'main') || list[0];
-      if (defaultMain) {
-        setForm(prev => prev.federationId ? prev : { ...prev, federationId: String(defaultMain.federationId) });
-      }
     } catch (e) {
       console.error('Failed to fetch federations', e);
     } finally {
@@ -571,36 +747,6 @@ function TenantsTab() {
     fetchTenants();
     fetchFedAdmins();
   }, []);
-
-  const handleAddTenant = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.branchName || !form.adminUsername || !form.adminPassword) return;
-    try {
-      setError('');
-      const userStr = localStorage.getItem('user');
-      const user = userStr ? JSON.parse(userStr) : null;
-      const headers = user?.token ? { Authorization: 'Bearer ' + user.token } : {};
-      
-      const payload = {
-        ...form,
-        federationId: selectedFederation ? String(selectedFederation.federationId) : form.federationId,
-      };
-      const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
-      await axios.post(`${baseUrl}/organizations`, payload, { headers });
-      const fallbackFedId = selectedFederation
-        ? String(selectedFederation.federationId)
-        : String((federations.find(f => f.code === 'main') || federations[0])?.federationId || '');
-      setForm({ name: '', subdomain: '', branchName: '', adminUsername: '', adminPassword: '', federationId: fallbackFedId });
-      setShowAdd(false);
-      fetchTenants();
-      fetchFederations();
-    } catch (err: any) {
-      const errMsg = typeof err.response?.data === 'string' 
-        ? err.response.data 
-        : (err.response?.data?.message || 'Failed to create organization. Username might already exist.');
-      setError(errMsg);
-    }
-  };
 
   const handleCreateFederation = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -723,7 +869,7 @@ function TenantsTab() {
             }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
               <Users size={16} /> Add Federation Admin
             </button>
-            <button onClick={() => { setError(''); setForm(prev => ({ ...prev, federationId: String(selectedFederation.federationId) })); setShowAdd(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+            <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
               <Plus size={18} /> Add Organization
             </button>
           </div>
@@ -831,125 +977,15 @@ function TenantsTab() {
       )}
 
       {showAdd && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 w-full max-w-lg">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-slate-800">{t(`නව සමිතියක් ලියාපදිංචි කරන්න (Register New Organization)`)}</h3>
-              <button onClick={() => setShowAdd(false)} className="text-slate-400 hover:text-slate-600">
-                <X size={20} />
-              </button>
-            </div>
-            {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
-            <form onSubmit={handleAddTenant} className="space-y-4">
-              {!selectedFederation && (
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`Federation`)}</label>
-                  <select value={form.federationId} onChange={e => setForm({ ...form, federationId: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500" required>
-                    {federations.map(f => (
-                      <option key={f.federationId} value={f.federationId}>{f.name} ({f.code})</option>
-                    ))}
-                  </select>
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`සමුපකාර සමිතියේ නම`)}</label>
-                  <input
-                    type="text"
-                    value={form.name}
-                    onChange={e => {
-                      const val = e.target.value;
-                      const autoSlug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-                      setForm({ ...form, name: val, subdomain: val.trim() ? (autoSlug || 'society') : '' });
-                    }}
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
-                    placeholder={t(`උදා: පොළොන්නරුව සමුපකාර බැංකුව`)}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`උප වසම් කේතය (Subdomain)`)} (Auto)</label>
-                  <input
-                    type="text"
-                    value={form.subdomain}
-                    readOnly
-                    tabIndex={-1}
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-100 text-slate-500 cursor-not-allowed select-none"
-                    placeholder="Auto-filled from name"
-                  />
-                </div>
-              </div>
-              
-              <div className="pt-2 border-t border-slate-100">
-                <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-3">{t(`මූලික සැකසුම් (Admin & Branch)`)}</p>
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="col-span-2">
-                    <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`ප්‍රධාන ශාඛාවේ නම`)}</label>
-                    <input type="text" value={form.branchName} onChange={e => setForm({...form, branchName: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: පොළොන්නරුව ප්‍රධාන ශාඛාව`)} required />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ පරිශීලක නාමය (Username)`)}</label>
-                    <input type="text" autoComplete="off" value={form.adminUsername} onChange={e => setForm({...form, adminUsername: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" placeholder={t(`උදා: admin_polo`)} required />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">{t(`පරිපාලකගේ මුරපදය (Password)`)}</label>
-                    <div className="relative">
-                      <input
-                        type={showOrgAdminPassword ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        value={form.adminPassword}
-                        onChange={e => setForm({...form, adminPassword: e.target.value})}
-                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:ring-indigo-500"
-                        placeholder="••••••••"
-                        required
-                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#&*])[A-Za-z\d@$#&*]{8,}"
-                        title="Password must be at least 8 characters long, contain uppercase, lowercase, number, and special character (@$#&*)"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowOrgAdminPassword(v => !v)}
-                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
-                        tabIndex={-1}
-                      >
-                        {showOrgAdminPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="col-span-2 -mt-2">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                      {[
-                        { ok: form.adminPassword.length >= 8, label: '8+ chars' },
-                        { ok: /[A-Z]/.test(form.adminPassword), label: 'A-Z' },
-                        { ok: /[a-z]/.test(form.adminPassword), label: 'a-z' },
-                        { ok: /\d/.test(form.adminPassword), label: '0-9' },
-                        { ok: /[@$#&*]/.test(form.adminPassword), label: '@$#&*' },
-                        { ok: /^[A-Za-z\d@$#&*]*$/.test(form.adminPassword), label: 'No other symbols' },
-                      ].map(rule => (
-                        <span
-                          key={rule.label}
-                          className={`px-2 py-0.5 rounded-md font-semibold ${
-                            !form.adminPassword
-                              ? 'bg-slate-100 text-slate-500'
-                              : rule.ok
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-red-50 text-red-600 border border-red-200'
-                          }`}
-                        >
-                          {form.adminPassword ? (rule.ok ? '✓ ' : '✗ ') : ''}{rule.label}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-3 pt-2">
-                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition">{t(`අවලංගු කරන්න`)}</button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-xl transition hover:bg-indigo-700">{t(`නව සමිතිය නිර්මාණය කරන්න`)}</button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <AddOrganizationModal
+          federations={federations}
+          fixedFederationId={selectedFederation?.federationId ?? null}
+          onClose={() => setShowAdd(false)}
+          onCreated={() => {
+            fetchTenants();
+            fetchFederations();
+          }}
+        />
       )}
 
 
@@ -1147,8 +1183,22 @@ function FederationOverviewTab({
   const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
   const [societies, setSocieties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showAddSociety, setShowAddSociety] = useState(false);
 
   const effectiveFedId = scopedFederationId ?? activeFederation?.federationId ?? null;
+
+  const loadSocieties = (fedId: number) => {
+    setLoading(true);
+    const baseUrl = import.meta.env.VITE_API_URL || '/api/v1';
+    return axios.get(`${baseUrl}/auth/organizations`, {
+      params: { federationId: fedId },
+      headers: AuthService.authHeader(0),
+      withCredentials: true,
+    })
+      .then(res => setSocieties(Array.isArray(res.data) ? res.data : []))
+      .catch(err => console.error('Failed to load societies', err))
+      .finally(() => setLoading(false));
+  };
 
   useEffect(() => {
     let active = true;
@@ -1159,15 +1209,7 @@ function FederationOverviewTab({
         .catch(err => console.error('Failed to load federations', err))
         .finally(() => { if (active) setLoading(false); });
     } else {
-      const baseUrl = import.meta.env.VITE_API_URL || '/api/v1';
-      axios.get(`${baseUrl}/auth/organizations`, {
-        params: { federationId: effectiveFedId },
-        headers: AuthService.authHeader(0),
-        withCredentials: true,
-      })
-        .then(res => { if (active) setSocieties(Array.isArray(res.data) ? res.data : []); })
-        .catch(err => console.error('Failed to load societies', err))
-        .finally(() => { if (active) setLoading(false); });
+      loadSocieties(effectiveFedId);
     }
     return () => { active = false; };
   }, [effectiveFedId]);
@@ -1308,10 +1350,6 @@ function FederationOverviewTab({
           <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
             {t('Loading societies...')}
           </div>
-        ) : societies.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400 text-sm">
-            {t('No societies found.')}
-          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {societies.map((org, idx) => {
@@ -1361,9 +1399,44 @@ function FederationOverviewTab({
                 </button>
               );
             })}
+            <button
+              onClick={() => setShowAddSociety(true)}
+              style={{
+                background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+                border: '1.5px dashed #cbd5e1',
+                boxShadow: '0 0 18px rgba(148, 163, 184, 0.2), 0 4px 20px rgba(0,0,0,0.04)',
+                transition: 'box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 32px rgba(148, 163, 184, 0.4), 0 8px 32px rgba(0,0,0,0.08)';
+                (e.currentTarget as HTMLElement).style.transform = 'translateY(-5px)';
+                (e.currentTarget as HTMLElement).style.borderColor = '#94a3b8';
+                (e.currentTarget as HTMLElement).style.background = 'linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 18px rgba(148, 163, 184, 0.2), 0 4px 20px rgba(0,0,0,0.04)';
+                (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                (e.currentTarget as HTMLElement).style.borderColor = '#cbd5e1';
+                (e.currentTarget as HTMLElement).style.background = 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)';
+              }}
+              className="rounded-2xl p-5 text-center cursor-pointer flex flex-col items-center justify-center group min-h-[146px]"
+            >
+              <div className="w-12 h-12 rounded-full bg-slate-200 text-slate-500 group-hover:bg-slate-300 group-hover:text-slate-700 flex items-center justify-center mb-3 transition-colors">
+                <Plus size={24} />
+              </div>
+              <p className="font-semibold text-slate-600 group-hover:text-slate-800 transition-colors">{t('Add Society')}</p>
+            </button>
           </div>
         )}
       </div>
+
+      {showAddSociety && effectiveFedId && (
+        <AddOrganizationModal
+          fixedFederationId={effectiveFedId}
+          onClose={() => setShowAddSociety(false)}
+          onCreated={() => loadSocieties(effectiveFedId)}
+        />
+      )}
     </div>
   );
 }
