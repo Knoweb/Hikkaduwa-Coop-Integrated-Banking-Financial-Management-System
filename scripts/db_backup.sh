@@ -38,7 +38,7 @@ record_backup_status() {
     local status="$1"
     local details="$2"
     docker exec -i -e PGPASSWORD="${DB_PASSWORD:-}" "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=0 -q -c \
-        "INSERT INTO account_service.scheduler_logs (id, tenant_id, task_name, execution_time, status, details) VALUES (gen_random_uuid(), 0, 'DAILY_BACKUP', NOW(), '$status', '$details');" \
+        "INSERT INTO account_service.scheduler_logs (id, tenant_id, task_name, execution_time, status, details) VALUES (gen_random_uuid(), 0, 'DAILY_BACKUP', NOW() AT TIME ZONE 'Asia/Colombo', '$status', '$details');" \
         >/dev/null 2>&1 || true
 }
 
