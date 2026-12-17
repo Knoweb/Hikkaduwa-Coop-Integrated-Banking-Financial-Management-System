@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { invalidateCache } from '../utils/requestCache';
+import { cachedFetch, invalidateCache } from '../utils/requestCache';
 
 const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth/` : '/api/v1/auth/';
 
@@ -259,4 +259,30 @@ export interface RoleDTO {
 export const getRoles = async (): Promise<RoleDTO[]> => {
   const response = await axios.get(API_URL + 'users/roles', { headers: authHeader() });
   return response.data;
+};
+
+export interface SystemStatusDTO {
+  dbConnected: boolean;
+  dbUptimeSeconds: number;
+  authUptimeSeconds: number;
+  servicesUp: number;
+  servicesTotal: number;
+  services: Record<string, boolean>;
+  dailyBackup: {
+    status: string;
+    executionTime: string | null;
+    details: string | null;
+  } | null;
+  checkedAt: string;
+}
+
+export const getSystemStatus = (): Promise<SystemStatusDTO> => {
+  return cachedFetch(
+    'global:system-status',
+    async () => {
+      const response = await axios.get<SystemStatusDTO>(API_URL + 'system-status', { headers: authHeader() });
+      return response.data;
+    },
+    30000
+  );
 };

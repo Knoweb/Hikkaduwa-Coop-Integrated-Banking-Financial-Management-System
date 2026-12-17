@@ -1165,6 +1165,92 @@ function TenantsTab() {
   );
 }
 
+// ── Shared Live System Status Helpers ─────────────────────────────────────────
+function formatUptimeDuration(seconds?: number): string {
+  if (seconds == null || !Number.isFinite(seconds) || seconds < 0) return '...';
+  if (seconds < 60) return `${Math.floor(seconds)}s`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m`;
+  if (seconds < 86400) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    return `${h}h ${m}m`;
+  }
+  const d = Math.floor(seconds / 86400);
+  const h = Math.floor((seconds % 86400) / 3600);
+  return `${d}d ${h}h`;
+}
+
+function useLiveSystemStatus() {
+  const [systemStatus, setSystemStatus] = useState<AuthService.SystemStatusDTO | null>(null);
+  const [statusLoading, setStatusLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    AuthService.getSystemStatus()
+      .then(data => { if (active) setSystemStatus(data); })
+      .catch(err => console.error('Failed to fetch system status', err))
+      .finally(() => { if (active) setStatusLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  return { systemStatus, statusLoading };
+}
+
+function buildUptimeCard(
+  systemStatus: AuthService.SystemStatusDTO | null,
+  statusLoading: boolean,
+  t: (key: string) => string
+) {
+  if (statusLoading && !systemStatus) {
+    return { icon: Server, label: t('System Uptime'), value: '...', sub: t('Checking services...'), color: 'text-purple-600', bg: 'bg-purple-50' };
+  }
+  if (!systemStatus || !systemStatus.dbConnected) {
+    return { icon: Server, label: t('System Uptime'), value: t('Degraded'), sub: t('Database unreachable'), color: 'text-red-600', bg: 'bg-red-50' };
+  }
+  const allServicesUp = systemStatus.servicesUp === systemStatus.servicesTotal;
+  return {
+    icon: Server,
+    label: t('System Uptime'),
+    value: formatUptimeDuration(systemStatus.dbUptimeSeconds),
+    sub: `${systemStatus.servicesUp}/${systemStatus.servicesTotal} ${t('services online')}`,
+    color: allServicesUp ? 'text-purple-600' : 'text-amber-600',
+    bg: allServicesUp ? 'bg-purple-50' : 'bg-amber-50',
+  };
+}
+
+function buildBackupCard(
+  systemStatus: AuthService.SystemStatusDTO | null,
+  statusLoading: boolean,
+  t: (key: string) => string
+) {
+  if (statusLoading && !systemStatus) {
+    return { icon: Database, label: t('Daily Backup'), value: '...', sub: t('Checking backup status...'), color: 'text-emerald-600', bg: 'bg-emerald-50' };
+  }
+  const backup = systemStatus?.dailyBackup;
+  if (!backup) {
+    return { icon: Database, label: t('Daily Backup'), value: t('Pending'), sub: t('No backup recorded yet'), color: 'text-amber-600', bg: 'bg-amber-50' };
+  }
+  const isSuccess = backup.status === 'SUCCESS';
+  const formattedTime = backup.executionTime
+    ? new Date(backup.executionTime).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      })
+    : (backup.details || t('Backup recorded'));
+  return {
+    icon: Database,
+    label: t('Daily Backup'),
+    value: isSuccess ? t('Success') : backup.status,
+    sub: formattedTime,
+    color: isSuccess ? 'text-emerald-600' : 'text-red-600',
+    bg: isSuccess ? 'bg-emerald-50' : 'bg-red-50',
+  };
+}
+
 // ── Federation Overview Tab (Level 1: Federations -> Level 2: Societies) ────
 function FederationOverviewTab({
   activeFederation,
@@ -1184,6 +1270,7 @@ function FederationOverviewTab({
   const [societies, setSocieties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddSociety, setShowAddSociety] = useState(false);
+  const { systemStatus, statusLoading } = useLiveSystemStatus();
 
   const effectiveFedId = scopedFederationId ?? activeFederation?.federationId ?? null;
 
@@ -1225,7 +1312,7 @@ function FederationOverviewTab({
             { icon: Layers,      label: t('Total Federations'),  value: loading ? '...' : federations.length.toString(), sub: t('Federations'), color: 'text-indigo-600', bg: 'bg-indigo-50' },
             { icon: CheckCircle, label: t('Active Federations'), value: loading ? '...' : `${activeFedCount} / ${federations.length}`, sub: t('All online'), color: 'text-green-600', bg: 'bg-green-50' },
             { icon: Building,    label: t('Total Societies'),    value: loading ? '...' : totalSocietyCount.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600', bg: 'bg-blue-50' },
-            { icon: Server,      label: t('System Uptime'),      value: '99.9%', sub: t('Last 45 days'), color: 'text-purple-600', bg: 'bg-purple-50' },
+            buildUptimeCard(systemStatus, statusLoading, t),
           ].map(c => (
             <div key={c.label} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
               <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0`}>
@@ -1316,8 +1403,8 @@ function FederationOverviewTab({
         {[
           { icon: Building, label: t('Total Societies'),  value: loading ? '...' : societies.length.toString(), sub: t('Cooperative Societies'), color: 'text-blue-600',    bg: 'bg-blue-50' },
           { icon: CheckCircle, label: t('Active Societies'), value: loading ? '...' : `${activeCount} / ${societies.length}`, sub: t('All online'), color: 'text-green-600',   bg: 'bg-green-50' },
-          { icon: Server,   label: t('System Uptime'),    value: '99.9%',   sub: t('Last 45 days'),         color: 'text-purple-600',  bg: 'bg-purple-50' },
-          { icon: Database, label: t('Daily Backup'),     value: 'Success', sub: t('Today 02:00 AM'),       color: 'text-emerald-600', bg: 'bg-emerald-50' },
+          buildUptimeCard(systemStatus, statusLoading, t),
+          buildBackupCard(systemStatus, statusLoading, t),
         ].map(c => (
           <div key={c.label} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
             <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0`}>
@@ -1456,6 +1543,7 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
 }) {
   const { t } = useLanguage();
   const [schedulerStatus, setSchedulerStatus] = useState<Record<string, AccountService.SchedulerLog> | null>(null);
+  const { systemStatus, statusLoading } = useLiveSystemStatus();
   const resolvedTenantId = effectiveTenantId ?? user?.tenantId;
 
   useEffect(() => {
@@ -1481,8 +1569,8 @@ function OverviewTab({ allUsers, onSelectBranch, branches, onAddBranch, activiti
         {[
           { icon: Users,    label: t('Total System Users'), value: allUsers.length.toString(),      sub: t('Across all branches'), color: 'text-blue-600',    bg: 'bg-blue-50' },
           { icon: Building, label: t('Active Branches'),    value: `${branches.filter(b => b.status === 'ACTIVE').length} / ${branches.length}`,   sub: t('All online'),           color: 'text-green-600',   bg: 'bg-green-50' },
-          { icon: Server,   label: t('System Uptime'),      value: '99.9%',   sub: t('Last 45 days'),         color: 'text-purple-600',  bg: 'bg-purple-50' },
-          { icon: Database, label: t('Daily Backup'),       value: 'Success', sub: t('Today 02:00 AM'),       color: 'text-emerald-600', bg: 'bg-emerald-50' },
+          buildUptimeCard(systemStatus, statusLoading, t),
+          buildBackupCard(systemStatus, statusLoading, t),
           ...(resolvedTenantId && resolvedTenantId !== 0 ? [{ 
             icon: Clock, 
             label: 'Savings EOD', 
@@ -1820,9 +1908,6 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <button onClick={() => navigate(`/admin/branch/${branch.branchId}`)} className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition shadow-sm">
-            <Eye size={16} /> {t('Enter Branch Dashboard')}
-          </button>
           <span className="flex items-center gap-2 text-sm font-semibold text-emerald-600 bg-emerald-50 px-4 py-2 rounded-xl">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> {t('Active')}
           </span>

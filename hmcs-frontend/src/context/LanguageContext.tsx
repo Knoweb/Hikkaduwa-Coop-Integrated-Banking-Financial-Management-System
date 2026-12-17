@@ -233,6 +233,15 @@ const translations: Translations = {
   'Last 45 days': { en: 'Last 45 days', si: 'පසුගිය දින 45' },
   'Daily Backup': { en: 'Daily Backup', si: 'දෛනික උපස්ථය' },
   'Today 02:00 AM': { en: 'Today 02:00 AM', si: 'අද පෙ.ව 02:00' },
+  'services online': { en: 'services online', si: 'සේවා මාර්ගගතයි' },
+  'Checking services...': { en: 'Checking services...', si: 'සේවා පරීක්ෂා කරමින්...' },
+  'Database unreachable': { en: 'Database unreachable', si: 'දත්ත ගබඩාවට සම්බන්ධ විය නොහැක' },
+  'Degraded': { en: 'Degraded', si: 'බිඳවැටී ඇත' },
+  'Checking backup status...': { en: 'Checking backup status...', si: 'උපස්ථ තත්ත්වය පරීක්ෂා කරමින්...' },
+  'No backup recorded yet': { en: 'No backup recorded yet', si: 'තවම උපස්ථයක් වාර්තා වී නැත' },
+  'Backup recorded': { en: 'Backup recorded', si: 'උපස්ථය සටහන් විය' },
+  'Success': { en: 'Success', si: 'සාර්ථකයි' },
+  'Pending': { en: 'Pending', si: 'පොරොත්තු' },
   'HMCS Bank': { en: 'HMCS Bank', si: 'HMCS බැංකුව' },
   'System Administration': { en: 'System Administration', si: 'පද්ධති පරිපාලනය' },
   'Live Branch Network — Click to Manage': { en: 'Live Branch Network — Click to Manage', si: 'සජීවී ශාඛා ජාලය — කළමනාකරණය කිරීමට ක්ලික් කරන්න' },
@@ -1380,7 +1389,18 @@ const tamilDict: Record<string, string> = {
   "Admin Username": "நிர்வாகி பயனர்பெயர்",
   "e.g. admin_polo": "உதா: admin_polo",
   "Admin Password": "நிர்வாகி கடவுச்சொல்",
-  "Create Society": "சங்கத்தை உருவாக்கவும்"
+  "Create Society": "சங்கத்தை உருவாக்கவும்",
+  "System Uptime": "கணினி இயங்கும் நேரம்",
+  "Daily Backup": "தினசரி காப்புப்பிரதி",
+  "services online": "சேவைகள் ஆன்லைனில்",
+  "Checking services...": "சேவைகள் சரிபார்க்கப்படுகின்றன...",
+  "Database unreachable": "தரவுத்தளத்தை அணுக முடியவில்லை",
+  "Degraded": "குறைபாடு",
+  "Checking backup status...": "காப்புப்பிரதி நிலை சரிபார்க்கப்படுகிறது...",
+  "No backup recorded yet": "இதுவரை காப்புப்பிரதி பதிவு செய்யப்படவில்லை",
+  "Backup recorded": "காப்புப்பிரதி பதிவு செய்யப்பட்டது",
+  "Success": "வெற்றி",
+  "Pending": "நிலுவையில்"
 };
 
 interface LanguageContextType {

@@ -23,6 +23,15 @@ echo " Starting SL CERT Compliant Database Backup... "
 echo " Date: $DATE "
 echo "=========================================================="
 
+# Helper to record backup status in PostgreSQL for live dashboard reporting
+record_backup_status() {
+    local status="$1"
+    local details="$2"
+    docker exec -i "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=0 -q -c \
+        "INSERT INTO account_service.scheduler_logs (id, tenant_id, task_name, execution_time, status, details) VALUES (gen_random_uuid(), 0, 'DAILY_BACKUP', NOW(), '$status', '$details');" \
+        >/dev/null 2>&1 || true
+}
+
 # 1. Create backup directory securely
 mkdir -p "$BACKUP_DIR"
 chmod 700 "$BACKUP_DIR"
@@ -33,6 +42,7 @@ if docker exec $DB_CONTAINER pg_dump -U $DB_USER $DB_NAME > "$BACKUP_FILE"; then
     echo "      -> Database dump successful."
 else
     echo "      -> ERROR: Database dump failed!"
+    record_backup_status "FAILED" "Database dump failed"
     exit 1
 fi
 
@@ -43,6 +53,7 @@ if openssl enc -aes-256-cbc -salt -pbkdf2 -in "$BACKUP_FILE" -out "$ENCRYPTED_FI
 else
     echo "      -> ERROR: Encryption failed!"
     rm -f "$BACKUP_FILE"
+    record_backup_status "FAILED" "Backup encryption failed"
     exit 1
 fi
 
@@ -52,11 +63,14 @@ rm -f "$BACKUP_FILE"
 
 # 5. Send to Bangalore (DR) Server securely via SCP
 DR_SERVER_IP="168.144.216.11"
+BACKUP_DETAILS="Local encrypted backup completed"
 echo "[4/5] Transferring encrypted backup to DR server ($DR_SERVER_IP)..."
 if scp -o StrictHostKeyChecking=no "$ENCRYPTED_FILE" root@$DR_SERVER_IP:"$BACKUP_DIR/"; then
     echo "      -> Transfer successful."
+    BACKUP_DETAILS="Encrypted backup + DR sync completed"
 else
     echo "      -> ERROR: Transfer to DR server failed!"
+    BACKUP_DETAILS="Local encrypted backup saved; DR sync failed"
     # We won't exit here, so local cleanup still happens
 fi
 
@@ -65,6 +79,8 @@ echo "[5/5] Applying retention policy (Keeping last $RETENTION_DAYS days)..."
 find "$BACKUP_DIR" -type f -name "*.enc" -mtime +$RETENTION_DAYS -exec rm -f {} \;
 ssh -o StrictHostKeyChecking=no root@$DR_SERVER_IP "find $BACKUP_DIR -type f -name '*.enc' -mtime +$RETENTION_DAYS -exec rm -f {} \;"
 echo "      -> Old backups cleaned up locally and remotely."
+
+record_backup_status "SUCCESS" "$BACKUP_DETAILS"
 
 echo "=========================================================="
 echo " Backup Completed Successfully!"
