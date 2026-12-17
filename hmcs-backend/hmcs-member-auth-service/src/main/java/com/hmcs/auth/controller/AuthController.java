@@ -587,19 +587,46 @@ public class AuthController {
 
     @GetMapping("/system-logs")
     public ResponseEntity<?> getSystemLogs(@RequestHeader(value = "X-Tenant-ID", required = false) String tenantIdHeader,
-                                           @RequestHeader(value = "Authorization", required = false) String authHeader) {
+                                           @RequestHeader(value = "Authorization", required = false) String authHeader,
+                                           @RequestParam(value = "federationId", required = false) Integer federationId) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        boolean isPlatformAdmin = auth != null && auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_PLATFORM_ADMIN".equals(a.getAuthority()));
+        Integer callerFedId = FederationController.resolveCallerFederationScope(entityManager);
+
+        if (federationId != null && callerFedId == null && !isPlatformAdmin) {
+            return ResponseEntity.status(403).body("Not authorized to query federation logs");
+        }
+        if (federationId != null && callerFedId != null && !callerFedId.equals(federationId)) {
+            return ResponseEntity.status(403).body("Not authorized to access another federation's logs");
+        }
+
+        Integer effectiveFederationId = callerFedId != null ? callerFedId : (isPlatformAdmin ? federationId : null);
+        if (effectiveFederationId != null) {
+            @SuppressWarnings("unchecked")
+            java.util.List<SystemAuditLog> fedLogs = entityManager.createNativeQuery(
+                "SELECT l.* FROM audit_service.system_audit_logs l " +
+                "WHERE l.tenant_id IN (SELECT o.organization_id FROM auth_service.organizations o WHERE o.federation_id = :fedId AND o.organization_id > 0) " +
+                "OR ((l.tenant_id IS NULL OR l.tenant_id = 0) AND l.username IN (SELECT u.username FROM auth_service.users u WHERE u.federation_id = :fedId)) " +
+                "ORDER BY l.timestamp DESC",
+                SystemAuditLog.class)
+                .setParameter("fedId", effectiveFederationId)
+                .getResultList();
+            return ResponseEntity.ok(fedLogs);
+        }
+
         Long tenantId = 1L; // Default
         if (tenantIdHeader != null && !tenantIdHeader.isEmpty()) {
             tenantId = Long.parseLong(tenantIdHeader);
         }
-        
+
         java.util.List<SystemAuditLog> logs;
         if (tenantId == 0L) {
             logs = systemAuditLogRepository.findAllByOrderByTimestampDesc();
         } else {
             logs = systemAuditLogRepository.findByTenantIdOrderByTimestampDesc(tenantId);
         }
-        
+
         return ResponseEntity.ok(logs);
     }
 

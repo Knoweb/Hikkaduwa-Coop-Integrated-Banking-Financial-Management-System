@@ -691,6 +691,7 @@ function TenantsTab() {
   const [federations, setFederations] = useState<AuthService.FederationDTO[]>([]);
   const [fedAdmins, setFedAdmins] = useState<AuthService.UserDTO[]>([]);
   const [selectedFederation, setSelectedFederation] = useState<AuthService.FederationDTO | null>(null);
+  const [fedSubTab, setFedSubTab] = useState<'societies' | 'security_logs'>('societies');
   const [loading, setLoading] = useState(false);
   const [viewTenantId, setViewTenantId] = useState<number | null>(null);
   const [viewTenantName, setViewTenantName] = useState('');
@@ -836,41 +837,50 @@ function TenantsTab() {
         <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-bold text-slate-800 mb-1">Federations (SaaS Hierarchy)</h2>
-            <p className="text-slate-500 text-sm">Select a federation via View to manage its cooperative societies and branches.</p>
+            <p className="text-slate-500 text-sm">Select a federation via View to manage its cooperative societies, admins, and security logs.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button onClick={() => {
-              setFedError('');
-              const defaultFedId = String((federations.find(f => f.code === 'main') || federations[0])?.federationId || '');
-              setFedForm({ fullName: '', username: '', password: '', email: '', federationId: defaultFedId });
-              setShowAddFedAdmin(true);
-            }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-              <Users size={16} /> Add Federation Admin
-            </button>
             <button onClick={() => { setNewFedError(''); setShowAddFed(true); }} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
               <Plus size={18} /> Add Federation
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
-          <div>
-            <button onClick={() => setSelectedFederation(null)} className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 mb-2">
-              <ArrowLeft size={14} /> Back to Federations
-            </button>
-            <h2 className="text-2xl font-bold text-slate-800 mb-1">{selectedFederation.name} — Societies</h2>
-            <p className="text-slate-500 text-sm">Cooperative societies registered under this federation. Click View to inspect branches.</p>
+        <div className="mb-6 space-y-4">
+          <div className="flex flex-wrap justify-between items-end gap-4">
+            <div>
+              <button onClick={() => { setSelectedFederation(null); setFedSubTab('societies'); }} className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 mb-2">
+                <ArrowLeft size={14} /> Back to Federations
+              </button>
+              <h2 className="text-2xl font-bold text-slate-800 mb-1">{selectedFederation.name} — Societies</h2>
+              <p className="text-slate-500 text-sm">Cooperative societies, administrators, and security logs for this federation.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button onClick={() => {
+                setFedError('');
+                setFedForm({ fullName: '', username: '', password: '', email: '', federationId: String(selectedFederation.federationId) });
+                setShowAddFedAdmin(true);
+              }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+                <Users size={16} /> Add Federation Admin
+              </button>
+              <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
+                <Plus size={18} /> Add Organization
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button onClick={() => {
-              setFedError('');
-              setFedForm({ fullName: '', username: '', password: '', email: '', federationId: String(selectedFederation.federationId) });
-              setShowAddFedAdmin(true);
-            }} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-              <Users size={16} /> Add Federation Admin
+
+          <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button
+              onClick={() => setFedSubTab('societies')}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'societies' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              <Building size={14} /> {t('Societies & Admins')}
             </button>
-            <button onClick={() => setShowAdd(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition text-sm">
-              <Plus size={18} /> Add Organization
+            <button
+              onClick={() => setFedSubTab('security_logs')}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${fedSubTab === 'security_logs' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              <Shield size={14} /> {t('Security Logs')}
             </button>
           </div>
         </div>
@@ -1045,7 +1055,7 @@ function TenantsTab() {
                         <button onClick={() => toggleFederationStatus(fed.federationId, fed.status)} className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${fed.status === 'ACTIVE' ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'}`}>
                           {fed.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
                         </button>
-                        <button onClick={() => setSelectedFederation(fed)} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
+                        <button onClick={() => { setSelectedFederation(fed); setFedSubTab('societies'); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
                           <Eye size={14} /> View
                         </button>
                       </td>
@@ -1056,6 +1066,12 @@ function TenantsTab() {
             </tbody>
           </table>
         </div>
+      ) : fedSubTab === 'security_logs' ? (
+        <SystemSecurityLogsView
+          key={`fed-logs-${selectedFederation.federationId}`}
+          federationId={selectedFederation.federationId}
+          federationName={selectedFederation.name}
+        />
       ) : (
         <div className="space-y-6">
           {/* Federation Admins Section for Selected Federation */}
@@ -2438,10 +2454,6 @@ export default function SystemAdminDashboard() {
                     className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'tenants' ? 'bg-indigo-600/10 text-indigo-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
                     <Building size={18} className="mr-3" />{t('Organizations (SaaS)')}
                   </button>
-                  <button onClick={() => { handleClearBranch(); setMainTab('audit_logs'); }}
-                    className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'audit_logs' ? 'bg-indigo-600/10 text-indigo-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
-                    <Shield size={18} className="mr-3" />{t('System Security Logs')}
-                  </button>
                   <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer"
                     className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-white/5 hover:text-slate-200">
                     <ExternalLink size={18} className="mr-3 text-orange-500" />
@@ -2459,8 +2471,12 @@ export default function SystemAdminDashboard() {
                   ) : (
                     <>
                       <button onClick={() => { handleClearBranch(); setMainTab('overview'); }}
-                        className="flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600/10 text-blue-400">
+                        className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab !== 'audit_logs' ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
                         <Building size={18} className="mr-3" />{t('Societies')}
+                      </button>
+                      <button onClick={() => { handleClearBranch(); setMainTab('audit_logs'); }}
+                        className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${mainTab === 'audit_logs' ? 'bg-blue-600/10 text-blue-400' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}`}>
+                        <Shield size={18} className="mr-3" />{t('Security Logs')}
                       </button>
                       {!scopedFederationId && (
                         <div className="pt-3 mt-3 border-t border-slate-800/80">
@@ -2641,13 +2657,21 @@ export default function SystemAdminDashboard() {
 
         <div className="flex-1 flex flex-col min-h-0 px-8 pt-8 pb-6">
           {(isFedAdmin && !activeTenant) ? (
-            <FederationOverviewTab
-              activeFederation={activeFederation}
-              scopedFederationId={scopedFederationId}
-              onSelectFederation={handleSelectFederation}
-              onClearFederation={handleClearFederation}
-              onSelectTenant={handleSelectTenant}
-            />
+            mainTab === 'audit_logs' && (activeFederation || scopedFederationId) ? (
+              <SystemSecurityLogsView
+                key={`fed-logs-${activeFederation?.federationId ?? scopedFederationId}`}
+                federationId={activeFederation?.federationId ?? scopedFederationId}
+                federationName={activeFederation?.name || user?.federationName}
+              />
+            ) : (
+              <FederationOverviewTab
+                activeFederation={activeFederation}
+                scopedFederationId={scopedFederationId}
+                onSelectFederation={handleSelectFederation}
+                onClearFederation={handleClearFederation}
+                onSelectTenant={handleSelectTenant}
+              />
+            )
           ) : (
             <>
               {mainTab === 'tenants' && <TenantsTab />}

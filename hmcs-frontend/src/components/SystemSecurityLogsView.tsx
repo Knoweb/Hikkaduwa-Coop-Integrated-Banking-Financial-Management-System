@@ -26,7 +26,15 @@ const defaultTenantMap: Record<number, string> = {
   3: 'Galle Cooperative Society'
 };
 
-export default function SystemSecurityLogsView({ branchId }: { branchId?: number | null } = {}) {
+export default function SystemSecurityLogsView({
+  branchId,
+  federationId,
+  federationName,
+}: {
+  branchId?: number | null;
+  federationId?: number | null;
+  federationName?: string;
+} = {}) {
   const { t } = useLanguage();
   const [systemLogs, setSystemLogs] = useState<any[]>([]);
   const [loadingSystem, setLoadingSystem] = useState(false);
@@ -36,14 +44,14 @@ export default function SystemSecurityLogsView({ branchId }: { branchId?: number
 
   useEffect(() => {
     fetchSystemLogs();
-  }, []);
+  }, [branchId, federationId]);
 
   const fetchSystemLogs = async () => {
     setLoadingSystem(true);
     try {
       const user = AuthService.getCurrentUser();
       const activeTenantId = AuthService.getActiveTenantOverrideId();
-      let tid = activeTenantId !== null ? activeTenantId : user?.tenantId;
+      let tid = federationId ? 0 : (activeTenantId !== null ? activeTenantId : user?.tenantId);
       if (tid === undefined || tid === null) {
           tid = 1;
       }
@@ -58,8 +66,10 @@ export default function SystemSecurityLogsView({ branchId }: { branchId?: number
       }
 
       const baseUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/auth` : '/api/v1/auth';
+      const reqParams = federationId ? { federationId } : undefined;
       const res = await axios.get(`${baseUrl}/system-logs`, { 
           headers: authHeader,
+          params: reqParams,
           withCredentials: true
       });
       
@@ -68,11 +78,15 @@ export default function SystemSecurityLogsView({ branchId }: { branchId?: number
 
       try {
         if (!branchId) {
-          const orgRes = await axios.get(`${baseUrl}/organizations`, { headers: authHeader, withCredentials: true });
+          const orgRes = await axios.get(`${baseUrl}/organizations`, {
+            headers: authHeader,
+            params: reqParams,
+            withCredentials: true,
+          });
           if (orgRes.data && Array.isArray(orgRes.data)) {
-            const newTMap: Record<number, string> = { 0: 'Global Admin' };
+            const newTMap: Record<number, string> = { 0: federationName ? `${federationName} (Admin)` : 'Global Admin' };
             orgRes.data.forEach((o: any) => { newTMap[o.organizationId] = o.name; });
-            setTenantMap(prev => ({ ...prev, ...newTMap }));
+            setTenantMap(newTMap);
           }
 
           const branchRes = await axios.get(`${baseUrl}/branches`, { headers: authHeader, withCredentials: true });
@@ -96,10 +110,18 @@ export default function SystemSecurityLogsView({ branchId }: { branchId?: number
     <div className="bg-white rounded-3xl shadow-xl p-8 border border-slate-100">
       <div className="mb-6 border-b pb-4">
         <h2 className="text-2xl font-bold text-slate-800">
-          {branchId ? t('ශාඛා ක්‍රියාකාරකම් වාර්තා (Branch Activity Logs)') : t('පද්ධති ආරක්ෂක වාර්තා (System Security Logs)')}
+          {branchId
+            ? t('ශාඛා ක්‍රියාකාරකම් වාර්තා (Branch Activity Logs)')
+            : federationName
+              ? `${federationName} — ${t('Security Logs')}`
+              : t('පද්ධති ආරක්ෂක වාර්තා (System Security Logs)')}
         </h2>
         <p className="text-slate-500 text-sm mt-1">
-          {branchId ? t('ශාඛාවේ සියලුම පරිශීලක ක්‍රියාකාරකම් මෙතැනින් බලාගන්න.') : t('පද්ධතියේ සියලුම ආරක්ෂක වාර්තා මෙතැනින් බලාගන්න.')}
+          {branchId
+            ? t('ශාඛාවේ සියලුම පරිශීලක ක්‍රියාකාරකම් මෙතැනින් බලාගන්න.')
+            : federationId
+              ? t('Security and login activity logs for this federation and its societies.')
+              : t('පද්ධතියේ සියලුම ආරක්ෂක වාර්තා මෙතැනින් බලාගන්න.')}
         </p>
       </div>
       

@@ -68,6 +68,20 @@ public class FederationController {
         return ids.isEmpty() ? null : ids.get(0);
     }
 
+    public static Integer resolveCallerFederationScope(jakarta.persistence.EntityManager entityManager) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getName() == null) return null;
+        boolean isFedAdmin = auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_FED_ADMIN".equals(a.getAuthority()));
+        if (!isFedAdmin) return null;
+        List<?> ids = entityManager.createNativeQuery(
+            "SELECT federation_id FROM auth_service.users WHERE username = :uname LIMIT 1")
+            .setParameter("uname", auth.getName())
+            .getResultList();
+        if (ids.isEmpty() || ids.get(0) == null) return null;
+        return ((Number) ids.get(0)).intValue();
+    }
+
     @PostMapping
     public ResponseEntity<?> createFederation(@RequestBody Map<String, String> request) {
         Integer currentTenantId = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
