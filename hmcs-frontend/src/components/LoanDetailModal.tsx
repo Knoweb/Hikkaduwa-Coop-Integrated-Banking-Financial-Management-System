@@ -188,9 +188,7 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
   const currentStageInfo = (() => {
     const defaultInfo = LoanService.STAGE_LABELS[loan.currentStage] || { label: loan.currentStage, labelSi: '', role: '', color: 'bg-slate-100 text-slate-700' };
     if (loan.currentStage === 'STAGE_3_APPROVED') {
-      const typeStr = (loan.loanType?.name || (loan as any).loanTypeStr || '').toLowerCase();
-      const requiresCommittee = typeStr.includes('සේවක') || typeStr.includes('කෙටි');
-      if (!requiresCommittee) {
+      if (!LoanService.requiresLoanCommittee(loan)) {
         return { ...defaultInfo, label: 'Final Approval Granted', labelSi: 'අවසාන අනුමැතිය ලබා දෙන ලදී' };
       }
     }
@@ -918,69 +916,119 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
           )}
 
           {/* ── History Tab ── */}
-          {tab === 'history' && (
-            <div>
-              {loadingHistory ? (
-                <div className="flex items-center justify-center py-16">
-                  <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-                </div>
-              ) : history.length === 0 ? (
-                <div className="text-center py-16 text-slate-400">
-                  <Clock size={40} className="mx-auto mb-3 opacity-30" />
-                  <p className="font-medium">No approval actions yet.</p>
-                </div>
-              ) : (
-                <div className="relative">
-                  <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-slate-200" />
-                  <div className="space-y-4">
-                    {history.map((action, idx) => (
-                      <div key={action.actionId} className="flex gap-5 relative">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 z-10 ${
-                          action.action === 'APPROVED' ? 'bg-emerald-500 text-white' :
-                          action.action === 'REJECTED' ? 'bg-red-500 text-white' :
-                          action.action === 'APPLIED' ? 'bg-blue-500 text-white' :
-                          'bg-slate-400 text-white'
-                        }`}>
-                          {action.action === 'APPROVED' ? <CheckCircle size={16} /> : 
-                           action.action === 'APPLIED' ? <FileText size={16} /> : 
-                           <XCircle size={16} />}
-                        </div>
-                        <div className="flex-1 bg-white rounded-2xl border border-slate-100 p-4 shadow-sm">
-                          <div className="flex items-start justify-between gap-3">
-                            <div>
-                              <p className="font-bold text-slate-800 text-sm">
-                                {action.stage === 'APPLICATION' ? 'ණය ඉල්ලුම්පත (Application)' :
-                                 LoanService.STAGE_LABELS[action.stage]?.labelSi || (action.stage === 'DISBURSED' ? 'මුදා හැර ඇත (Disbursed)' : action.stage)}
-                              </p>
-                              <p className="text-xs text-slate-400 mt-0.5">
-                                {action.actorUsername} • {translateRole(action.actorRole)}
-                              </p>
-                            </div>
-                            <div className="text-right shrink-0">
-                                <span className={`text-[10px] font-black px-2 py-1 rounded-full uppercase ${
-                                  action.action === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 
-                                  action.action === 'APPLIED' ? 'bg-blue-100 text-blue-700' : 
-                                  'bg-red-100 text-red-700'
-                                }`}>{translateAction(action.action)}</span>
-                              <p className="text-[10px] text-slate-400 mt-1 font-mono">{new Date(action.createdAt).toLocaleDateString()}</p>
-                            </div>
-                          </div>
-                            {action.comments && (
-                              <p className="text-xs text-slate-600 mt-2 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100 italic">"{action.comments
-                                .replace('Approved/Recommended by BRANCH_MANAGER', 'ශාඛා කළමනාකරු විසින් අනුමත/නිර්දේශ කරන ලදී')
-                                .replace('Approved/Recommended by LOAN_COMMITTEE', 'Loan Committee විසින් අනුමත/නිර්දේශ කරන ලදී')
-                                .replace('Rejected by BRANCH_MANAGER', 'ශාඛා කළමනාකරු විසින් ප්‍රතික්ෂේප කරන ලදී')
-                                .replace(/Loan disbursed \(CASH\)\. Account No:/, 'ණය මුදල මුදා හැරියා (මුදලින්). ගිණුම් අංකය:')
-                                .replace(/Loan disbursed\. Account No:/, 'ණය මුදල මුදා හැරියා. ගිණුම් අංකය:')}"</p>
-                            )}
-                        </div>
-                      </div>
-                    ))}
+          {tab === 'history' && (() => {
+            const pendingStageEntry =
+              loan.status === 'PENDING' &&
+              (loan.currentStage === 'STAGE_1_MANAGER_APPROVAL' || loan.currentStage === 'STAGE_2_LOAN_COMMITTEE_APPROVAL')
+                ? {
+                    title:
+                      loan.currentStage === 'STAGE_2_LOAN_COMMITTEE_APPROVAL'
+                        ? t('ණය කමිටු අනුමැතිය බලාපොරොත්තුවෙන් (Pending Loan Committee Approval)')
+                        : t('කළමනාකාර අනුමැතිය බලාපොරොත්තුවෙන් (Pending Branch Manager Approval)'),
+                    actorRole: LoanService.STAGE_LABELS[loan.currentStage]?.role || '',
+                    badge: t('පොරොත්තු (PENDING)'),
+                    note:
+                      loan.currentStage === 'STAGE_2_LOAN_COMMITTEE_APPROVAL'
+                        ? t('ණය කමිටුවේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.')
+                        : t('ශාඛා කළමනාකරුගේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.'),
+                  }
+                : (loan.status === 'APPROVED' && loan.currentStage === 'STAGE_3_APPROVED')
+                ? {
+                    title: t('මුදල් නිකුත් කිරීම බලාපොරොත්තුවෙන් (Pending Disbursement)'),
+                    actorRole: 'BRANCH_MANAGER',
+                    badge: t('පොරොත්තු (PENDING)'),
+                    note: t('අනුමැතිය හිමිවී ඇති අතර ණය මුදල මුදා හැරීමට නියමිතයි.'),
+                  }
+                : null;
+
+            return (
+              <div>
+                {loadingHistory ? (
+                  <div className="flex items-center justify-center py-16">
+                    <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                ) : history.length === 0 && !pendingStageEntry ? (
+                  <div className="text-center py-16 text-slate-400">
+                    <Clock size={40} className="mx-auto mb-3 opacity-30" />
+                    <p className="font-medium">No approval actions yet.</p>
+                  </div>
+                ) : (
+                  <div className="relative">
+                    <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-slate-200" />
+                    <div className="space-y-4">
+                      {history.map((action) => (
+                        <div key={action.actionId} className="flex gap-5 relative">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 z-10 ${
+                            action.action === 'APPROVED' ? 'bg-emerald-500 text-white' :
+                            action.action === 'REJECTED' ? 'bg-red-500 text-white' :
+                            action.action === 'APPLIED' ? 'bg-blue-500 text-white' :
+                            'bg-slate-400 text-white'
+                          }`}>
+                            {action.action === 'APPROVED' ? <CheckCircle size={16} /> : 
+                             action.action === 'APPLIED' ? <FileText size={16} /> : 
+                             <XCircle size={16} />}
+                          </div>
+                          <div className="flex-1 bg-white rounded-2xl border border-slate-100 p-4 shadow-sm">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <p className="font-bold text-slate-800 text-sm">
+                                  {action.stage === 'APPLICATION' ? 'ණය ඉල්ලුම්පත (Application)' :
+                                   LoanService.STAGE_LABELS[action.stage]?.labelSi || (action.stage === 'DISBURSED' ? 'මුදා හැර ඇත (Disbursed)' : action.stage)}
+                                </p>
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                  {action.actorUsername} • {translateRole(action.actorRole)}
+                                </p>
+                              </div>
+                              <div className="text-right shrink-0">
+                                  <span className={`text-[10px] font-black px-2 py-1 rounded-full uppercase ${
+                                    action.action === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 
+                                    action.action === 'APPLIED' ? 'bg-blue-100 text-blue-700' : 
+                                    'bg-red-100 text-red-700'
+                                  }`}>{translateAction(action.action)}</span>
+                                <p className="text-[10px] text-slate-400 mt-1 font-mono">{new Date(action.createdAt).toLocaleDateString()}</p>
+                              </div>
+                            </div>
+                              {action.comments && (
+                                <p className="text-xs text-slate-600 mt-2 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100 italic">"{action.comments
+                                  .replace('Approved/Recommended by BRANCH_MANAGER', 'ශාඛා කළමනාකරු විසින් අනුමත/නිර්දේශ කරන ලදී')
+                                  .replace('Approved/Recommended by LOAN_COMMITTEE', 'Loan Committee විසින් අනුමත/නිර්දේශ කරන ලදී')
+                                  .replace('Rejected by BRANCH_MANAGER', 'ශාඛා කළමනාකරු විසින් ප්‍රතික්ෂේප කරන ලදී')
+                                  .replace(/Loan disbursed \(CASH\)\. Account No:/, 'ණය මුදල මුදා හැරියා (මුදලින්). ගිණුම් අංකය:')
+                                  .replace(/Loan disbursed\. Account No:/, 'ණය මුදල මුදා හැරියා. ගිණුම් අංකය:')}"</p>
+                              )}
+                          </div>
+                        </div>
+                      ))}
+
+                      {pendingStageEntry && (
+                        <div className="flex gap-5 relative">
+                          <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 z-10 bg-amber-500 text-white shadow-sm shadow-amber-200">
+                            <Clock size={16} />
+                          </div>
+                          <div className="flex-1 bg-amber-50/40 rounded-2xl border border-amber-200 p-4 shadow-sm">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <p className="font-bold text-slate-800 text-sm">{pendingStageEntry.title}</p>
+                                <p className="text-xs text-slate-500 mt-0.5">{translateRole(pendingStageEntry.actorRole)}</p>
+                              </div>
+                              <div className="text-right shrink-0">
+                                <span className="text-[10px] font-black px-2.5 py-1 rounded-full uppercase bg-amber-100 text-amber-800 border border-amber-200">
+                                  {pendingStageEntry.badge}
+                                </span>
+                              </div>
+                            </div>
+                            <p className="text-xs text-amber-900/80 mt-2 bg-white/80 rounded-lg px-3 py-2 border border-amber-100 italic">
+                              {pendingStageEntry.note}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         {/* Footer Actions */}

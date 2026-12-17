@@ -248,6 +248,31 @@ const translations: Translations = {
   'Deactivate': { en: 'Deactivate', si: 'අක්‍රිය කරන්න' },
   'Activate': { en: 'Activate', si: 'සක්‍රිය කරන්න' },
   'Registered customers': { en: 'Registered customers', si: 'ලියාපදිංචි ගනුදෙනුකරුවන්' },
+  'ණය කමිටු අනුමැතිය බලාපොරොත්තුවෙන් (Pending Loan Committee Approval)': {
+    en: 'Pending Loan Committee Approval',
+    si: 'ණය කමිටු අනුමැතිය බලාපොරොත්තුවෙන්'
+  },
+  'කළමනාකාර අනුමැතිය බලාපොරොත්තුවෙන් (Pending Branch Manager Approval)': {
+    en: 'Pending Branch Manager Approval',
+    si: 'කළමනාකාර අනුමැතිය බලාපොරොත්තුවෙන්'
+  },
+  'මුදල් නිකුත් කිරීම බලාපොරොත්තුවෙන් (Pending Disbursement)': {
+    en: 'Pending Disbursement',
+    si: 'මුදල් නිකුත් කිරීම බලාපොරොත්තුවෙන්'
+  },
+  'පොරොත්තු (PENDING)': { en: 'PENDING', si: 'පොරොත්තු (PENDING)' },
+  'ණය කමිටුවේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.': {
+    en: 'Awaiting Loan Committee approval.',
+    si: 'ණය කමිටුවේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.'
+  },
+  'ශාඛා කළමනාකරුගේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.': {
+    en: 'Awaiting Branch Manager approval.',
+    si: 'ශාඛා කළමනාකරුගේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.'
+  },
+  'අනුමැතිය හිමිවී ඇති අතර ණය මුදල මුදා හැරීමට නියමිතයි.': {
+    en: 'Approved and awaiting disbursement.',
+    si: 'අනුමැතිය හිමිවී ඇති අතර ණය මුදල මුදා හැරීමට නියමිතයි.'
+  },
   'HMCS Bank': { en: 'HMCS Bank', si: 'HMCS බැංකුව' },
   'System Administration': { en: 'System Administration', si: 'පද්ධති පරිපාලනය' },
   'Live Branch Network — Click to Manage': { en: 'Live Branch Network — Click to Manage', si: 'සජීවී ශාඛා ජාලය — කළමනාකරණය කිරීමට ක්ලික් කරන්න' },
@@ -1414,7 +1439,14 @@ const tamilDict: Record<string, string> = {
   "Activate": "செயல்படுத்து",
   "Delete": "நீக்கு",
   "Branch Staff": "கிளை ஊழியர்கள்",
-  "Registered customers": "பதிவுசெய்யப்பட்ட வாடிக்கையாளர்கள்"
+  "Registered customers": "பதிவுசெய்யப்பட்ட வாடிக்கையாளர்கள்",
+  "ණය කමිටු අනුමැතිය බලාපොරොත්තුවෙන් (Pending Loan Committee Approval)": "கடன் குழு அனுமதி நிலுவையில் உள்ளது (Pending Loan Committee Approval)",
+  "කළමනාකාර අනුමැතිය බලාපොරොත්තුවෙන් (Pending Branch Manager Approval)": "கிளை முகாமையாளர் அனுமதி நிலுவையில் உள்ளது (Pending Branch Manager Approval)",
+  "මුදල් නිකුත් කිරීම බලාපොරොත්තුවෙන් (Pending Disbursement)": "பணம் வழங்குதல் நிலுவையில் உள்ளது (Pending Disbursement)",
+  "පොරොත්තු (PENDING)": "நிலுவையில் (PENDING)",
+  "ණය කමිටුවේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.": "கடன் குழுவின் அனுமதிக்காக காத்திருக்கிறது.",
+  "ශාඛා කළමනාකරුගේ අනුමැතිය ලැබෙන තෙක් පොරොත්තුවෙන් පවතී.": "கிளை முகாமையாளரின் அனுமதிக்காக காத்திருக்கிறது.",
+  "අනුමැතිය හිමිවී ඇති අතර ණය මුදල මුදා හැරීමට නියමිතයි.": "அனுமதி வழங்கப்பட்டு பணம் வழங்கப்படுவதற்காக காத்திருக்கிறது."
 };
 
 interface LanguageContextType {

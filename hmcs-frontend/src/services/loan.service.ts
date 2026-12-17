@@ -329,6 +329,22 @@ export const STAGE_LABELS: Record<string, { label: string; labelSi: string; role
   DISBURSED:                       { label: 'Disbursed',                   labelSi: 'මුදා හැර ඇත',                          role: '', color: 'bg-indigo-100 text-indigo-700' },
 };
 
+export const requiresLoanCommittee = (loanOrType: any): boolean => {
+  const typeObj = loanOrType?.loanType || loanOrType;
+  const name = (typeObj?.name || loanOrType?.loanTypeStr || '').toLowerCase();
+  const desc = (typeObj?.description || '').toLowerCase();
+  const combined = `${name} ${desc}`;
+  return (
+    combined.includes('සේවක') ||
+    combined.includes('කෙටි') ||
+    combined.includes('ක්ෂණික') ||
+    combined.includes('employee') ||
+    combined.includes('short_term') ||
+    combined.includes('short term') ||
+    combined.includes('instant')
+  );
+};
+
 // ── Field Officer Workflows ───────────────────────────────────────────────────
 
 export const assignEvaluator = async (loanId: string, evaluatorId: string): Promise<Loan> => {

@@ -717,7 +717,7 @@ function LoanReviewModal({ loan, onClose, onAction }: { loan: LoanService.Loan; 
                 <button onClick={() => handle('approve')} disabled={loading}
                   className="px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm shadow transition disabled:opacity-60">
                   {loading ? '...' : (
-                    (loan.loanType?.name?.includes('සේවක') || loan.loanType?.name?.includes('කෙටි') || (loan as any).loanTypeStr?.includes('සේවක') || (loan as any).loanTypeStr?.includes('කෙටි')) && loan.currentStage === 'STAGE_1_MANAGER_APPROVAL'
+                    LoanService.requiresLoanCommittee(loan) && loan.currentStage === 'STAGE_1_MANAGER_APPROVAL'
                       ? t('ණය කමිටුවට වෙත යවන්න (Send to Loan Committee)')
                       : t('✓ අනුමත කරන්න (Approve)')
                   )}
@@ -947,10 +947,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
   if (activeTab === 'loans' || activeTab === 'approvals' || activeTab === 'committee-approved') {
     const isCommitteeApprovedTab = activeTab === 'committee-approved';
 
-    const requiresCommittee = (l: any) => {
-      const typeStr = (l.loanType?.name || l.loanTypeStr || '').toLowerCase();
-      return typeStr.includes('සේවක') || typeStr.includes('කෙටි');
-    };
+    const requiresCommittee = (l: any) => LoanService.requiresLoanCommittee(l);
 
     let displayedLoans = [];
     if (isCommitteeApprovedTab) {
@@ -1075,7 +1072,7 @@ function BranchManagerView({ activeTab, setTab, readOnly }: { activeTab: string;
                       )}
                     </td>
                     <td className="px-5 py-3 text-center text-xs font-semibold text-indigo-600">
-                      {l.currentStage === 'STAGE_3_APPROVED' && !((l.loanType?.name || (l as any).loanTypeStr || '').toLowerCase().includes('සේවක') || (l.loanType?.name || (l as any).loanTypeStr || '').toLowerCase().includes('කෙටි'))
+                      {l.currentStage === 'STAGE_3_APPROVED' && !LoanService.requiresLoanCommittee(l)
                         ? t('අවසාන අනුමැතිය ලබා දෙන ලදී')
                         : t(LoanService.STAGE_LABELS[l.currentStage]?.labelSi || (l.currentStage === 'DISBURSED' ? 'නිකුත් කර ඇත' : l.currentStage))}
                     </td>
@@ -2549,10 +2546,7 @@ function CustomerServiceView({ activeTab, onTabChange, readOnly, confirmDialog, 
     const committeeApprovedCount = loans.filter(l => l.status === 'APPROVED').length;
     const totalLoanAmount = loans.reduce((sum, l) => sum + (Number(l.requestedAmount) || 0), 0);
     
-    const requiresCommittee = (l: any) => {
-      const typeStr = (l.loanType?.name || l.loanTypeStr || '').toLowerCase();
-      return typeStr.includes('සේවක') || typeStr.includes('කෙටි');
-    };
+    const requiresCommittee = (l: any) => LoanService.requiresLoanCommittee(l);
 
     const overdueSavedIds = new Set<string>(JSON.parse(localStorage.getItem('hmcs_overdue_loans') || '[]'));
 
@@ -7270,11 +7264,7 @@ export default function BranchDashboard({ overrideActiveTab, hideSidebar, overri
           const pending = myLoans.filter((l: any) => l.currentStage === 'STAGE_1_MANAGER_APPROVAL' && l.status === 'PENDING');
           setPendingApprovalsCount(pending.length);
           
-          const requiresCommittee = (l: any) => {
-            const typeStr = (l.loanType?.name || l.loanTypeStr || '').toLowerCase();
-            return typeStr.includes('සේවක') || typeStr.includes('කෙටි');
-          };
-          const committee = myLoans.filter((l: any) => l.currentStage === 'STAGE_3_APPROVED' && l.status === 'APPROVED' && requiresCommittee(l));
+          const committee = myLoans.filter((l: any) => l.currentStage === 'STAGE_3_APPROVED' && l.status === 'APPROVED' && LoanService.requiresLoanCommittee(l));
           setCommitteeApprovedCount(committee.length);
           
           if (pending.length > 0) {

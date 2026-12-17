@@ -386,6 +386,23 @@ public class LoanService {
         return "";
     }
 
+    private boolean requiresLoanCommittee(com.hmcs.loan.entity.LoanType loanType) {
+        if (loanType == null) return false;
+        String code = getLoanTypeCode(loanType);
+        String name = loanType.getName() != null ? loanType.getName() : "";
+        String desc = loanType.getDescription() != null ? loanType.getDescription().toUpperCase() : "";
+        return code.contains("EMPLOYEE")
+                || code.contains("SHORT_TERM")
+                || code.contains("INSTANT")
+                || name.contains("සේවක")
+                || name.contains("කෙටි")
+                || name.contains("ක්ෂණික")
+                || desc.contains("EMPLOYEE")
+                || desc.contains("SHORT TERM")
+                || desc.contains("SHORT_TERM")
+                || desc.contains("INSTANT");
+    }
+
     public List<Loan> getInsuranceReportLoans(String monthStr, Integer branchId) {
         List<Loan> allLoans = loanRepository.findAll();
         if (branchId != null) {
@@ -475,14 +492,9 @@ public class LoanService {
         String nextStage = WORKFLOW_STAGES.get(currentIdx + 1);
 
         // Custom workflow logic: 
-        // Only "සේවක ණය" and "කෙටි ණය" go to Loan Committee. Others skip to APPROVED.
-        if ("STAGE_2_LOAN_COMMITTEE_APPROVAL".equals(nextStage)) {
-            String code = getLoanTypeCode(loan.getLoanType());
-            boolean requiresCommittee = code.contains("EMPLOYEE") || code.contains("SHORT_TERM");
-            
-            if (!requiresCommittee) {
-                nextStage = "STAGE_3_APPROVED"; // Skip committee
-            }
+        // "සේවක ණය", "කෙටි ණය", and "ක්ෂණික ණය" go to Loan Committee. Others skip to APPROVED.
+        if ("STAGE_2_LOAN_COMMITTEE_APPROVAL".equals(nextStage) && !requiresLoanCommittee(loan.getLoanType())) {
+            nextStage = "STAGE_3_APPROVED"; // Skip committee
         }
 
         loan.setCurrentStage(nextStage);
