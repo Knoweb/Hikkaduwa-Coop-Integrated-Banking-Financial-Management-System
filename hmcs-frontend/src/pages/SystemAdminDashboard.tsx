@@ -1166,6 +1166,15 @@ function TenantsTab() {
                       <button onClick={() => { setViewTenantId(org.organizationId); setViewTenantName(org.name); }} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition flex items-center gap-1">
                         <Eye size={14} /> View
                       </button>
+                      {org.organizationId > 1 && (
+                        <button
+                          onClick={() => confirmAndDeleteOrganization(org, async () => { await Promise.all([fetchTenants(), fetchFederations()]); })}
+                          className="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition flex items-center gap-1"
+                          title="Delete Society"
+                        >
+                          <Trash2 size={14} /> Delete
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -1179,6 +1188,51 @@ function TenantsTab() {
 
     </div>
   );
+}
+
+// ── Shared Organization Delete Confirmation Helper ────────────────────────────
+async function confirmAndDeleteOrganization(org: any, onDeleted: () => Promise<any> | void) {
+  const result = await Swal.fire({
+    title: `Delete Society "${org.name}"?`,
+    html: `
+      <div style="text-align:left;font-size:13px;line-height:1.5;color:#475569;">
+        <p style="margin-bottom:8px;">This will permanently remove <strong>${org.name}</strong> (<code>${org.subdomain}</code>), its branches, staff logins, and default settings.</p>
+        <p style="margin-bottom:8px;color:#b45309;font-weight:600;">Only societies with zero members, accounts, loans, or pawning records can be deleted.</p>
+        <p>Type <strong>${org.name}</strong> below to confirm:</p>
+      </div>
+    `,
+    icon: 'warning',
+    input: 'text',
+    inputPlaceholder: org.name,
+    showCancelButton: true,
+    confirmButtonColor: '#dc2626',
+    confirmButtonText: 'Permanently Delete',
+    cancelButtonText: 'Cancel',
+    inputValidator: (value) => {
+      if (!value || value.trim() !== org.name.trim()) {
+        return `Please type "${org.name}" exactly to confirm deletion.`;
+      }
+      return null;
+    },
+  });
+
+  if (!result.isConfirmed) return;
+
+  try {
+    await AuthService.deleteOrganization(org.organizationId);
+    await onDeleted();
+    Swal.fire({
+      title: 'Deleted',
+      text: `${org.name} has been permanently deleted.`,
+      icon: 'success',
+      timer: 2000,
+      showConfirmButton: false,
+    });
+  } catch (err: any) {
+    const data = err?.response?.data;
+    const msg = typeof data === 'string' ? data : (data?.message || 'Failed to delete society');
+    Swal.fire('Cannot Delete Society', msg, 'error');
+  }
 }
 
 // ── Shared Live System Status Helpers ─────────────────────────────────────────
@@ -1301,6 +1355,37 @@ function FederationOverviewTab({
       .then(res => setSocieties(Array.isArray(res.data) ? res.data : []))
       .catch(err => console.error('Failed to load societies', err))
       .finally(() => setLoading(false));
+  };
+
+  const handleToggleSocietyStatus = async (org: any) => {
+    if (!effectiveFedId) return;
+    const isActive = org.status === 'ACTIVE';
+    const nextStatus = isActive ? 'INACTIVE' : 'ACTIVE';
+    const result = await Swal.fire({
+      title: isActive ? `${t('Deactivate')} ${org.name}?` : `${t('Activate')} ${org.name}?`,
+      text: isActive
+        ? 'All users in this society will be logged out and blocked from logging in until reactivated.'
+        : 'Users in this society will be able to log in again.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: isActive ? '#dc2626' : '#059669',
+      confirmButtonText: isActive ? t('Deactivate') : t('Activate'),
+    });
+    if (!result.isConfirmed) return;
+    try {
+      await AuthService.updateOrganizationStatus(org.organizationId, nextStatus);
+      await loadSocieties(effectiveFedId);
+      Swal.fire({
+        title: 'Success',
+        text: `${org.name} is now ${nextStatus}.`,
+        icon: 'success',
+        timer: 1800,
+        showConfirmButton: false,
+      });
+    } catch (err: any) {
+      const msg = err?.response?.data || 'Failed to update society status';
+      Swal.fire('Error', typeof msg === 'string' ? msg : 'Failed to update society status', 'error');
+    }
   };
 
   useEffect(() => {
@@ -1459,9 +1544,17 @@ function FederationOverviewTab({
               const g = BRANCH_GLOWS[idx % BRANCH_GLOWS.length];
               const isActive = org.status === 'ACTIVE';
               return (
-                <button
+                <div
                   key={org.organizationId}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => onSelectTenant(org)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectTenant(org);
+                    }
+                  }}
                   style={{
                     background: g.bg,
                     border: `1.5px solid ${g.border}`,
@@ -1493,13 +1586,42 @@ function FederationOverviewTab({
                   </div>
                   <p className="font-semibold text-slate-800 text-sm mb-0.5">{t(org.name)}</p>
                   <p className="text-xs text-slate-400 mb-3 font-mono">{org.subdomain}</p>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold px-2 py-1 rounded-lg bg-white/70 text-slate-600">
                       {t('Society Admin')}
                     </span>
-                    <ChevronRight size={14} style={{ color: g.badge }} />
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={e => {
+                          e.stopPropagation();
+                          handleToggleSocietyStatus(org);
+                        }}
+                        className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-white/85 transition ${
+                          isActive
+                            ? 'border-red-200 text-red-600 hover:bg-red-50'
+                            : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50'
+                        }`}
+                      >
+                        {isActive ? t('Deactivate') : t('Activate')}
+                      </button>
+                      {org.organizationId > 1 && effectiveFedId && (
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            confirmAndDeleteOrganization(org, () => loadSocieties(effectiveFedId));
+                          }}
+                          className="p-1.5 rounded-lg border border-red-200 text-red-600 bg-white/85 hover:bg-red-50 transition"
+                          title={t('Delete')}
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      )}
+                      <ChevronRight size={14} style={{ color: g.badge }} />
+                    </div>
                   </div>
-                </button>
+                </div>
               );
             })}
             <button

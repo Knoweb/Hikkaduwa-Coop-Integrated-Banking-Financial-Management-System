@@ -166,13 +166,27 @@ public class OrganizationController {
     @PutMapping("/{id}/status")
     @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody java.util.Map<String, String> body) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        boolean isAuthorized = auth != null && auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_PLATFORM_ADMIN".equals(a.getAuthority()) || "ROLE_FED_ADMIN".equals(a.getAuthority()));
+        if (!isAuthorized) {
+            return ResponseEntity.status(403).body("Only PLATFORM_ADMIN or FED_ADMIN can update organization status");
+        }
+
         String newStatus = body.get("status");
         if (newStatus == null) {
             return ResponseEntity.badRequest().body("Status is required");
         }
         String normalizedStatus = newStatus.trim().toUpperCase();
+        if (!"ACTIVE".equals(normalizedStatus) && !"INACTIVE".equals(normalizedStatus)) {
+            return ResponseEntity.badRequest().body("Status must be ACTIVE or INACTIVE");
+        }
 
+        Integer scopedFedId = FederationController.resolveCallerFederationScope(jdbcTemplate);
         return organizationRepository.findById(id).map(org -> {
+            if (scopedFedId != null && !scopedFedId.equals(org.getFederationId())) {
+                return ResponseEntity.status(403).body("You can only manage societies within your own federation");
+            }
             org.setStatus(normalizedStatus);
             organizationRepository.save(org);
             if (!"ACTIVE".equals(normalizedStatus) && id > 0) {
@@ -180,6 +194,75 @@ public class OrganizationController {
             }
             return ResponseEntity.ok(org);
         }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    @org.springframework.transaction.annotation.Transactional
+    public ResponseEntity<?> deleteOrganization(@PathVariable Integer id) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        boolean isAuthorized = auth != null && auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_PLATFORM_ADMIN".equals(a.getAuthority()) || "ROLE_FED_ADMIN".equals(a.getAuthority()));
+        if (!isAuthorized) {
+            return ResponseEntity.status(403).body("Only PLATFORM_ADMIN or FED_ADMIN can delete organizations");
+        }
+
+        if (id == null || id <= 0 || id == 1) {
+            return ResponseEntity.badRequest().body("System template organization cannot be deleted");
+        }
+
+        Optional<Organization> orgOpt = organizationRepository.findById(id);
+        if (orgOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        Organization org = orgOpt.get();
+
+        Integer scopedFedId = FederationController.resolveCallerFederationScope(jdbcTemplate);
+        if (scopedFedId != null && !scopedFedId.equals(org.getFederationId())) {
+            return ResponseEntity.status(403).body("You can only delete societies within your own federation");
+        }
+
+        List<String> financialTables = List.of(
+            "member_service.members",
+            "account_service.savings_accounts",
+            "account_service.fixed_deposits",
+            "account_service.transactions",
+            "account_service.pending_approvals",
+            "loan_service.loans",
+            "pawning_service.pawn_tickets"
+        );
+        for (String table : financialTables) {
+            if (countByTenant(table, id) > 0) {
+                return ResponseEntity.status(409).body(
+                    "Cannot delete society because it already has financial records. Please use Deactivate instead.");
+            }
+        }
+
+        List<String> seededTables = List.of(
+            "account_service.scheduler_logs",
+            "account_service.savings_account_type",
+            "account_service.fixed_deposit_types",
+            "loan_service.loan_types",
+            "pawning_service.pawning_settings",
+            "auth_service.users",
+            "auth_service.branches"
+        );
+        for (String table : seededTables) {
+            jdbcTemplate.update("DELETE FROM " + table + " WHERE tenant_id = ?", id);
+        }
+
+        organizationRepository.delete(org);
+        return ResponseEntity.ok(java.util.Map.of("message", "Society deleted successfully"));
+    }
+
+    private long countByTenant(String table, Integer tenantId) {
+        try {
+            Long count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM " + table + " WHERE tenant_id = ?",
+                Long.class, tenantId);
+            return count != null ? count : 0L;
+        } catch (Exception ignored) {
+            return 0L;
+        }
     }
 
     @PutMapping("/{id}/federation")

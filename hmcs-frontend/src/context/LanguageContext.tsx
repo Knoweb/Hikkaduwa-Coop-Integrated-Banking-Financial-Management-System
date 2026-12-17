@@ -245,6 +245,8 @@ const translations: Translations = {
   'Societies & Admins': { en: 'Societies & Admins', si: 'සමිති සහ පරිපාලකයින්' },
   'Security Logs': { en: 'Security Logs', si: 'ආරක්ෂක වාර්තා' },
   'Security and login activity logs for this federation and its societies.': { en: 'Security and login activity logs for this federation and its societies.', si: 'මෙම සම්මේලනය සහ එහි සමිති සඳහා ආරක්ෂක සහ පිවිසුම් වාර්තා.' },
+  'Deactivate': { en: 'Deactivate', si: 'අක්‍රිය කරන්න' },
+  'Activate': { en: 'Activate', si: 'සක්‍රිය කරන්න' },
   'HMCS Bank': { en: 'HMCS Bank', si: 'HMCS බැංකුව' },
   'System Administration': { en: 'System Administration', si: 'පද්ධති පරිපාලනය' },
   'Live Branch Network — Click to Manage': { en: 'Live Branch Network — Click to Manage', si: 'සජීවී ශාඛා ජාලය — කළමනාකරණය කිරීමට ක්ලික් කරන්න' },
@@ -1406,7 +1408,10 @@ const tamilDict: Record<string, string> = {
   "Pending": "நிலுவையில்",
   "Societies & Admins": "சங்கங்கள் மற்றும் நிர்வாகிகள்",
   "Security Logs": "பாதுகாப்பு பதிவுகள்",
-  "Security and login activity logs for this federation and its societies.": "இந்த கூட்டமைப்பு மற்றும் அதன் சங்கங்களுக்கான பாதுகாப்பு மற்றும் உள்நுழைவு பதிவுகள்."
+  "Security and login activity logs for this federation and its societies.": "இந்த கூட்டமைப்பு மற்றும் அதன் சங்கங்களுக்கான பாதுகாப்பு மற்றும் உள்நுழைவு பதிவுகள்.",
+  "Deactivate": "செயலிழக்கச் செய்",
+  "Activate": "செயல்படுத்து",
+  "Delete": "நீக்கு"
 };
 
 interface LanguageContextType {

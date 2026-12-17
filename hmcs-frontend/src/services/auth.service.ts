@@ -237,7 +237,12 @@ export const createLoanCommittee = async (organizationId: number, data: any): Pr
 };
 
 export const updateOrganizationStatus = async (organizationId: number, status: string): Promise<any> => {
-  const response = await axios.put(API_URL + `organizations/${organizationId}/status`, { status }, { headers: authHeader() });
+  const response = await axios.put(API_URL + `organizations/${organizationId}/status`, { status }, { headers: authHeader(0) });
+  return response.data;
+};
+
+export const deleteOrganization = async (organizationId: number): Promise<any> => {
+  const response = await axios.delete(API_URL + `organizations/${organizationId}`, { headers: authHeader(0) });
   return response.data;
 };
 
