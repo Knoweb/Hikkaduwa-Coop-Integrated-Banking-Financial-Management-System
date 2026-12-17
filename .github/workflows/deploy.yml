@@ -30,7 +30,7 @@ jobs:
 
       - name: Deploy to Primary Server (Singapore)
         run: |
-          ssh -o ConnectTimeout=15 root@143.198.211.244 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && COMPOSE_PARALLEL_LIMIT=2 FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=143-198-211-244.sslip.io RAW_IP=143.198.211.244 docker compose -f docker-compose.yml -f docker-compose.ssl.yml -f docker-compose.replication.yml up -d --build --remove-orphans"
+          ssh -o ConnectTimeout=15 root@143.198.211.244 "cd /root/hmcs && git fetch origin && git reset --hard origin/main && git clean -fd && chmod +x /root/hmcs/scripts/*.sh && cp /root/hmcs/hmcs-backend/.env /root/hmcs/.env && COMPOSE_PARALLEL_LIMIT=2 FRONTEND_PORT=127.0.0.1:5173 SITE_DOMAIN=143-198-211-244.sslip.io RAW_IP=143.198.211.244 docker compose -f docker-compose.yml -f docker-compose.ssl.yml -f docker-compose.replication.yml up -d --build --remove-orphans"
 
       - name: Deploy to DR Server (Bangalore)
         continue-on-error: true

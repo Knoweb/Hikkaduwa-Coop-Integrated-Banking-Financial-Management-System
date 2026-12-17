@@ -4,6 +4,16 @@
 # Complies with SL CERT Section 4 (i, j) - Database Security & Backups
 # ==============================================================================
 
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HMCS_ROOT="$(dirname "$SCRIPT_DIR")"
+if [ -f "$HMCS_ROOT/.env" ]; then
+    set -a
+    . "$HMCS_ROOT/.env"
+    set +a
+fi
+
 # Configuration
 DB_CONTAINER="hmcs-postgres"
 DB_USER="hmcs_app"
@@ -27,7 +37,7 @@ echo "=========================================================="
 record_backup_status() {
     local status="$1"
     local details="$2"
-    docker exec -i "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=0 -q -c \
+    docker exec -i -e PGPASSWORD="${DB_PASSWORD:-}" "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=0 -q -c \
         "INSERT INTO account_service.scheduler_logs (id, tenant_id, task_name, execution_time, status, details) VALUES (gen_random_uuid(), 0, 'DAILY_BACKUP', NOW(), '$status', '$details');" \
         >/dev/null 2>&1 || true
 }
@@ -38,10 +48,11 @@ chmod 700 "$BACKUP_DIR"
 
 # 2. Dump the database using Docker
 echo "[1/4] Dumping database from container $DB_CONTAINER..."
-if docker exec $DB_CONTAINER pg_dump -U $DB_USER $DB_NAME > "$BACKUP_FILE"; then
+if docker exec -e PGPASSWORD="${DB_PASSWORD:-}" "$DB_CONTAINER" pg_dump -U "$DB_USER" "$DB_NAME" > "$BACKUP_FILE"; then
     echo "      -> Database dump successful."
 else
     echo "      -> ERROR: Database dump failed!"
+    rm -f "$BACKUP_FILE"
     record_backup_status "FAILED" "Database dump failed"
     exit 1
 fi
@@ -65,20 +76,20 @@ rm -f "$BACKUP_FILE"
 DR_SERVER_IP="168.144.216.11"
 BACKUP_DETAILS="Local encrypted backup completed"
 echo "[4/5] Transferring encrypted backup to DR server ($DR_SERVER_IP)..."
-if scp -o StrictHostKeyChecking=no "$ENCRYPTED_FILE" root@$DR_SERVER_IP:"$BACKUP_DIR/"; then
+if scp -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no "$ENCRYPTED_FILE" root@$DR_SERVER_IP:"$BACKUP_DIR/"; then
     echo "      -> Transfer successful."
     BACKUP_DETAILS="Encrypted backup + DR sync completed"
 else
-    echo "      -> ERROR: Transfer to DR server failed!"
-    BACKUP_DETAILS="Local encrypted backup saved; DR sync failed"
+    echo "      -> ERROR: Transfer to DR server failed (local encrypted backup kept)."
+    BACKUP_DETAILS="Local encrypted backup saved; DR sync skipped/unreachable"
     # We won't exit here, so local cleanup still happens
 fi
 
 # 6. Clean up old backups (SL CERT Section 4.j - Retention Policy)
 echo "[5/5] Applying retention policy (Keeping last $RETENTION_DAYS days)..."
 find "$BACKUP_DIR" -type f -name "*.enc" -mtime +$RETENTION_DAYS -exec rm -f {} \;
-ssh -o StrictHostKeyChecking=no root@$DR_SERVER_IP "find $BACKUP_DIR -type f -name '*.enc' -mtime +$RETENTION_DAYS -exec rm -f {} \;"
-echo "      -> Old backups cleaned up locally and remotely."
+ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no root@$DR_SERVER_IP "find $BACKUP_DIR -type f -name '*.enc' -mtime +$RETENTION_DAYS -exec rm -f {} \;" >/dev/null 2>&1 || true
+echo "      -> Old backups cleaned up."
 
 record_backup_status "SUCCESS" "$BACKUP_DETAILS"
 
