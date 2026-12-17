@@ -1907,12 +1907,16 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
   const [showForm, setShowForm] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [editingUser, setEditingUser] = useState<AuthService.UserDTO | null>(null);
-  const [form, setForm] = useState({ username: '', fullName: '', password: '', role: 'TELLER', email: '', mfaType: 'NONE' });
+  const [form, setForm] = useState({ username: '', fullName: '', password: '', role: 'BRANCH_MANAGER', email: '', mfaType: 'NONE' });
   const [qrModal, setQrModal] = useState<{show: boolean, username: string, secret: string}>({show: false, username: '', secret: ''});
   const [error, setError] = useState('');
   const [roles, setRoles] = useState<string[]>([]);
   const [config, setConfig] = useState({ name: branch.branchName, location: branch.location || '', status: branch.status });
   const [savingConfig, setSavingConfig] = useState(false);
+
+  const availableBranchRoles = roles.filter(
+    r => !['PLATFORM_ADMIN', 'FED_ADMIN', 'ORGANIZATION_ADMIN', 'AUDITOR', 'BANK_SERVICE_MANAGER', 'LOAN_COMMITTEE', 'TELLER', 'VALUER'].includes(r)
+  );
 
   const handleSaveConfig = async () => {
     try {
@@ -1940,7 +1944,22 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
 
   const branchUsers = allUsers.filter(u => u.branchId === branch.branchId && u.role !== 'ORGANIZATION_ADMIN' && u.role !== 'AUDITOR');
 
+  const resetUserForm = () => {
+    setForm({
+      username: '',
+      fullName: '',
+      password: '',
+      role: availableBranchRoles[0] || 'BRANCH_MANAGER',
+      email: '',
+      mfaType: 'NONE',
+    });
+    setEditingUser(null);
+    setShowPassword(false);
+    setError('');
+  };
+
   const startEdit = (u: AuthService.UserDTO) => {
+    setError('');
     setEditingUser(u);
     setForm({ username: u.username, fullName: u.fullName, password: '', role: u.role, email: u.email || '', mfaType: u.mfaType || 'NONE' });
     setShowPassword(false);
@@ -1990,9 +2009,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
           mfaType: form.mfaType
         });
       }
-      setForm({ username: '', fullName: '', password: '', role: 'TELLER', email: '', mfaType: 'NONE' });
-      setEditingUser(null);
-      setShowPassword(false);
+      resetUserForm();
       setShowForm(false);
       onRefresh();
       
@@ -2073,7 +2090,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
       {innerTab === 'users' && (
         <div className="space-y-4">
           <div className="flex justify-end">
-            <button onClick={() => setShowForm(true)} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition">
+            <button onClick={() => { resetUserForm(); setShowForm(true); }} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition">
               <Plus size={16} /> {t('Add User')}
             </button>
           </div>
@@ -2086,7 +2103,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
                     <Key className="text-slate-700" size={20} /> 
                     {editingUser ? t('Edit User Profile') : `${t('New User —')} ${t(branch.branchName)}`}
                   </h4>
-                  <button onClick={() => { setShowForm(false); setEditingUser(null); }} className="text-slate-400 hover:text-slate-600 p-1.5 hover:bg-slate-50 rounded-lg transition">
+                  <button onClick={() => { setShowForm(false); resetUserForm(); }} className="text-slate-400 hover:text-slate-600 p-1.5 hover:bg-slate-50 rounded-lg transition">
                     <X size={18} />
                   </button>
                 </div>
@@ -2158,12 +2175,19 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
                       className="w-full border border-slate-200 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800 transition">
                       {roles.length === 0 ? (
                         <option disabled>Loading roles...</option>
-                      ) : roles.filter(r => !['PLATFORM_ADMIN', 'ORGANIZATION_ADMIN', 'AUDITOR', 'BANK_SERVICE_MANAGER', 'LOAN_COMMITTEE', 'TELLER', 'VALUER'].includes(r)).map(r => {
-                        let label = r.replace(/_/g, ' ');
-                        if (r === 'BRANCH_MANAGER') label = 'BRANCH MANAGER (ශාඛා කළමනාකරු)';
-                        if (r === 'SENIOR_OFFICER') label = 'SENIOR OFFICER (ලිපිකරු)';
-                        return <option key={r} value={r}>{label}</option>;
-                      })}
+                      ) : (
+                        <>
+                          {form.role && !availableBranchRoles.includes(form.role) && (
+                            <option value={form.role}>{form.role.replace(/_/g, ' ')} (Current)</option>
+                          )}
+                          {availableBranchRoles.map(r => {
+                            let label = r.replace(/_/g, ' ');
+                            if (r === 'BRANCH_MANAGER') label = 'BRANCH MANAGER (ශාඛා කළමනාකරු)';
+                            if (r === 'SENIOR_OFFICER') label = 'SENIOR OFFICER (ලිපිකරු)';
+                            return <option key={r} value={r}>{label}</option>;
+                          })}
+                        </>
+                      )}
                     </select>
                   </div>
 
@@ -2193,7 +2217,7 @@ function BranchDetail({ branch, allUsers, onRefresh, onBack, innerTab, navigate 
                 </div>
 
                 <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-100 shrink-0 bg-white rounded-b-2xl">
-                  <button onClick={() => { setShowForm(false); setEditingUser(null); }} className="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-200 transition">{t('Cancel')}</button>
+                  <button onClick={() => { setShowForm(false); resetUserForm(); }} className="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-200 transition">{t('Cancel')}</button>
                   <button onClick={handleSubmit} className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 shadow-sm transition">
                     {editingUser ? t('Save Changes') : t('Create User')}
                   </button>
