@@ -258,8 +258,8 @@ function SocietyUsersPanel({
             {error && <div className="text-red-500 text-sm mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
             <form onSubmit={handleAddUser} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name (Letters & Spaces Only)</label>
-                <input type="text" value={userForm.fullName} onChange={e => setUserForm({ ...userForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required pattern="^[a-zA-Z.\s]{3,100}$" title="Use letters, dots, and spaces only" />
+                <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Full Name</label>
+                <input type="text" value={userForm.fullName} onChange={e => setUserForm({ ...userForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500" required pattern="^[a-zA-Z0-9._\s-]{3,100}$" title="Use 3-100 characters (letters, numbers, spaces, dots, hyphens, underscores)" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -801,8 +801,8 @@ function TenantsTab() {
               }
             }} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Full Name (Letters & Spaces Only)</label>
-                <input type="text" value={fedForm.fullName} onChange={e => setFedForm({ ...fedForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="Federation Administrator" required pattern="^[a-zA-Z.\s]{3,100}$" title="Use letters, dots, and spaces only (no underscores)" />
+                <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Full Name</label>
+                <input type="text" value={fedForm.fullName} onChange={e => setFedForm({ ...fedForm, fullName: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm" placeholder="Federation Administrator" required pattern="^[a-zA-Z0-9._\s-]{3,100}$" title="Use 3-100 characters (letters, numbers, spaces, dots, hyphens, underscores)" />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Username</label>

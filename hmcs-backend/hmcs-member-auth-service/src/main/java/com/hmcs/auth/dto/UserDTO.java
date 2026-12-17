@@ -12,7 +12,7 @@ public class UserDTO {
     private String username;
 
     @jakarta.validation.constraints.NotBlank(message = "Full name is required")
-    @jakarta.validation.constraints.Pattern(regexp = "^[a-zA-Z.\\s]{3,100}$", message = "Full name contains invalid characters")
+    @jakarta.validation.constraints.Pattern(regexp = "^[a-zA-Z0-9._\\s-]{3,100}$", message = "Full name must be 3-100 characters (letters, numbers, spaces, dots, hyphens, underscores)")
     private String fullName;
 
     @jakarta.validation.constraints.NotBlank(message = "Role is required")
