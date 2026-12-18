@@ -57,14 +57,14 @@ const DEMO_USERS = [
 ];
 
 const BRANCH_GLOWS = [
-  { glow: 'rgba(59,130,246,0.45)',  badge: '#1d4ed8', border: '#3b82f6', bg: 'rgba(59,130,246,0.07)' },
-  { glow: 'rgba(168,85,247,0.45)', badge: '#7c3aed', border: '#a855f7', bg: 'rgba(168,85,247,0.07)' },
-  { glow: 'rgba(34,197,94,0.45)',  badge: '#16a34a', border: '#22c55e', bg: 'rgba(34,197,94,0.07)'  },
-  { glow: 'rgba(249,115,22,0.45)', badge: '#ea580c', border: '#f97316', bg: 'rgba(249,115,22,0.07)' },
-  { glow: 'rgba(20,184,166,0.45)', badge: '#0f766e', border: '#14b8a6', bg: 'rgba(20,184,166,0.07)' },
-  { glow: 'rgba(236,72,153,0.45)', badge: '#be185d', border: '#ec4899', bg: 'rgba(236,72,153,0.07)' },
-  { glow: 'rgba(234,179,8,0.45)',  badge: '#a16207', border: '#eab308', bg: 'rgba(234,179,8,0.07)'  },
-  { glow: 'rgba(239,68,68,0.45)',  badge: '#b91c1c', border: '#ef4444', bg: 'rgba(239,68,68,0.07)'  },
+  { glow: 'rgba(136, 14, 79, 0.10)',  badge: '#880E4F', border: '#EBDCE5', bg: '#ffffff' },
+  { glow: 'rgba(52, 49, 148, 0.10)',  badge: '#343194', border: '#E2E0F5', bg: '#ffffff' },
+  { glow: 'rgba(108, 29, 120, 0.10)', badge: '#6C1D78', border: '#E9DFF0', bg: '#ffffff' },
+  { glow: 'rgba(120, 11, 70, 0.10)',  badge: '#780B46', border: '#EBDCE5', bg: '#ffffff' },
+  { glow: 'rgba(147, 12, 83, 0.10)',  badge: '#930C53', border: '#EBDCE5', bg: '#ffffff' },
+  { glow: 'rgba(74, 6, 43, 0.10)',    badge: '#66093B', border: '#EBDCE5', bg: '#ffffff' },
+  { glow: 'rgba(52, 49, 148, 0.10)',  badge: '#343194', border: '#E2E0F5', bg: '#ffffff' },
+  { glow: 'rgba(136, 14, 79, 0.10)',  badge: '#880E4F', border: '#EBDCE5', bg: '#ffffff' },
 ];
 
 import axios from 'axios';

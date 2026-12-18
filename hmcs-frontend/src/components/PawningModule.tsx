@@ -135,14 +135,14 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
 
   return (
     <div className="space-y-4">
-      <div className="bg-gradient-to-r from-amber-700 to-yellow-600 rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
+      <div className="coop-gradient-primary rounded-xl p-4 text-white flex flex-col md:flex-row items-center justify-between gap-3 shadow-md">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-white/15 rounded-lg flex items-center justify-center shadow-inner">
             <Gem size={20} className="text-white" />
           </div>
           <div>
             <h3 className="text-lg font-black tracking-tight">{t(`උකස් ගිණුම් (Pawning Accounts)`)}</h3>
-            <p className="text-amber-100 text-[11px] font-medium mt-0.5">{t(`උකස් කළමනාකරණය (Pawning Management)`)}</p>
+            <p className="text-white/80 text-[11px] font-medium mt-0.5">{t(`උකස් කළමනාකරණය (Pawning Management)`)}</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -150,12 +150,12 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
             <>
               <button 
                 onClick={() => setShowPaymentSearchModal(true)}
-                className="flex items-center gap-2 bg-amber-900 hover:bg-amber-950 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap border border-amber-800/50"
+                className="flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap border border-white/25"
               >
                 <Banknote size={14} /> {t(`වාරික ගෙවීම`)}</button>
               <button 
                 onClick={() => setShowIssueModal(true)}
-                className="flex items-center gap-2 coop-gradient-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                className="flex items-center gap-2 bg-white hover:bg-[#FDF2F8] text-[#880E4F] px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <Plus size={14} /> {t(`නව උකස් පත්‍රිකාවක් නිකුත් කිරීම`)}</button>
             </>
@@ -166,10 +166,10 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
       <div className="grid grid-cols-2 lg:grid-cols-7 gap-3 mb-2">
         <div 
           onClick={() => setFilter('ALL')}
-          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'ALL' ? 'bg-amber-50 border-amber-500 shadow-sm' : 'bg-white border-slate-100 hover:border-slate-300 shadow-sm'}`}
+          className={`cursor-pointer rounded-xl p-4 border transition-all ${filter === 'ALL' ? 'bg-[#FDF2F8] border-[#880E4F] shadow-sm' : 'bg-white border-slate-100 hover:border-slate-300 shadow-sm'}`}
         >
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{t(`මුළු ගිණුම්`)}</p>
-          <p className={`text-2xl font-black ${filter === 'ALL' ? 'text-amber-700' : 'text-slate-800'}`}>{tickets.length}</p>
+          <p className={`text-2xl font-black ${filter === 'ALL' ? 'text-[#880E4F]' : 'text-slate-800'}`}>{tickets.length}</p>
           <p className="text-[10px] text-slate-400 mt-0.5">{t(`සියලු ගිණුම්`)}</p>
         </div>
         
@@ -259,7 +259,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                 <tr><td colSpan={8} className="px-4 py-12 text-center text-slate-400 font-medium">{t(`උකස් ගිණුම් නොමැත. (No pawning tickets found)`)}</td></tr>
               ) : filteredTickets.map(ticket => (
                 <tr key={ticket.ticketId} className="hover:bg-[#FDF7FA]/60 transition group">
-                  <td className="px-3 py-3 border-r border-slate-100 font-bold text-amber-700 whitespace-nowrap text-xs">{ticket.ticketNumber}</td>
+                  <td className="px-3 py-3 border-r border-slate-100 font-bold text-[#880E4F] whitespace-nowrap text-xs">{ticket.ticketNumber}</td>
                   <td className="px-3 py-3 border-r border-slate-100 font-semibold text-slate-800 text-xs">
                     <div className="flex items-center gap-2 whitespace-nowrap">
                       {getMemberInitials(ticket)}
@@ -370,10 +370,10 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
       {showPaymentSearchModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white rounded-3xl shadow-xl w-full max-w-md overflow-hidden flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-amber-50">
+            <div className="px-6 py-5 border-b border-[#EBDCE5] flex items-center justify-between coop-header-bar">
               <div>
-                <h3 className="text-lg font-bold text-amber-900">{t(`වාරික ගෙවීම (Installment Payment)`)}</h3>
-                <p className="text-xs font-medium text-amber-700 mt-0.5">{t(`උකස් පත්‍රිකා අංකය ඇතුළත් කරන්න`)}</p>
+                <h3 className="text-lg font-bold text-[#880E4F]">{t(`වාරික ගෙවීම (Installment Payment)`)}</h3>
+                <p className="text-xs font-medium text-[#66093B]/80 mt-0.5">{t(`උකස් පත්‍රිකා අංකය ඇතුළත් කරන්න`)}</p>
               </div>
               <button 
                 onClick={() => {
@@ -428,7 +428,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                     setSearchError('');
                   }}
                   placeholder="e.g. 87348349"
-                  className="w-full border-2 border-slate-200 rounded-xl px-4 py-3 font-semibold focus:border-amber-500 focus:outline-none"
+                  className="w-full border-2 border-slate-200 rounded-xl px-4 py-3 font-semibold focus:border-[#880E4F] focus:outline-none"
                   autoComplete="off"
                 />
                 
@@ -445,10 +445,10 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                             setShowPaymentSearchModal(false);
                             setSearchTicketNumber('');
                           }}
-                          className="w-full text-left px-4 py-2.5 hover:bg-amber-50/50 transition flex justify-between items-center text-xs"
+                          className="w-full text-left px-4 py-2.5 hover:bg-[#FDF2F8] transition flex justify-between items-center text-xs"
                         >
                           <div>
-                            <span className="font-bold text-amber-900">{t.ticketNumber}</span>
+                            <span className="font-bold text-[#880E4F]">{t.ticketNumber}</span>
                             <span className="text-slate-400 mx-1.5">·</span>
                             <span className="text-slate-600 font-medium">{memberName}</span>
                           </div>
@@ -472,7 +472,7 @@ export default function PawningModule({ branchId, readOnly }: { branchId: number
                   {t(`අවලංගු කරන්න`)}</button>
                 <button 
                   type="submit"
-                  className="flex-1 px-4 py-3 rounded-xl bg-amber-700 text-white font-bold hover:bg-amber-800 transition"
+                  className="flex-1 px-4 py-3 rounded-xl coop-gradient-primary text-white font-bold hover:opacity-95 transition"
                 >
                   {t(`පිරික්සන්න (Proceed)`)}</button>
               </div>

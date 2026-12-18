@@ -113,29 +113,29 @@ export default function InsuranceReport() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-xl p-5 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
+      <div className="coop-gradient-primary rounded-xl p-5 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shadow-inner">
             <ShieldCheck size={28} className="text-white" />
           </div>
           <div>
             <h3 className="text-xl font-black tracking-tight">{t(`රක්ෂණ වාර්තාව (Insurance Report)`)}</h3>
-            <p className="text-emerald-100 text-sm font-medium mt-1">{t(`ණය මුදාහැරීම් සඳහා මාසික රක්ෂණ වාර්තාව`)}</p>
+            <p className="text-white/80 text-sm font-medium mt-1">{t(`ණය මුදාහැරීම් සඳහා මාසික රක්ෂණ වාර්තාව`)}</p>
           </div>
         </div>
         
-        <div className="flex items-center gap-3 bg-white/10 p-2 rounded-lg backdrop-blur-sm">
-          <label className="text-sm font-bold text-emerald-50 whitespace-nowrap">{t(`මාසය (Month):`)}</label>
+        <div className="flex items-center gap-3 bg-white/15 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+          <label className="text-sm font-bold text-white whitespace-nowrap">{t(`මාසය (Month):`)}</label>
           <input 
             type="month" 
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="px-3 py-1.5 rounded-md text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-300"
+            className="px-3 py-1.5 rounded-md text-slate-800 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-white/50"
           />
           <button 
             onClick={handleDownloadWord}
             disabled={reportLoans.length === 0}
-            className="flex items-center gap-2 bg-emerald-50 hover:bg-white text-emerald-800 px-4 py-2 rounded-md font-bold shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ml-2"
+            className="flex items-center gap-2 bg-white hover:bg-[#FDF2F8] text-[#880E4F] px-4 py-2 rounded-md font-bold shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ml-2"
           >
             <Download size={16} /> Download (.doc)
           </button>
@@ -191,21 +191,21 @@ export default function InsuranceReport() {
                         <td className="px-3 py-2 border border-slate-300 text-slate-600">{periodStr}</td>
                         <td className="px-3 py-2 border border-slate-300 text-slate-600">{gender}</td>
                         <td className="px-3 py-2 border border-slate-300 text-slate-600 font-mono text-xs">{m?.nic || 'N/A'}</td>
-                        <td className="border border-slate-300 bg-emerald-50/30 p-0">
+                        <td className="border border-slate-300 bg-[#FDF7FA] p-0">
                           <input 
                             type="number"
                             value={customData[l.loanId]?.lifeCover || ''}
                             onChange={(e) => handleCustomDataChange(l.loanId, 'lifeCover', e.target.value)}
-                            className="w-full h-full min-h-[38px] px-3 py-2 bg-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-right font-semibold text-slate-800"
+                            className="w-full h-full min-h-[38px] px-3 py-2 bg-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F] text-right font-semibold text-slate-800"
                             placeholder="0.00"
                           />
                         </td>
-                        <td className="border border-slate-300 bg-emerald-50/30 p-0">
+                        <td className="border border-slate-300 bg-[#FDF7FA] p-0">
                           <input 
                             type="number"
                             value={customData[l.loanId]?.premium || ''}
                             onChange={(e) => handleCustomDataChange(l.loanId, 'premium', e.target.value)}
-                            className="w-full h-full min-h-[38px] px-3 py-2 bg-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-right font-semibold text-slate-800"
+                            className="w-full h-full min-h-[38px] px-3 py-2 bg-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#880E4F] text-right font-semibold text-slate-800"
                             placeholder="0.00"
                           />
                         </td>

@@ -402,9 +402,9 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
             <div className="flex items-center gap-2 p-3 coop-header-bar border-b border-[#EBDCE5] overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {[
                 { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-[#880E4F]', activeBg: 'coop-gradient-primary text-white shadow-md border-[#880E4F]' },
-                { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-emerald-600', activeBg: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20 border-emerald-600' },
-                { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-amber-600', activeBg: 'bg-amber-500 text-white shadow-md shadow-amber-500/20 border-amber-500' },
-                { id: 'pawning', label: 'Pawning', icon: Scale, color: 'text-[#343194]', activeBg: 'bg-[#343194] text-white shadow-md border-[#343194]' },
+                { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-[#343194]', activeBg: 'bg-[#343194] text-white shadow-md shadow-[#343194]/20 border-[#343194]' },
+                { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-[#6C1D78]', activeBg: 'bg-[#6C1D78] text-white shadow-md shadow-[#6C1D78]/20 border-[#6C1D78]' },
+                { id: 'pawning', label: 'Pawning', icon: Scale, color: 'text-[#66093B]', activeBg: 'bg-[#66093B] text-white shadow-md border-[#66093B]' },
               ].map(tab => {
                 const isActive = rateCategory === tab.id;
                 return (
@@ -444,11 +444,11 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                     const isEditing = editingRateId === id;
                     
                     return (
-                      <tr key={id} className="hover:bg-blue-50/30 transition-colors">
+                      <tr key={id} className="hover:bg-[#FDF7FA] transition-colors">
                         <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
                             <span className="font-bold text-slate-800">{t(name)}</span>
-                            <span className={`px-2 py-1 rounded-md text-[9px] font-extrabold uppercase tracking-widest ${st.isChildAccount ? 'bg-orange-100 text-orange-700' : 'bg-blue-100 text-blue-700'}`}>
+                            <span className={`px-2 py-1 rounded-md text-[9px] font-extrabold uppercase tracking-widest ${st.isChildAccount ? 'bg-[#F4F3FF] text-[#343194]' : 'bg-[#FDF2F8] text-[#880E4F]'}`}>
                               {st.isChildAccount ? t('ළමා') : t('වැඩිහිටි')}
                             </span>
                           </div>
@@ -457,7 +457,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                           {isEditing ? (
                             <div className="flex justify-end items-center gap-2">
                               <input type="number" value={editRateValue} onChange={e => setEditRateValue(e.target.value)} step="0.1" autoFocus
-                                className="w-24 border-2 border-blue-400 rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-blue-400/20 shadow-sm" />
+                                className="w-24 border-2 border-[#880E4F] rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-[#880E4F]/20 shadow-sm" />
                               <span className="text-slate-400 font-bold">%</span>
                             </div>
                           ) : (
@@ -472,7 +472,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                             </div>
                           ) : (
                             !readOnly && (
-                              <button onClick={() => { setEditingRateId(id); setEditRateValue(currentValue); }} className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition">
+                              <button onClick={() => { setEditingRateId(id); setEditRateValue(currentValue); }} className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#880E4F] bg-[#FDF2F8] hover:bg-[#FCE7F3] border border-[#EBDCE5] rounded-xl transition">
                                 <Edit size={14} /> {t('Edit')}
                               </button>
                             )
@@ -498,13 +498,13 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                           <React.Fragment key={cat.code}>
                             {/* Category Header Row */}
                             <tr 
-                              className="bg-slate-50/50 hover:bg-slate-50/80 cursor-pointer transition-colors border-b border-slate-100"
+                              className="bg-[#FDF7FA] hover:bg-[#FDF2F8] cursor-pointer transition-colors border-b border-[#EBDCE5]"
                               onClick={() => toggleFdCategory(cat.code)}
                             >
                               <td colSpan={4} className="px-6 py-4">
                                 <div className="font-bold text-slate-800 flex items-center gap-2">
-                                  {isExpanded ? <ChevronDown size={16} className="text-slate-400" /> : <ChevronRight size={16} className="text-slate-400" />}
-                                  <Lock size={16} className="text-emerald-500 ml-1" />
+                                  {isExpanded ? <ChevronDown size={16} className="text-[#880E4F]" /> : <ChevronRight size={16} className="text-[#880E4F]" />}
+                                  <Lock size={16} className="text-[#343194] ml-1" />
                                   {t(catName)}
                                 </div>
                               </td>
@@ -522,7 +522,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                                   const isEditing = editingRateId === st.id;
 
                                   return (
-                                    <tr key={st.id} className="hover:bg-emerald-50/10 transition-colors border-b border-slate-50 last:border-0">
+                                    <tr key={st.id} className="hover:bg-[#FDF7FA] transition-colors border-b border-slate-50 last:border-0">
                                       <td className="px-8 py-4">
                                         <div className="flex flex-col gap-1">
                                           <div className="font-bold text-slate-700 text-sm">
@@ -535,22 +535,22 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                                         {isEditing ? (
                                           <div className="flex justify-center items-center gap-1">
                                             <input type="number" value={editRateValueMaturity} onChange={e => setEditRateValueMaturity(e.target.value)} step="0.1" autoFocus
-                                              className="w-20 border-2 border-emerald-400 rounded-lg px-2 py-1 text-sm font-bold text-center focus:outline-none focus:ring-4 focus:ring-emerald-400/20 shadow-sm" />
+                                              className="w-20 border-2 border-[#343194] rounded-lg px-2 py-1 text-sm font-bold text-center focus:outline-none focus:ring-4 focus:ring-[#343194]/20 shadow-sm" />
                                             <span className="text-slate-400 font-bold">%</span>
                                           </div>
                                         ) : (
-                                          <span className="font-mono font-bold text-slate-700 text-sm bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg border border-emerald-100/50">{Number(Number(st.interestRateMaturity).toFixed(4))}% {t('(වා.පො.)')}</span>
+                                          <span className="font-mono font-bold text-sm bg-[#F4F3FF] text-[#343194] px-3 py-1 rounded-lg border border-[#E0DEFA]">{Number(Number(st.interestRateMaturity).toFixed(4))}% {t('(වා.පො.)')}</span>
                                         )}
                                       </td>
                                       <td className="px-8 py-4 text-center">
                                         {isEditing ? (
                                           <div className="flex justify-center items-center gap-1">
                                             <input type="number" value={editRateValueMonthly} onChange={e => setEditRateValueMonthly(e.target.value)} step="0.1"
-                                              className="w-20 border-2 border-emerald-400 rounded-lg px-2 py-1 text-sm font-bold text-center focus:outline-none focus:ring-4 focus:ring-emerald-400/20 shadow-sm" />
+                                              className="w-20 border-2 border-[#343194] rounded-lg px-2 py-1 text-sm font-bold text-center focus:outline-none focus:ring-4 focus:ring-[#343194]/20 shadow-sm" />
                                             <span className="text-slate-400 font-bold">%</span>
                                           </div>
                                         ) : (
-                                          <span className="font-mono font-bold text-slate-700 text-sm bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg border border-emerald-100/50">{Number(Number(st.interestRateMonthly).toFixed(4))}% {t('(වා.පො.)')}</span>
+                                          <span className="font-mono font-bold text-sm bg-[#FDF2F8] text-[#880E4F] px-3 py-1 rounded-lg border border-[#EBDCE5]">{Number(Number(st.interestRateMonthly).toFixed(4))}% {t('(වා.පො.)')}</span>
                                         )}
                                       </td>
                                       <td className="px-8 py-4 text-right">
@@ -561,7 +561,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                                               <button onClick={() => setConfirmRateChange({ category: 'fd', id: st.id, name: st.name, oldVal: st.interestRateMaturity, newVal: { maturity: Number(editRateValueMaturity), monthly: Number(editRateValueMonthly) } as any, unit: '%', fullObj: st })} className="p-1.5 text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/20 rounded-lg transition"><CheckCircle size={16}/></button>
                                             </>
                                           ) : !readOnly && (
-                                            <button onClick={() => { setEditingRateId(st.id); setEditRateValueMaturity(st.interestRateMaturity); setEditRateValueMonthly(st.interestRateMonthly); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition">
+                                            <button onClick={() => { setEditingRateId(st.id); setEditRateValueMaturity(st.interestRateMaturity); setEditRateValueMonthly(st.interestRateMonthly); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#343194] bg-[#F4F3FF] hover:bg-[#EAE8FE] border border-[#E0DEFA] rounded-lg transition">
                                               <Edit size={14} /> {t('Edit')}
                                             </button>
                                           )}
@@ -582,7 +582,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                   {/* Interest Rates → Loans: load from backend loan types */}
                   {rateCategory === 'loans' && (
                     loanTypesLoading ? (
-                      <tr><td colSpan={4} className="py-12 text-center"><div className="w-6 h-6 border-4 border-amber-600 border-t-transparent rounded-full animate-spin mx-auto" /></td></tr>
+                      <tr><td colSpan={4} className="py-12 text-center"><div className="w-6 h-6 border-4 border-[#6C1D78] border-t-transparent rounded-full animate-spin mx-auto" /></td></tr>
                     ) : loanTypes.length === 0 ? (
                       <tr><td colSpan={4} className="px-8 py-12 text-center text-slate-400 font-bold">No loan types found. Add them from Account Types → Loans.</td></tr>
                     ) : (
@@ -590,7 +590,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                         const isEditing = editingLoanRateId === lt.loanTypeId;
                         const { code, nameSi, category } = parseLoanMeta(lt);
                         return (
-                          <tr key={lt.loanTypeId} className="hover:bg-amber-50/30 transition-colors">
+                          <tr key={lt.loanTypeId} className="hover:bg-[#FDF7FA] transition-colors">
                             <td className="px-8 py-5">
                               <div className="flex items-center gap-3">
                                 <div>
@@ -604,7 +604,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                                 <div className="flex justify-end items-center gap-2">
                                   <input type="number" value={editLoanRateValue} onChange={e => setEditLoanRateValue(e.target.value)}
                                     step="0.1" autoFocus
-                                    className="w-24 border-2 border-amber-400 rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-amber-400/20 shadow-sm" />
+                                    className="w-24 border-2 border-[#6C1D78] rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-[#6C1D78]/20 shadow-sm" />
                                   <span className="text-slate-400 font-bold">%</span>
                                 </div>
                               ) : (
@@ -619,7 +619,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                                 </div>
                               ) : !readOnly && (
                                 <button onClick={() => { setEditingLoanRateId(lt.loanTypeId); setEditLoanRateValue(lt.interestRate); }}
-                                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition">
+                                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#6C1D78] bg-[#FDF2F8] hover:bg-[#FCE7F3] border border-[#EBDCE5] rounded-xl transition">
                                   <Edit size={14} /> {t('Edit')}
                                 </button>
                               )}
@@ -636,13 +636,13 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                     const name = t(item.label);
                     
                     return (
-                      <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
+                      <tr key={item.id} className="hover:bg-[#FDF7FA] transition-colors">
                         <td className="px-8 py-5 font-bold text-slate-800">{t(name)}</td>
                         <td className="px-8 py-5 text-right">
                           {isEditing ? (
                             <div className="flex justify-end items-center gap-2">
                               <input type="number" value={editRateValue} onChange={e => setEditRateValue(e.target.value)} step={item.value > 100 ? "1000" : "0.1"} autoFocus
-                                className="w-28 border-2 border-amber-400 rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-amber-400/20 shadow-sm" />
+                                className="w-28 border-2 border-[#880E4F] rounded-lg px-3 py-1.5 text-sm font-bold text-right focus:outline-none focus:ring-4 focus:ring-[#880E4F]/20 shadow-sm" />
                               <span className="text-slate-400 font-bold whitespace-nowrap">{item.unit === '%' ? '%' : t(item.unit)}</span>
                             </div>
                           ) : (
@@ -656,7 +656,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
                               <button onClick={() => setConfirmRateChange({ category: rateCategory, id: item.id, name, oldVal: item.value, newVal: Number(editRateValue), unit: item.unit })} className="p-2 text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/20 rounded-lg transition"><CheckCircle size={16}/></button>
                             </div>
                           ) : !readOnly && (
-                            <button onClick={() => { setEditingRateId(item.id); setEditRateValue(item.value); }} className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800 shadow-sm rounded-xl transition">
+                            <button onClick={() => { setEditingRateId(item.id); setEditRateValue(item.value); }} className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#880E4F] bg-[#FDF2F8] border border-[#EBDCE5] hover:bg-[#FCE7F3] shadow-sm rounded-xl transition">
                               <Edit size={14} /> {t('Edit')}
                             </button>
                           )}
@@ -674,14 +674,14 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
       {/* Confirmation Modal */}
       {confirmRateChange && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-md w-full overflow-hidden scale-in-center">
-            <div className="bg-amber-50 p-6 flex items-start gap-4 border-b border-amber-100">
-              <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-inner">
-                <Shield size={24} className="text-amber-600" />
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#EBDCE5] max-w-md w-full overflow-hidden scale-in-center">
+            <div className="coop-header-bar p-6 flex items-start gap-4 border-b border-[#EBDCE5]">
+              <div className="w-12 h-12 rounded-full bg-[#FDF2F8] border border-[#EBDCE5] flex items-center justify-center shrink-0 shadow-inner">
+                <Shield size={24} className="text-[#880E4F]" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-amber-900 leading-tight">{t(`පොලී අනුපාතය යාවත්කාලීන කිරීම (Confirm Rate Update)`)}</h3>
-                <p className="text-amber-700/80 text-sm mt-1.5 font-medium leading-snug">{t(`ඔබ විසින් තීරණාත්මක මූල්‍ය පරාමිතියක් වෙනස් කිරීමට යයි. කරුණාකර මෙය තහවුරු කරන්න. (You are about to change a critical financial parameter.)`)}</p>
+                <h3 className="text-lg font-bold text-[#880E4F] leading-tight">{t(`පොලී අනුපාතය යාවත්කාලීන කිරීම (Confirm Rate Update)`)}</h3>
+                <p className="text-slate-600 text-sm mt-1.5 font-medium leading-snug">{t(`ඔබ විසින් තීරණාත්මක මූල්‍ය පරාමිතියක් වෙනස් කිරීමට යයි. කරුණාකර මෙය තහවුරු කරන්න. (You are about to change a critical financial parameter.)`)}</p>
               </div>
             </div>
             <div className="p-6">
@@ -789,7 +789,7 @@ export default function GlobalSettings({ currentTab, readOnly = false }: { curre
               {[
                 { id: 'savings', label: 'Savings', icon: PiggyBank, color: 'text-[#880E4F]', activeBg: 'coop-gradient-primary text-white shadow-md shadow-[#880E4F]/20 border-[#880E4F]' },
                 { id: 'fd', label: 'Fixed Deposits', icon: Lock, color: 'text-[#343194]', activeBg: 'bg-[#343194] text-white shadow-md shadow-[#343194]/20 border-[#343194]' },
-                { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-amber-600', activeBg: 'bg-amber-500 text-white shadow-md shadow-amber-500/20 border-amber-500' },
+                { id: 'loans', label: 'Loans', icon: Briefcase, color: 'text-[#6C1D78]', activeBg: 'bg-[#6C1D78] text-white shadow-md shadow-[#6C1D78]/20 border-[#6C1D78]' },
               ].map(tab => {
                 const isActive = accountCategory === tab.id;
                 return (

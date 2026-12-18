@@ -84,21 +84,21 @@ export default function IssuePawnTicketModal({ branchId, onClose, onSuccess }: {
   return (
     <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-yellow-50">
-          <h3 className="text-lg font-bold text-yellow-800">{t(`නව උකස් පත්‍රිකාවක් නිකුත් කිරීම (Issue New Pawn Ticket)`)}</h3>
-          <button onClick={onClose}><X size={18} className="text-yellow-600 hover:text-yellow-800" /></button>
+        <div className="px-6 py-4 border-b border-white/10 flex justify-between items-center coop-gradient-primary text-white">
+          <h3 className="text-lg font-bold">{t(`නව උකස් පත්‍රිකාවක් නිකුත් කිරීම (Issue New Pawn Ticket)`)}</h3>
+          <button onClick={onClose}><X size={18} className="text-white/80 hover:text-white" /></button>
         </div>
 
         <div className="p-6 overflow-y-auto flex-1">
           <div className={`mb-6 p-4 rounded-xl border ${
             form.issueDate && form.issueDate < new Date().toLocaleDateString('en-CA') 
-            ? 'bg-amber-100/60 border-amber-300' 
-            : 'bg-yellow-50/50 border-yellow-100/50'
+            ? 'bg-amber-50 border-amber-200' 
+            : 'bg-[#FDF7FA] border-[#EBDCE5]'
           }`}>
-            <label className="block text-xs font-bold text-yellow-800 mb-1">{t(`ගිණුම ආරම්භ කළ දිනය / නිකුත් කළ දිනය (Issue Date) *`)}</label>
-            <input required type="date" value={form.issueDate} onChange={e => setForm({...form, issueDate: e.target.value})} max={new Date().toLocaleDateString('en-CA')} className="w-full border border-yellow-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-white [&:not(:placeholder-shown):invalid]:border-red-500 [&:not(:placeholder-shown):invalid]:ring-1 [&:not(:placeholder-shown):invalid]:ring-red-500 [&:not(:placeholder-shown):invalid]:text-red-600 transition-colors" />
+            <label className="block text-xs font-bold text-[#880E4F] mb-1">{t(`ගිණුම ආරම්භ කළ දිනය / නිකුත් කළ දිනය (Issue Date) *`)}</label>
+            <input required type="date" value={form.issueDate} onChange={e => setForm({...form, issueDate: e.target.value})} max={new Date().toLocaleDateString('en-CA')} className="w-full border border-[#EBDCE5] rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] bg-white [&:not(:placeholder-shown):invalid]:border-red-500 [&:not(:placeholder-shown):invalid]:ring-1 [&:not(:placeholder-shown):invalid]:ring-red-500 [&:not(:placeholder-shown):invalid]:text-red-600 transition-colors" />
             <div className="flex justify-between items-center mt-1">
-              <p className="text-[10px] text-yellow-600">{t(`පරණ ගිණුම් සඳහා අදාළ දිනය තෝරන්න. (Select past date for historical records)`)}</p>
+              <p className="text-[10px] text-[#66093B]/80">{t(`පරණ ගිණුම් සඳහා අදාළ දිනය තෝරන්න. (Select past date for historical records)`)}</p>
               {form.issueDate && form.issueDate < new Date().toLocaleDateString('en-CA') && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full animate-in fade-in">
                   {t(`⚠️ පැරණි උකස් ඇතුළත් කිරීමක්`)}</span>
@@ -150,26 +150,26 @@ export default function IssuePawnTicketModal({ branchId, onClose, onSuccess }: {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">{t(`උකස් පත්‍රිකා අංකය (Ticket Number) *`)}</label>
-                  <input required value={form.ticketNumber} onChange={e => setForm({...form, ticketNumber: e.target.value})} placeholder="e.g. 698594" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                  <input required value={form.ticketNumber} onChange={e => setForm({...form, ticketNumber: e.target.value})} placeholder="e.g. 698594" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
                 </div>
 
                 <div className="col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">{t(`භාණ්ඩ විස්තරය (Article Description) *`)}</label>
-                  <input required value={form.articleDescription} onChange={e => setForm({...form, articleDescription: e.target.value})} placeholder="e.g. 22K Gold Chain with Pendant" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                  <input required value={form.articleDescription} onChange={e => setForm({...form, articleDescription: e.target.value})} placeholder="e.g. 22K Gold Chain with Pendant" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
                 </div>
                 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">{t(`දළ බර (Gross Weight - g) *`)}</label>
-                  <input required type="number" step="0.01" value={form.grossWeightGrams} onChange={e => setForm({...form, grossWeightGrams: e.target.value})} onWheel={(e) => (e.target as HTMLElement).blur()} onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); }} placeholder="0.00" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                  <input required type="number" step="0.01" value={form.grossWeightGrams} onChange={e => setForm({...form, grossWeightGrams: e.target.value})} onWheel={(e) => (e.target as HTMLElement).blur()} onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); }} placeholder="0.00" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">{t(`ශුද්ධ බර (Net Weight - g) *`)}</label>
-                  <input required type="number" step="0.01" value={form.netWeightGrams} onChange={e => setForm({...form, netWeightGrams: e.target.value})} onWheel={(e) => (e.target as HTMLElement).blur()} onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); }} placeholder="0.00" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                  <input required type="number" step="0.01" value={form.netWeightGrams} onChange={e => setForm({...form, netWeightGrams: e.target.value})} onWheel={(e) => (e.target as HTMLElement).blur()} onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); }} placeholder="0.00" className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F]" />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">{t(`රන් තත්වය (Purity - Karat) *`)}</label>
-                  <select required value={form.purityKarat} onChange={e => setForm({...form, purityKarat: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-white">
+                  <select required value={form.purityKarat} onChange={e => setForm({...form, purityKarat: e.target.value})} className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#880E4F]/30 focus:border-[#880E4F] bg-white">
                     <option value="24">24K (99.9%)</option>
                     <option value="22">22K (91.6%)</option>
                     <option value="21">21K (87.5%)</option>
@@ -184,7 +184,7 @@ export default function IssuePawnTicketModal({ branchId, onClose, onSuccess }: {
         <div className="px-8 py-5 border-t border-slate-100 flex justify-end gap-4 bg-slate-50">
           <button type="button" onClick={onClose} className="px-6 py-2.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-bold text-sm transition">{t(`අවලංගු කරන්න (Cancel)`)}</button>
           {selectedMember && (
-            <button type="submit" form="pawn-form" disabled={loading} className="px-6 py-2.5 bg-yellow-600 hover:bg-yellow-700 text-white rounded-xl font-bold text-sm shadow transition disabled:opacity-60">
+            <button type="submit" form="pawn-form" disabled={loading} className="px-6 py-2.5 coop-gradient-primary hover:opacity-95 text-white rounded-xl font-bold text-sm shadow transition disabled:opacity-60">
               {loading ? 'Processing...' : 'නිකුත් කරන්න (Issue Ticket)'}
             </button>
           )}

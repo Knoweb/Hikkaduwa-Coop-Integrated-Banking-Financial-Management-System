@@ -37,13 +37,13 @@ export default function PawningDisburseModal({ ticket, onClose, onSuccess }: { t
   return (
     <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-[100] overflow-y-auto">
       <div className="bg-white rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col my-auto border border-slate-100">
-        <div className="px-6 py-5 bg-gradient-to-r from-emerald-700 to-emerald-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-5 coop-gradient-primary text-white flex items-center justify-between shrink-0">
           <div>
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Banknote size={20} /> {t(`උකස් අත්තිකාරම් නිකුත් කිරීම`)}</h2>
-            <p className="text-emerald-100/80 text-sm mt-0.5">පත්‍රිකා අංකය: {ticket.ticketNumber}</p>
+            <p className="text-white/80 text-sm mt-0.5">පත්‍රිකා අංකය: {ticket.ticketNumber}</p>
           </div>
-          <button onClick={onClose} className="text-white hover:text-emerald-200 text-xl font-bold p-2">&times;</button>
+          <button onClick={onClose} className="text-white hover:text-white/80 text-xl font-bold p-2">&times;</button>
         </div>
 
         <div className="p-6 overflow-y-auto">
@@ -54,9 +54,9 @@ export default function PawningDisburseModal({ ticket, onClose, onSuccess }: { t
               <p className="text-xs text-slate-500 font-bold mb-1">{t(`සාමාජිකයා`)}</p>
               <p className="text-sm font-semibold">{ticket.memberDetails?.fullName || ticket.memberId?.substring(0,8)}</p>
             </div>
-            <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-              <p className="text-xs text-emerald-700 font-bold mb-1">{t(`කළමනාකරු අනුමත කළ මුදල (Manager Approved)`)}</p>
-              <p className="text-lg font-black text-emerald-800">Rs. {Number(ticket.assessedValue).toLocaleString()}</p>
+            <div className="p-4 bg-[#FDF2F8] rounded-xl border border-[#EBDCE5]">
+              <p className="text-xs text-[#880E4F] font-bold mb-1">{t(`කළමනාකරු අනුමත කළ මුදල (Manager Approved)`)}</p>
+              <p className="text-lg font-black text-[#880E4F]">Rs. {Number(ticket.assessedValue).toLocaleString()}</p>
             </div>
           </div>
           
@@ -74,7 +74,7 @@ export default function PawningDisburseModal({ ticket, onClose, onSuccess }: { t
                 type="number" 
                 value={advanceAmount} 
                 onChange={e => setAdvanceAmount(e.target.value)}
-                className="w-full border-2 border-emerald-200 rounded-xl px-4 py-3 font-bold text-lg text-slate-800 focus:border-emerald-500 focus:outline-none"
+                className="w-full border-2 border-[#EBDCE5] rounded-xl px-4 py-3 font-bold text-lg text-slate-800 focus:border-[#880E4F] focus:outline-none"
                 placeholder={t(`උදා: 50000.00`)}
               />
               <p className="text-[10px] text-slate-500 mt-1">{t(`කළමනාකරු අනුමත කළ උපරිම අගය: Rs. ${Number(ticket.assessedValue).toLocaleString()}`)}</p>
@@ -85,7 +85,7 @@ export default function PawningDisburseModal({ ticket, onClose, onSuccess }: { t
         <div className="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 shrink-0">
           <button onClick={onClose} className="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition">
             {t(`අවලංගු කරන්න`)}</button>
-          <button onClick={handleDisburse} disabled={loading} className="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition flex items-center gap-2 disabled:opacity-50">
+          <button onClick={handleDisburse} disabled={loading} className="px-6 py-2.5 rounded-xl coop-gradient-primary text-white font-bold hover:opacity-95 transition flex items-center gap-2 disabled:opacity-50">
             <Banknote size={18} /> {loading ? 'නිකුත් කරමින්...' : 'මුදල් නිකුත් කරන්න'}
           </button>
         </div>

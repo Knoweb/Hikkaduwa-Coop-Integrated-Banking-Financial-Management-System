@@ -124,14 +124,14 @@ export default function PawnPaymentModal({ ticket, onClose, onSuccess }: any) {
                   value={paymentDate}
                   max={new Date().toLocaleDateString('en-CA')}
                   onChange={(e) => setPaymentDate(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl outline-none transition font-semibold text-slate-800"
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-[#880E4F] focus:ring-2 focus:ring-[#880E4F]/20 rounded-xl outline-none transition font-semibold text-slate-800"
                 />
               </div>
               <p className="text-[10px] text-slate-500 mt-1 font-medium">{t(`* දිනය අනුව පොලිය ස්වයංක්‍රීයව වෙනස් වේ (අවසාන ගෙවීමේ සිට දින 15/30 ඛණ්ඩ අනුව).`)}</p>
             </div>
           </div>
 
-          <div className="space-y-4 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <div className="space-y-4 mb-6 bg-[#FDF7FA] p-4 rounded-2xl border border-[#EBDCE5]">
             <div className="flex justify-between items-center">
               <span className="text-sm font-semibold text-slate-600">{t(`ඉතිරි මූලික මුදල (Principal)`)}</span>
               <span className="font-bold text-slate-800">Rs. {remainingPrincipal.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span>
@@ -142,9 +142,9 @@ export default function PawnPaymentModal({ ticket, onClose, onSuccess }: any) {
               <span className="font-bold text-red-600">+ Rs. {dynamicCalc.interest.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span>
             </div>
             
-            <div className="pt-3 mt-3 border-t border-slate-200 flex justify-between items-center">
-              <span className="text-sm font-bold text-amber-900">{t(`මුළු ගෙවිය යුතු මුදල (Total Due)`)}</span>
-              <span className="text-lg font-black text-amber-900">Rs. {dynamicCalc.totalDue.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span>
+            <div className="pt-3 mt-3 border-t border-[#EBDCE5] flex justify-between items-center">
+              <span className="text-sm font-bold text-[#880E4F]">{t(`මුළු ගෙවිය යුතු මුදල (Total Due)`)}</span>
+              <span className="text-lg font-black text-[#880E4F]">Rs. {dynamicCalc.totalDue.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span>
             </div>
             <p className="text-[10px] text-slate-400 text-center mt-2 italic">
               * ගණනය කිරීම: {carriedOver > 0 ? `පෙර ඉතිරි පොලිය Rs. ${carriedOver.toLocaleString()} + ` : ''} (ඉතිරි මූලික මුදල Rs. {remainingPrincipal.toLocaleString()} × දින {dynamicCalc.chargeableDays} × {rate}% වා.පො.) ÷ 36,500
@@ -166,7 +166,7 @@ export default function PawnPaymentModal({ ticket, onClose, onSuccess }: any) {
                   required
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-white border-2 border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 rounded-xl outline-none transition font-black text-xl text-slate-800"
+                  className="w-full pl-12 pr-4 py-4 bg-white border-2 border-slate-200 focus:border-[#880E4F] focus:ring-4 focus:ring-[#880E4F]/10 rounded-xl outline-none transition font-black text-xl text-slate-800"
                   placeholder="0.00"
                 />
               </div>
@@ -182,7 +182,7 @@ export default function PawnPaymentModal({ ticket, onClose, onSuccess }: any) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-[2] px-4 py-2.5 text-sm bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg shadow-amber-500/30 transition disabled:opacity-70 flex justify-center items-center"
+                className="flex-[2] px-4 py-2.5 text-sm coop-gradient-primary hover:opacity-95 text-white font-bold rounded-xl shadow-lg shadow-[#880E4F]/25 transition disabled:opacity-70 flex justify-center items-center"
               >
                 {loading ? 'ගෙවමින් පවතී...' : 'ගෙවන්න (Pay)'}
               </button>
