@@ -99,10 +99,12 @@ public class LoanService {
                 }
                 String fdUrl = "http://" + savingsServiceHost + ":8082/api/v1/fixed-deposits/" + fdId;
                 
-                org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
-                Integer currentTenant = com.hmcs.loan.multitenancy.TenantContext.getTenantId();
-                if (currentTenant == null) currentTenant = loanRequest.getTenantId();
-                if (currentTenant != null) headers.set("X-Tenant-ID", String.valueOf(currentTenant));
+                org.springframework.http.HttpHeaders headers = buildSavingsServiceHeaders(
+                        com.hmcs.loan.multitenancy.TenantContext.getTenantId() != null
+                                ? com.hmcs.loan.multitenancy.TenantContext.getTenantId()
+                                : loanRequest.getTenantId(),
+                        null
+                );
 
                 org.springframework.http.HttpEntity<?> entity = new org.springframework.http.HttpEntity<>(headers);
                 org.springframework.http.ResponseEntity<Map> response = restTemplate.exchange(fdUrl, org.springframework.http.HttpMethod.GET, entity, Map.class);
@@ -578,35 +580,11 @@ public class LoanService {
                 }
                 String savingsServiceUrl = "http://" + savingsServiceHost + ":8082/api/v1/transactions/deposit";
                 
-                org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
-                headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
-                // Use TenantContext if available, otherwise fall back to loan entity's tenantId
                 Integer currentTenant = com.hmcs.loan.multitenancy.TenantContext.getTenantId();
                 if (currentTenant == null) {
                     currentTenant = loan.getTenantId();
                 }
-                if (currentTenant != null) {
-                    headers.set("X-Tenant-ID", String.valueOf(currentTenant));
-                    System.out.println("[LoanService] Sending deposit to savings. TenantId=" + currentTenant + ", Account=" + savingsAccountNumber);
-                } else {
-                    System.err.println("[LoanService] WARNING: No tenant ID found for savings deposit! Account=" + savingsAccountNumber);
-                }
-                
-                org.springframework.web.context.request.RequestAttributes attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
-                if (attrs instanceof org.springframework.web.context.request.ServletRequestAttributes) {
-                    String authHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("Authorization");
-                    System.out.println("[LoanService] Extracted Auth Header: " + (authHeader != null ? "Present (length: " + authHeader.length() + ")" : "NULL"));
-                    if (authHeader != null) {
-                        headers.set("Authorization", authHeader);
-                    }
-                    String csrfHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("X-XSRF-TOKEN");
-                    if (csrfHeader != null) {
-                        headers.set("X-XSRF-TOKEN", csrfHeader);
-                    }
-                } else {
-                    System.out.println("[LoanService] RequestContextHolder attrs is NULL or not ServletRequestAttributes");
-                }
-                headers.set("Idempotency-Key", "loan-disb-" + loanId);
+                org.springframework.http.HttpHeaders headers = buildSavingsServiceHeaders(currentTenant, "loan-disb-" + loanId);
 
                 org.springframework.http.HttpEntity<Map<String, Object>> requestEntity = new org.springframework.http.HttpEntity<>(depositRequest, headers);
                 
@@ -832,27 +810,11 @@ public class LoanService {
                 }
                 String savingsServiceUrl = "http://" + savingsServiceHost + ":8082/api/v1/transactions/withdraw";
                 
-                org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
-                headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
                 Integer currentTenant = com.hmcs.loan.multitenancy.TenantContext.getTenantId();
                 if (currentTenant == null) {
                     currentTenant = loan.getTenantId();
                 }
-                if (currentTenant != null) {
-                    headers.set("X-Tenant-ID", String.valueOf(currentTenant));
-                }
-                org.springframework.web.context.request.RequestAttributes attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
-                if (attrs instanceof org.springframework.web.context.request.ServletRequestAttributes) {
-                    String authHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("Authorization");
-                    if (authHeader != null) {
-                        headers.set("Authorization", authHeader);
-                    }
-                    String csrfHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("X-XSRF-TOKEN");
-                    if (csrfHeader != null) {
-                        headers.set("X-XSRF-TOKEN", csrfHeader);
-                    }
-                }
-                headers.set("Idempotency-Key", "loan-repay-" + repayment.getId());
+                org.springframework.http.HttpHeaders headers = buildSavingsServiceHeaders(currentTenant, "loan-repay-" + repayment.getId());
                 org.springframework.http.HttpEntity<Map<String, Object>> requestEntity = new org.springframework.http.HttpEntity<>(withdrawalRequest, headers);
 
                 restTemplate.postForEntity(savingsServiceUrl, requestEntity, Object.class);
@@ -1160,6 +1122,36 @@ public class LoanService {
                 System.err.println("Failed to insert into audit_corrections: " + ex.getMessage());
             }
         }
+    }
+
+    /** Builds headers for internal hmcs-savings-service calls, forwarding auth, CSRF, and cookies. */
+    private org.springframework.http.HttpHeaders buildSavingsServiceHeaders(Integer tenantId, String idempotencyKey) {
+        org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
+        headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
+        if (tenantId != null) {
+            headers.set("X-Tenant-ID", String.valueOf(tenantId));
+        }
+        if (idempotencyKey != null && !idempotencyKey.isBlank()) {
+            headers.set("Idempotency-Key", idempotencyKey);
+        }
+        org.springframework.web.context.request.RequestAttributes attrs =
+                org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if (attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sra) {
+            jakarta.servlet.http.HttpServletRequest req = sra.getRequest();
+            String authHeader = req.getHeader("Authorization");
+            if (authHeader != null && !authHeader.isBlank()) {
+                headers.set("Authorization", authHeader);
+            }
+            String csrfHeader = req.getHeader("X-XSRF-TOKEN");
+            if (csrfHeader != null && !csrfHeader.isBlank()) {
+                headers.set("X-XSRF-TOKEN", csrfHeader);
+            }
+            String cookieHeader = req.getHeader("Cookie");
+            if (cookieHeader != null && !cookieHeader.isBlank()) {
+                headers.set("Cookie", cookieHeader);
+            }
+        }
+        return headers;
     }
 }
 

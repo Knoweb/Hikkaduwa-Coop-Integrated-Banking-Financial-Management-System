@@ -175,7 +175,10 @@ export default function LoanDetailModal({ loan: loanProp, memberName, onClose, o
           // printDisbursementReceipt(disbursed, ad, user?.username || 'system'); // Disabled auto-print
           onUpdated();
         } catch (e: any) {
-          showMessage('ණය මුදා හැරීම අසාර්ථකයි.', 'error');
+          const serverDetail = typeof e?.response?.data === 'string'
+            ? e.response.data
+            : (e?.response?.data?.error || e?.message || '');
+          showMessage(serverDetail ? `ණය මුදා හැරීම අසාර්ථකයි: ${serverDetail}` : 'ණය මුදා හැරීම අසාර්ථකයි.', 'error');
         } finally {
           setActionLoading(false);
         }
