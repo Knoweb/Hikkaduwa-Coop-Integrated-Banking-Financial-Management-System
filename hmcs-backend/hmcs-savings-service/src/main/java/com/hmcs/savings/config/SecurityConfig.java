@@ -1,6 +1,8 @@
 package com.hmcs.savings.config;
 
+import com.hmcs.savings.security.IdempotencyFilter;
 import com.hmcs.savings.security.JwtAuthenticationFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -12,9 +14,18 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthFilter;
+    private final IdempotencyFilter idempotencyFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter, IdempotencyFilter idempotencyFilter) {
         this.jwtAuthFilter = jwtAuthFilter;
+        this.idempotencyFilter = idempotencyFilter;
+    }
+
+    @Bean
+    public FilterRegistrationBean<IdempotencyFilter> idempotencyFilterRegistration(IdempotencyFilter filter) {
+        FilterRegistrationBean<IdempotencyFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     @Bean
@@ -29,6 +40,7 @@ public class SecurityConfig {
                               .csrfTokenRequestHandler(requestHandler))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/v1/fixed-deposits/admin/fix-fd-interest").hasAnyRole("ADMIN", "SYSTEM_ADMIN")
                 .requestMatchers("/api/v1/savings/trigger-interest").hasAnyRole("ADMIN", "SYSTEM_ADMIN")
                 .anyRequest().authenticated()
@@ -43,7 +55,8 @@ public class SecurityConfig {
                     filterChain.doFilter(request, response);
                 }
             }, org.springframework.security.web.csrf.CsrfFilter.class)
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+            .addFilterAfter(idempotencyFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 }

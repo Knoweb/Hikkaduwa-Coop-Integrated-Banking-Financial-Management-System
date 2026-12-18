@@ -14,6 +14,11 @@ services:
     volumes:
     - ./postgres-data:/var/lib/postgresql/data
     - ./init_db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hmcs_app -d hmcs_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -23,7 +28,8 @@ services:
     ports:
     - "127.0.0.1:8080:8080"
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -31,6 +37,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -41,7 +48,8 @@ services:
     - 8.8.8.8
     - 8.8.4.4
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -49,6 +57,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -58,7 +67,8 @@ services:
       dockerfile: Dockerfile
     container_name: hmcs-audit-service
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -66,6 +76,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -73,7 +84,8 @@ services:
     build: ./hmcs-backend/hmcs-savings-service
     container_name: hmcs-savings-service
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -81,6 +93,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -88,7 +101,8 @@ services:
     build: ./hmcs-backend/hmcs-loan-service
     container_name: hmcs-loan-service
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -97,6 +111,7 @@ services:
       SAVINGS_SERVICE_HOST: hmcs-savings-service
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -104,7 +119,8 @@ services:
     build: ./hmcs-backend/hmcs-pawning-service
     container_name: hmcs-pawning-service
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -112,6 +128,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
+    stop_grace_period: 25s
     restart: unless-stopped
     networks:
     - hmcs_dmz
@@ -119,7 +136,8 @@ services:
     build: ./hmcs-backend/hmcs-reporting-service
     container_name: hmcs-reporting-service
     depends_on:
-    - postgres
+      postgres:
+        condition: service_healthy
     env_file:
     - ./hmcs-backend/.env
     environment:
@@ -127,7 +145,7 @@ services:
       TZ: Asia/Colombo
     volumes:
     - ./hmcs-logs:/var/logs/hmcs
-    restart: unless-stopped
+    stop_grace_period: 25s
     networks:
     - hmcs_dmz
   adminer:

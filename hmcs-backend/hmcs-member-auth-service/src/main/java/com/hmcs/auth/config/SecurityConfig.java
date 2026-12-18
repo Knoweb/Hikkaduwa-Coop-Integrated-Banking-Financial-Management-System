@@ -39,6 +39,7 @@ public class SecurityConfig {
                               .ignoringRequestMatchers("/api/v1/auth/login", "/api/v1/auth/seed", "/api/v1/auth/seed-admin", "/api/v1/auth/setup-mfa", "/api/v1/auth/verify-otp"))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/v1/auth/login", "/api/v1/auth/seed", "/api/v1/auth/seed-admin", "/api/v1/auth/setup-mfa", "/api/v1/auth/verify-otp").permitAll()
                 // Allow branch staff to view users for assignment purposes
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/users", "/api/v1/auth/users/").hasAnyAuthority("ROLE_ORGANIZATION_ADMIN", "ROLE_BRANCH_MANAGER", "ROLE_SENIOR_OFFICER", "ROLE_PLATFORM_ADMIN", "ROLE_FED_ADMIN", "ROLE_AUDITOR")

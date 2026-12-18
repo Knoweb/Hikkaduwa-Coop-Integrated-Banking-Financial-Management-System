@@ -31,6 +31,21 @@ export default defineConfig({
         target: process.env.VITE_PROXY_TARGET || 'http://hmcs-api-gateway:8080',
         changeOrigin: true,
         secure: false,
+      },
+      '/v3/api-docs': {
+        target: process.env.VITE_PROXY_TARGET || 'http://hmcs-api-gateway:8080',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/swagger-ui': {
+        target: process.env.VITE_PROXY_TARGET || 'http://hmcs-api-gateway:8080',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/webjars': {
+        target: process.env.VITE_PROXY_TARGET || 'http://hmcs-api-gateway:8080',
+        changeOrigin: true,
+        secure: false,
       }
     }
   },

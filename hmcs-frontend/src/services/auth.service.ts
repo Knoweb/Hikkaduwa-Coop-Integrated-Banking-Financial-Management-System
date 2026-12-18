@@ -40,7 +40,17 @@ export const authHeader = (overrideTenantId?: number) => {
   return headers;
 };
 
-// Automatically attach active society override header (for FED_ADMIN / PLATFORM_ADMIN drill-down)
+const RECENT_IDEMPOTENCY_WINDOW_MS = 2000;
+const recentIdempotencyKeys = new Map<string, { key: string; ts: number }>();
+
+const generateIdempotencyKey = (): string => {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `hmcs-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+};
+
+// Automatically attach active society override header and Idempotency-Key for mutations
 axios.interceptors.request.use((config) => {
   const activeTenantId = getActiveTenantOverrideId();
   const url = config.url || '';
@@ -48,6 +58,35 @@ axios.interceptors.request.use((config) => {
   if (activeTenantId !== null && !isAuthBootstrap && config.headers && !config.headers['X-Tenant-ID']) {
     config.headers['X-Tenant-ID'] = activeTenantId.toString();
   }
+
+  const method = (config.method || 'get').toLowerCase();
+  const isMutating = method === 'post' || method === 'put' || method === 'patch' || method === 'delete';
+  const isFormData = typeof FormData !== 'undefined' && config.data instanceof FormData;
+  if (isMutating && !isFormData && !isAuthBootstrap && !url.includes('/auth/logout') && config.headers && !config.headers['Idempotency-Key']) {
+    let serializedBody = '';
+    try {
+      serializedBody = typeof config.data === 'string' ? config.data : JSON.stringify(config.data ?? '');
+      if (serializedBody.length > 50000) serializedBody = serializedBody.slice(0, 50000);
+    } catch {
+      serializedBody = '';
+    }
+    const fingerprint = `${method}:${url}:${serializedBody}`;
+    const now = Date.now();
+    const cached = recentIdempotencyKeys.get(fingerprint);
+    if (cached && now - cached.ts < RECENT_IDEMPOTENCY_WINDOW_MS) {
+      config.headers['Idempotency-Key'] = cached.key;
+    } else {
+      const key = generateIdempotencyKey();
+      config.headers['Idempotency-Key'] = key;
+      recentIdempotencyKeys.set(fingerprint, { key, ts: now });
+      if (recentIdempotencyKeys.size > 100) {
+        for (const [k, v] of recentIdempotencyKeys.entries()) {
+          if (now - v.ts > RECENT_IDEMPOTENCY_WINDOW_MS) recentIdempotencyKeys.delete(k);
+        }
+      }
+    }
+  }
+
   return config;
 });
 

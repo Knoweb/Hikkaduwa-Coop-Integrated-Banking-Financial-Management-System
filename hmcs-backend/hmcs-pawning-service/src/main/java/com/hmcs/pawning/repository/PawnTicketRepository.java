@@ -26,4 +26,7 @@ public interface PawnTicketRepository extends JpaRepository<PawnTicket, UUID> {
 
     @Query(value = "SELECT * FROM pawning_service.pawn_tickets WHERE ticket_id = :ticketId", nativeQuery = true)
     Optional<PawnTicket> findByIdIgnoreTenant(@org.springframework.data.repository.query.Param("ticketId") UUID ticketId);
+
+    @Query(value = "SELECT * FROM pawning_service.pawn_tickets WHERE ticket_id = :ticketId FOR UPDATE", nativeQuery = true)
+    Optional<PawnTicket> findByIdIgnoreTenantForUpdate(@org.springframework.data.repository.query.Param("ticketId") UUID ticketId);
 }

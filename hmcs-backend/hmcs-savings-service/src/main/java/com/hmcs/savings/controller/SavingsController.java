@@ -301,9 +301,10 @@ public class SavingsController {
     }
 
     // 3. POST /api/v1/transactions/deposit - Process cash deposit
+    @org.springframework.transaction.annotation.Transactional
     @PostMapping("/transactions/deposit")
     public ResponseEntity<?> deposit(@RequestBody TransactionRequest body, HttpServletRequest request) {
-        Account account = accountRepository.findByAccountNumber(body.accountNumber);
+        Account account = accountRepository.findByAccountNumberForUpdate(body.accountNumber);
         if (account == null) {
             return ResponseEntity.badRequest().body("Account not found");
         }
@@ -349,9 +350,10 @@ public class SavingsController {
     }
 
     // 4. POST /api/v1/transactions/withdraw - Process cash withdrawal
+    @org.springframework.transaction.annotation.Transactional
     @PostMapping("/transactions/withdraw")
     public ResponseEntity<?> withdraw(@RequestBody TransactionRequest body, HttpServletRequest request) {
-        Account account = accountRepository.findByAccountNumber(body.accountNumber);
+        Account account = accountRepository.findByAccountNumberForUpdate(body.accountNumber);
         if (account == null) {
             return ResponseEntity.badRequest().body("Account not found");
         }
@@ -492,9 +494,10 @@ public class SavingsController {
     }
 
     // 8. POST /api/v1/savings/approvals/{id}/approve - Approve transaction
+    @org.springframework.transaction.annotation.Transactional
     @PostMapping("/approvals/{id}/approve")
     public ResponseEntity<?> approveTransaction(@PathVariable UUID id, HttpServletRequest request) {
-        Optional<PendingApproval> approvalOpt = pendingApprovalRepository.findById(id);
+        Optional<PendingApproval> approvalOpt = pendingApprovalRepository.findByIdForUpdate(id);
         if (approvalOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
@@ -504,7 +507,8 @@ public class SavingsController {
             return ResponseEntity.badRequest().body("Request is already processed.");
         }
 
-        Account account = pa.getAccount();
+        Account account = accountRepository.findByIdForUpdate(pa.getAccount().getAccountId())
+                .orElseThrow(() -> new RuntimeException("Account not found"));
         BigDecimal newBalance = account.getBalance();
 
         if ("WITHDRAWAL".equals(pa.getTransactionType())) {

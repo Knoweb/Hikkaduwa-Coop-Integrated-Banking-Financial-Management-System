@@ -3,8 +3,16 @@ spring:
     max-in-memory-size: 50MB
   application:
     name: hmcs-api-gateway
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
   cloud:
     gateway:
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 30s
+        pool:
+          max-idle-time: 30s
+          max-life-time: 5m
       default-filters:
         - SecureHeaders
       globalcors:
@@ -51,8 +59,68 @@ spring:
           predicates:
             - Path=/api/v1/reports/**, /api/v1/admin/**
 
+        - id: openapi-auth
+          uri: http://hmcs-member-auth-service:8081
+          predicates:
+            - Path=/v3/api-docs/auth
+          filters:
+            - RewritePath=/v3/api-docs/auth, /v3/api-docs
+
+        - id: openapi-savings
+          uri: http://hmcs-savings-service:8082
+          predicates:
+            - Path=/v3/api-docs/savings
+          filters:
+            - RewritePath=/v3/api-docs/savings, /v3/api-docs
+
+        - id: openapi-loans
+          uri: http://hmcs-loan-service:8084
+          predicates:
+            - Path=/v3/api-docs/loans
+          filters:
+            - RewritePath=/v3/api-docs/loans, /v3/api-docs
+
+        - id: openapi-pawning
+          uri: http://hmcs-pawning-service:8085
+          predicates:
+            - Path=/v3/api-docs/pawning
+          filters:
+            - RewritePath=/v3/api-docs/pawning, /v3/api-docs
+
+        - id: openapi-reporting
+          uri: http://hmcs-reporting-service:8087
+          predicates:
+            - Path=/v3/api-docs/reporting
+          filters:
+            - RewritePath=/v3/api-docs/reporting, /v3/api-docs
+
+        - id: openapi-audit
+          uri: http://hmcs-audit-service:8089
+          predicates:
+            - Path=/v3/api-docs/audit
+          filters:
+            - RewritePath=/v3/api-docs/audit, /v3/api-docs
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Member & Auth Service (8081)
+        url: /v3/api-docs/auth
+      - name: Savings & FD Service (8082)
+        url: /v3/api-docs/savings
+      - name: Loan Service (8084)
+        url: /v3/api-docs/loans
+      - name: Pawning Service (8085)
+        url: /v3/api-docs/pawning
+      - name: Reporting & Admin Service (8087)
+        url: /v3/api-docs/reporting
+      - name: Audit Service (8089)
+        url: /v3/api-docs/audit
+
 server:
   port: 8080
+  shutdown: graceful
   error:
     include-message: never
     include-stacktrace: never

@@ -535,7 +535,7 @@ public class LoanService {
     // ── Disbursement ───────────────────────────────────────────────────────────
     @Transactional
     public Loan disburseLoan(UUID loanId, BigDecimal amount, String actorUsername, String paymentMethod, String savingsAccountNumber, String loanAccountNumber) {
-        Loan loan = loanRepository.findById(loanId).orElseThrow(() -> new RuntimeException("Loan not found"));
+        Loan loan = loanRepository.findByIdForUpdate(loanId).orElseThrow(() -> new RuntimeException("Loan not found"));
         if (!"APPROVED".equals(loan.getStatus()) && !"STAGE_3_APPROVED".equals(loan.getCurrentStage())) {
             throw new RuntimeException("Loan must be fully approved before disbursement.");
         }
@@ -606,6 +606,7 @@ public class LoanService {
                 } else {
                     System.out.println("[LoanService] RequestContextHolder attrs is NULL or not ServletRequestAttributes");
                 }
+                headers.set("Idempotency-Key", "loan-disb-" + loanId);
 
                 org.springframework.http.HttpEntity<Map<String, Object>> requestEntity = new org.springframework.http.HttpEntity<>(depositRequest, headers);
                 
@@ -704,7 +705,7 @@ public class LoanService {
     @Transactional
     public LoanRepayment payInstallment(UUID loanId, BigDecimal paymentAmount, String paymentMethod, String accountNoOrRef, String actorUsername, Long paymentBranchId, java.time.LocalDate paymentDate) {
         if (paymentDate == null) paymentDate = java.time.LocalDate.now();
-        Loan loan = loanRepository.findById(loanId).orElseThrow(() -> new RuntimeException("Loan not found"));
+        Loan loan = loanRepository.findByIdForUpdate(loanId).orElseThrow(() -> new RuntimeException("Loan not found"));
         if (!"ACTIVE".equals(loan.getStatus())) {
             throw new RuntimeException("Loan is not ACTIVE. Cannot accept payments.");
         }
@@ -834,9 +835,24 @@ public class LoanService {
                 org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
                 headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
                 Integer currentTenant = com.hmcs.loan.multitenancy.TenantContext.getTenantId();
+                if (currentTenant == null) {
+                    currentTenant = loan.getTenantId();
+                }
                 if (currentTenant != null) {
                     headers.set("X-Tenant-ID", String.valueOf(currentTenant));
                 }
+                org.springframework.web.context.request.RequestAttributes attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+                if (attrs instanceof org.springframework.web.context.request.ServletRequestAttributes) {
+                    String authHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("Authorization");
+                    if (authHeader != null) {
+                        headers.set("Authorization", authHeader);
+                    }
+                    String csrfHeader = ((org.springframework.web.context.request.ServletRequestAttributes) attrs).getRequest().getHeader("X-XSRF-TOKEN");
+                    if (csrfHeader != null) {
+                        headers.set("X-XSRF-TOKEN", csrfHeader);
+                    }
+                }
+                headers.set("Idempotency-Key", "loan-repay-" + repayment.getId());
                 org.springframework.http.HttpEntity<Map<String, Object>> requestEntity = new org.springframework.http.HttpEntity<>(withdrawalRequest, headers);
 
                 restTemplate.postForEntity(savingsServiceUrl, requestEntity, Object.class);

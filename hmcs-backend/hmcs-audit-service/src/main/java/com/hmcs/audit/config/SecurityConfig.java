@@ -32,6 +32,7 @@ public class SecurityConfig {
                               .csrfTokenRequestHandler(requestHandler))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/v1/fixed-deposits/admin/fix-fd-interest").permitAll()
                 .anyRequest().authenticated()
             )

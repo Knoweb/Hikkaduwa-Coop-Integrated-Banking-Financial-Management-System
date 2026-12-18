@@ -189,8 +189,9 @@ public class PawnService {
         return enrichWithCalculations(ticket, LocalDate.now());
     }
 
+    @Transactional
     public PawnTicketResponse approveTicket(UUID ticketId, BigDecimal assessedValue, String remarks) {
-        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenant(ticketId)
+        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenantForUpdate(ticketId)
                 .orElseThrow(() -> new RuntimeException("Ticket not found"));
         
         if (!"PENDING".equals(ticket.getStatus())) {
@@ -205,8 +206,9 @@ public class PawnService {
         return enrichWithCalculations(ticket, LocalDate.now());
     }
 
+    @Transactional
     public PawnTicketResponse disburseTicket(UUID ticketId, BigDecimal advanceAmount) {
-        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenant(ticketId)
+        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenantForUpdate(ticketId)
                 .orElseThrow(() -> new RuntimeException("Ticket not found"));
                 
         if (!"APPROVED".equals(ticket.getStatus())) {
@@ -254,8 +256,9 @@ public class PawnService {
         return enrichWithCalculations(ticket, LocalDate.now());
     }
 
+    @Transactional
     public PawnTicketResponse redeemTicket(UUID ticketId) {
-        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenant(ticketId)
+        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenantForUpdate(ticketId)
                 .orElseThrow(() -> new RuntimeException("Ticket not found"));
         
         if (!"ACTIVE".equals(ticket.getStatus()) && !"OVERDUE".equals(ticket.getStatus())) {
@@ -285,8 +288,9 @@ public class PawnService {
         return currentCalc;
     }
 
+    @Transactional
     public PawnTicketResponse makePayment(UUID ticketId, BigDecimal amount, LocalDate paymentDate) {
-        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenant(ticketId)
+        PawnTicket ticket = pawnTicketRepository.findByIdIgnoreTenantForUpdate(ticketId)
                 .orElseThrow(() -> new RuntimeException("Ticket not found"));
 
         if ("REDEEMED".equals(ticket.getStatus())) {

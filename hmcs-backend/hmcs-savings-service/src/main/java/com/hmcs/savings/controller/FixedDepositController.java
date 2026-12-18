@@ -328,6 +328,7 @@ public class FixedDepositController {
         return ResponseEntity.ok(java.util.Collections.singletonMap("success", true));
     }
 
+    @Transactional
     @PostMapping("/{id}/release")
     public ResponseEntity<?> releaseFixedDeposit(@PathVariable UUID id, @RequestParam(required = false) UUID targetAccountId, HttpServletRequest request) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
@@ -346,7 +347,7 @@ public class FixedDepositController {
             return ResponseEntity.badRequest().body("No linked savings account found for this Fixed Deposit");
         }
 
-        Optional<Account> accOpt = accountRepository.findById(accountToCredit);
+        Optional<Account> accOpt = accountRepository.findByIdForUpdate(accountToCredit);
         if (accOpt.isEmpty()) {
             return ResponseEntity.badRequest().body("Linked savings account not found");
         }
@@ -489,6 +490,7 @@ public class FixedDepositController {
     }
 
     @PostMapping("/{id}/renew")
+    @Transactional
     public ResponseEntity<?> renewFixedDeposit(@PathVariable UUID id, @RequestBody RenewRequest request, HttpServletRequest httpReq) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
         if (fdOpt.isEmpty()) {
@@ -545,7 +547,7 @@ public class FixedDepositController {
             fd.setAccumulatedInterest(BigDecimal.ZERO);
         } else if ("REINVEST_PRINCIPAL_ONLY".equals(oldInstruction) || "REINVEST_PRINCIPAL_PAY_INTEREST".equals(oldInstruction)) {
             if (accumulated.compareTo(BigDecimal.ZERO) > 0 && fd.getLinkedSavingsAccountId() != null) {
-                com.hmcs.savings.entity.Account savingsAcc = accountRepository.findById(fd.getLinkedSavingsAccountId()).orElse(null);
+                com.hmcs.savings.entity.Account savingsAcc = accountRepository.findByIdForUpdate(fd.getLinkedSavingsAccountId()).orElse(null);
                 if (savingsAcc != null && "ACTIVE".equals(savingsAcc.getStatus())) {
                     BigDecimal netAmount = accumulated;
                     if (Boolean.FALSE.equals(fd.getHasSubmittedTaxForm())) {
