@@ -57,14 +57,14 @@ const DEMO_USERS = [
 ];
 
 const BRANCH_GLOWS = [
-  { glow: 'rgba(136, 14, 79, 0.10)',  badge: '#880E4F', border: '#EBDCE5', bg: '#ffffff' },
-  { glow: 'rgba(52, 49, 148, 0.10)',  badge: '#343194', border: '#E2E0F5', bg: '#ffffff' },
-  { glow: 'rgba(108, 29, 120, 0.10)', badge: '#6C1D78', border: '#E9DFF0', bg: '#ffffff' },
-  { glow: 'rgba(120, 11, 70, 0.10)',  badge: '#780B46', border: '#EBDCE5', bg: '#ffffff' },
-  { glow: 'rgba(147, 12, 83, 0.10)',  badge: '#930C53', border: '#EBDCE5', bg: '#ffffff' },
-  { glow: 'rgba(74, 6, 43, 0.10)',    badge: '#66093B', border: '#EBDCE5', bg: '#ffffff' },
-  { glow: 'rgba(52, 49, 148, 0.10)',  badge: '#343194', border: '#E2E0F5', bg: '#ffffff' },
-  { glow: 'rgba(136, 14, 79, 0.10)',  badge: '#880E4F', border: '#EBDCE5', bg: '#ffffff' },
+  { glow: 'rgba(136, 14, 79, 0.22)',  badge: '#880E4F', border: '#E8A5C4', bg: 'linear-gradient(135deg, rgba(136, 14, 79, 0.08) 0%, rgba(147, 12, 83, 0.14) 100%)' },
+  { glow: 'rgba(52, 49, 148, 0.22)',  badge: '#343194', border: '#B4B2EC', bg: 'linear-gradient(135deg, rgba(52, 49, 148, 0.08) 0%, rgba(79, 70, 229, 0.14) 100%)' },
+  { glow: 'rgba(108, 29, 120, 0.22)', badge: '#6C1D78', border: '#D4B0DF', bg: 'linear-gradient(135deg, rgba(108, 29, 120, 0.08) 0%, rgba(147, 51, 234, 0.13) 100%)' },
+  { glow: 'rgba(190, 24, 93, 0.22)',  badge: '#BE185D', border: '#F4A8C7', bg: 'linear-gradient(135deg, rgba(190, 24, 93, 0.08) 0%, rgba(236, 72, 153, 0.13) 100%)' },
+  { glow: 'rgba(91, 33, 182, 0.22)',  badge: '#5B21B6', border: '#C4B5FD', bg: 'linear-gradient(135deg, rgba(91, 33, 182, 0.08) 0%, rgba(124, 58, 237, 0.13) 100%)' },
+  { glow: 'rgba(120, 11, 70, 0.22)',  badge: '#780B46', border: '#DF9BBE', bg: 'linear-gradient(135deg, rgba(120, 11, 70, 0.09) 0%, rgba(136, 14, 79, 0.15) 100%)' },
+  { glow: 'rgba(67, 56, 202, 0.22)',  badge: '#4338CA', border: '#A5B4FC', bg: 'linear-gradient(135deg, rgba(67, 56, 202, 0.08) 0%, rgba(99, 102, 241, 0.14) 100%)' },
+  { glow: 'rgba(157, 23, 77, 0.22)',  badge: '#9D174D', border: '#F1A7C2', bg: 'linear-gradient(135deg, rgba(157, 23, 77, 0.08) 0%, rgba(219, 39, 119, 0.13) 100%)' },
 ];
 
 import axios from 'axios';
