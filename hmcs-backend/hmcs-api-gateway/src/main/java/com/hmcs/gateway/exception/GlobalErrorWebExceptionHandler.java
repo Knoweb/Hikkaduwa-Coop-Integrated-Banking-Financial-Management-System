@@ -20,7 +20,16 @@ public class GlobalErrorWebExceptionHandler implements ErrorWebExceptionHandler 
 
     @Override
     public Mono<Void> handle(ServerWebExchange exchange, Throwable ex) {
-        logger.error("API Gateway Unexpected Error: ", ex);
+        if (ex instanceof org.springframework.web.server.ResponseStatusException rse) {
+            exchange.getResponse().setStatusCode(rse.getStatusCode());
+            exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);
+            String msg = rse.getReason() != null ? rse.getReason() : rse.getStatusCode().toString();
+            String errorJson = "{\"error\": \"" + msg.replace("\"", "\\\"") + "\"}";
+            DataBuffer buffer = exchange.getResponse().bufferFactory().wrap(errorJson.getBytes(StandardCharsets.UTF_8));
+            return exchange.getResponse().writeWith(Mono.just(buffer));
+        }
+
+        logger.error("API Gateway Unexpected Error: {}", ex.getMessage());
         
         exchange.getResponse().setStatusCode(HttpStatus.INTERNAL_SERVER_ERROR);
         exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);

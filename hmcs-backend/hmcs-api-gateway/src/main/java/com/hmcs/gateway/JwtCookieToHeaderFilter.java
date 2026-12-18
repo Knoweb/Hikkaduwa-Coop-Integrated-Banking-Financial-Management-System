@@ -24,39 +24,58 @@ public class JwtCookieToHeaderFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
-        
-        // Check if there is already an Authorization header
-        if (!request.getHeaders().containsKey("Authorization")) {
+        String path = request.getURI().getPath();
+
+        // Skip validation for auth bootstrap endpoints and OpenAPI/Swagger static assets
+        boolean skipValidation = path.startsWith("/api/v1/auth/")
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/webjars/");
+
+        String token = null;
+        boolean fromCookie = false;
+        String authHeader = request.getHeaders().getFirst("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            token = authHeader.substring(7);
+        } else {
             HttpCookie jwtCookie = request.getCookies().getFirst("jwt");
             if (jwtCookie != null && jwtCookie.getValue() != null && !jwtCookie.getValue().isEmpty()) {
-                String token = jwtCookie.getValue();
-                
-                // Skip validation for auth endpoints (login, logout, etc) to prevent loops
-                if (request.getURI().getPath().startsWith("/api/v1/auth/")) {
+                token = jwtCookie.getValue();
+                fromCookie = true;
+            }
+        }
+
+        if (token != null) {
+            if (skipValidation) {
+                if (fromCookie) {
                     ServerHttpRequest mutatedRequest = request.mutate()
                             .header("Authorization", "Bearer " + token)
                             .build();
                     return chain.filter(exchange.mutate().request(mutatedRequest).build());
                 }
+                return chain.filter(exchange);
+            }
 
-                // Validate token with Auth Service
-                return webClient.get()
-                        .uri("/api/v1/auth/validate")
-                        .header("Authorization", "Bearer " + token)
-                        .retrieve()
-                        .toBodilessEntity()
-                        .flatMap(response -> {
-                            if (response.getStatusCode().is2xxSuccessful()) {
+            final String bearerToken = token;
+            final boolean shouldSetHeader = fromCookie;
+            return webClient.get()
+                    .uri("/api/v1/auth/validate")
+                    .header("Authorization", "Bearer " + bearerToken)
+                    .retrieve()
+                    .toBodilessEntity()
+                    .flatMap(response -> {
+                        if (response.getStatusCode().is2xxSuccessful()) {
+                            if (shouldSetHeader) {
                                 ServerHttpRequest mutatedRequest = request.mutate()
-                                        .header("Authorization", "Bearer " + token)
+                                        .header("Authorization", "Bearer " + bearerToken)
                                         .build();
                                 return chain.filter(exchange.mutate().request(mutatedRequest).build());
-                            } else {
-                                return Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired session"));
                             }
-                        })
-                        .onErrorResume(e -> Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session validation failed")));
-            }
+                            return chain.filter(exchange);
+                        }
+                        return Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired session"));
+                    })
+                    .onErrorResume(e -> Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session validation failed")));
         }
         
         return chain.filter(exchange);

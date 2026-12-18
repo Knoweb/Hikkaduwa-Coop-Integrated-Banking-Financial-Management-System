@@ -22,10 +22,14 @@ jobs:
 
       - name: Create .env file for Docker Compose
         run: |
+          if [ -z "${{ secrets.DB_PASSWORD }}" ] || [ -z "${{ secrets.JWT_SECRET }}" ] || [ -z "${{ secrets.MAIL_PASSWORD }}" ]; then
+            echo "ERROR: Missing required GitHub Actions secrets (DB_PASSWORD, JWT_SECRET, MAIL_PASSWORD)."
+            exit 1
+          fi
           mkdir -p hmcs-backend
           echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" > hmcs-backend/.env
-          echo "JWT_SECRET=hmcs_secret_key_for_jwt_token_2026_hikkaduwa_bank_management_system" >> hmcs-backend/.env
-          echo "MAIL_PASSWORD=dyrffvgggzqopagy" >> hmcs-backend/.env
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> hmcs-backend/.env
+          echo "MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}" >> hmcs-backend/.env
           cp hmcs-backend/.env .env
 
       - name: Deploy to Primary Server (Singapore)

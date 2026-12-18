@@ -21,6 +21,7 @@ public class JwtUtil {
     public String generateToken(String username, String role, Integer branchId, Integer tenantId) {
         return Jwts.builder()
                 .setSubject(username)
+                .claim("purpose", "ACCESS")
                 .claim("role", role)
                 .claim("branchId", branchId)
                 .claim("tenantId", tenantId)
@@ -28,6 +29,30 @@ public class JwtUtil {
                 .setExpiration(new Date(System.currentTimeMillis() + 86400000))
                 .signWith(key)
                 .compact();
+    }
+
+    /** Short-lived, password-verified challenge token used strictly between /login and /setup-mfa or /verify-otp. */
+    public String generateMfaChallengeToken(String username) {
+        return Jwts.builder()
+                .setSubject(username)
+                .claim("purpose", "MFA_CHALLENGE")
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 10 * 60 * 1000))
+                .signWith(key)
+                .compact();
+    }
+
+    public String validateMfaChallengeToken(String token) {
+        Claims claims = extractAllClaims(token);
+        String purpose = claims.get("purpose", String.class);
+        if (!"MFA_CHALLENGE".equals(purpose) || claims.getSubject() == null || claims.getSubject().isBlank()) {
+            throw new IllegalArgumentException("Invalid MFA challenge token");
+        }
+        return claims.getSubject();
+    }
+
+    public boolean isMfaChallengeToken(String token) {
+        return "MFA_CHALLENGE".equals(extractAllClaims(token).get("purpose", String.class));
     }
 
     public Claims extractAllClaims(String token) {

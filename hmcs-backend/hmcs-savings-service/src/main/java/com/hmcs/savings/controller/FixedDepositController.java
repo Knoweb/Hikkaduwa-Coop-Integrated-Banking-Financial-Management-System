@@ -144,6 +144,7 @@ public class FixedDepositController {
     }
 
     @PostMapping
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> openFixedDeposit(@RequestBody OpenFdRequest request, HttpServletRequest httpRequest) {
         if (request.memberId == null || request.typeId == null || request.principalAmount == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -266,6 +267,7 @@ public class FixedDepositController {
     }
 
     @PostMapping("/transactions/{id}/edit")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('AUDITOR', 'MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> editTransaction(
             @PathVariable UUID id,
             @jakarta.validation.Valid @RequestBody EditFdTransactionRequest request,
@@ -330,6 +332,7 @@ public class FixedDepositController {
 
     @Transactional
     @PostMapping("/{id}/release")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> releaseFixedDeposit(@PathVariable UUID id, @RequestParam(required = false) UUID targetAccountId, HttpServletRequest request) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
         if (fdOpt.isEmpty()) {
@@ -462,6 +465,7 @@ public class FixedDepositController {
     }
 
     @PutMapping("/{id}/status")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> updateFixedDepositStatus(@PathVariable UUID id, @jakarta.validation.Valid @RequestBody UpdateFdStatusRequest payload, HttpServletRequest request) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
         if (fdOpt.isEmpty()) {
@@ -491,6 +495,7 @@ public class FixedDepositController {
 
     @PostMapping("/{id}/renew")
     @Transactional
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> renewFixedDeposit(@PathVariable UUID id, @RequestBody RenewRequest request, HttpServletRequest httpReq) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
         if (fdOpt.isEmpty()) {
@@ -624,6 +629,7 @@ public class FixedDepositController {
     }
 
     @DeleteMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> deleteFixedDeposit(@PathVariable UUID id, HttpServletRequest request) {
         Optional<FixedDeposit> fdOpt = fdRepository.findById(id);
         if (fdOpt.isEmpty()) {
@@ -642,6 +648,7 @@ public class FixedDepositController {
     }
 
     @GetMapping("/admin/fix-fd-interest")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN', 'SYSTEM_ADMIN', 'PLATFORM_ADMIN', 'ORGANIZATION_ADMIN')")
     public ResponseEntity<?> fixFdInterest() {
         List<FixedDeposit> activeFDs = fdRepository.findByStatus("ACTIVE");
         int count = 0;

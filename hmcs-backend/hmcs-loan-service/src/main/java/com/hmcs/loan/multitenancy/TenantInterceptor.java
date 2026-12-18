@@ -1,54 +1,70 @@
 package com.hmcs.loan.multitenancy;
 
+import com.hmcs.loan.security.JwtUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
-import java.util.Base64;
 
 @Component
 public class TenantInterceptor implements HandlerInterceptor {
 
+    private final JwtUtil jwtUtil;
+
+    public TenantInterceptor(JwtUtil jwtUtil) {
+        this.jwtUtil = jwtUtil;
+    }
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        String token = null; if (request.getCookies() != null) { for (jakarta.servlet.http.Cookie cookie : request.getCookies()) { if ("jwt".equals(cookie.getName())) { token = cookie.getValue(); break; } } } if (token == null) { String authHeader = request.getHeader("Authorization"); if (authHeader != null && authHeader.startsWith("Bearer ")) { token = authHeader.substring(7); } }
-        Integer tenantId = null;
+        String token = extractToken(request);
+        if (token == null) {
+            return true;
+        }
 
-        if (token != null) {
-            
-            try {
-                String[] parts = token.split("\\.");
-                if (parts.length == 3) {
-                    String payload = new String(Base64.getUrlDecoder().decode(parts[1]));
-                    String search = "\"tenantId\":";
-                    int idx = payload.indexOf(search);
-                    if (idx != -1) {
-                        int start = idx + search.length();
-                        int end = payload.indexOf(",", start);
-                        if (end == -1) end = payload.indexOf("}", start);
-                        if (end != -1) {
-                            String idStr = payload.substring(start, end).trim();
-                            tenantId = Integer.parseInt(idStr);
-                        }
+        try {
+            Integer tokenTenantId = jwtUtil.extractTenantId(token);
+            String role = jwtUtil.extractRole(token);
+
+            boolean canOverride = (tokenTenantId == null || tokenTenantId == 0)
+                    && ("PLATFORM_ADMIN".equalsIgnoreCase(role) || "FED_ADMIN".equalsIgnoreCase(role));
+
+            Integer resolvedTenant = tokenTenantId;
+            if (canOverride) {
+                String tenantHeader = request.getHeader("X-Tenant-ID");
+                if (tenantHeader != null && !tenantHeader.isBlank()) {
+                    try {
+                        resolvedTenant = Integer.parseInt(tenantHeader.trim());
+                    } catch (NumberFormatException ignored) {
                     }
                 }
-            } catch (Exception e) {
             }
-        }
 
-        if (tenantId == null || tenantId == 0) {
-            String tenantHeader = request.getHeader("X-Tenant-ID");
-            if (tenantHeader != null) {
-                try {
-                    tenantId = Integer.parseInt(tenantHeader);
-                } catch (NumberFormatException e) {
+            if (resolvedTenant == null) {
+                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                return false;
+            }
+            TenantContext.setTenantId(resolvedTenant);
+            return true;
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return false;
+        }
+    }
+
+    private String extractToken(HttpServletRequest request) {
+        if (request.getCookies() != null) {
+            for (jakarta.servlet.http.Cookie cookie : request.getCookies()) {
+                if ("jwt".equals(cookie.getName()) && cookie.getValue() != null && !cookie.getValue().isBlank()) {
+                    return cookie.getValue();
                 }
             }
         }
-
-        if (tenantId != null) { TenantContext.setTenantId(tenantId); } else { TenantContext.setTenantId(1); }
-
-        return true;
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7);
+        }
+        return null;
     }
 
     @Override
@@ -56,6 +72,3 @@ public class TenantInterceptor implements HandlerInterceptor {
         TenantContext.clear();
     }
 }
-
-
-

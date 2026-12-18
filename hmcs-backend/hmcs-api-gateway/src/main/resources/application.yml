@@ -18,7 +18,11 @@ spring:
       globalcors:
         cors-configurations:
           '[/**]':
-            allowedOriginPatterns: "*"
+            allowedOriginPatterns:
+              - "https://143-198-211-244.sslip.io"
+              - "https://168-144-216-11.sslip.io"
+              - "http://localhost:*"
+              - "http://127.0.0.1:*"
             allowCredentials: true
             allowedMethods:
               - GET

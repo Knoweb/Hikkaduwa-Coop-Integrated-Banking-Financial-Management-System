@@ -28,6 +28,11 @@ public class JwtUtil {
         return extractAllClaims(token).get("branchId", Integer.class);
     }
 
+    public Integer extractTenantId(String token) {
+        Object claim = extractAllClaims(token).get("tenantId");
+        return claim instanceof Number n ? n.intValue() : null;
+    }
+
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);

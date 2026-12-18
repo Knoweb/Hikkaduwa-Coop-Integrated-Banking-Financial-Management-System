@@ -11,6 +11,9 @@ import com.hmcs.savings.repository.LedgerEntryRepository;
 import com.hmcs.savings.security.BranchContext;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
@@ -178,6 +181,7 @@ public class SavingsController {
 
     // 2. POST /api/v1/accounts - Open a new account
     @PostMapping("/accounts")
+    @PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> openAccount(@RequestBody OpenAccountRequest body, HttpServletRequest request) {
         Integer branchId = branchContext.extractBranchId(request);
         if (branchId == null) {
@@ -241,7 +245,7 @@ public class SavingsController {
             tx.setAmount(body.initialDeposit);
             tx.setBalanceAfter(body.initialDeposit);
             tx.setBranchId(branchId);
-            tx.setProcessedBy(UUID.randomUUID()); // System/Teller ID
+            tx.setProcessedBy(resolveAuthenticatedUserId());
             
             if (Boolean.TRUE.equals(body.migrationAccount)) {
                 tx.setTransactionType("BROUGHT_FORWARD");
@@ -277,13 +281,14 @@ public class SavingsController {
     }
 
     @PutMapping("/accounts/{accountId}/status")
+    @PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> updateAccountStatus(@PathVariable UUID accountId, @RequestBody UpdateStatusRequest body, HttpServletRequest request) {
         Integer branchId = branchContext.extractBranchId(request);
         Optional<Account> accOpt = accountRepository.findById(accountId);
         if (accOpt.isEmpty()) return ResponseEntity.badRequest().body("Account not found");
         
         Account acc = accOpt.get();
-        if (branchId != null && branchId != 1 && !acc.getBranchId().equals(branchId)) {
+        if (!hasGlobalAdminRole() && branchId != null && !acc.getBranchId().equals(branchId)) {
             return ResponseEntity.status(403).body("Unauthorized to modify this account");
         }
 
@@ -303,6 +308,7 @@ public class SavingsController {
     // 3. POST /api/v1/transactions/deposit - Process cash deposit
     @org.springframework.transaction.annotation.Transactional
     @PostMapping("/transactions/deposit")
+    @PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> deposit(@RequestBody TransactionRequest body, HttpServletRequest request) {
         Account account = accountRepository.findByAccountNumberForUpdate(body.accountNumber);
         if (account == null) {
@@ -331,7 +337,7 @@ public class SavingsController {
         tx.setBalanceAfter(newBalance);
         tx.setReference(body.reference);
         tx.setBranchId(currentBranchId);
-        tx.setProcessedBy(UUID.randomUUID()); // System/Teller ID
+        tx.setProcessedBy(resolveAuthenticatedUserId());
         transactionRepository.save(tx);
 
         LedgerEntry le = new LedgerEntry();
@@ -352,6 +358,7 @@ public class SavingsController {
     // 4. POST /api/v1/transactions/withdraw - Process cash withdrawal
     @org.springframework.transaction.annotation.Transactional
     @PostMapping("/transactions/withdraw")
+    @PreAuthorize("hasAnyRole('TELLER', 'CUSTOMER_SERVICE', 'SENIOR_OFFICER', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> withdraw(@RequestBody TransactionRequest body, HttpServletRequest request) {
         Account account = accountRepository.findByAccountNumberForUpdate(body.accountNumber);
         if (account == null) {
@@ -376,7 +383,7 @@ public class SavingsController {
                 pa.setAccount(account);
                 pa.setTransactionType("WITHDRAWAL");
                 pa.setAmount(body.amount);
-                pa.setRequestedBy(UUID.randomUUID()); // teller UUID (would come from token)
+                pa.setRequestedBy(resolveAuthenticatedUserId());
                 pendingApprovalRepository.save(pa);
                 return ResponseEntity.ok(Map.of("message", "APPROVAL_REQUESTED", "approvalId", pa.getApprovalId()));
             } else {
@@ -406,7 +413,7 @@ public class SavingsController {
         tx.setBalanceAfter(newBalance);
         tx.setReference(body.reference);
         tx.setBranchId(currentBranchId);
-        tx.setProcessedBy(UUID.randomUUID());
+        tx.setProcessedBy(resolveAuthenticatedUserId());
         transactionRepository.save(tx);
 
         LedgerEntry le = new LedgerEntry();
@@ -488,14 +495,22 @@ public class SavingsController {
 
     // 7. GET /api/v1/savings/approvals - Fetch pending approvals (Manager Only)
     @GetMapping("/approvals")
-    public ResponseEntity<?> getPendingApprovals() {
+    @PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
+    public ResponseEntity<?> getPendingApprovals(HttpServletRequest request) {
         List<PendingApproval> pending = pendingApprovalRepository.findByStatusOrderByCreatedAtDesc("PENDING");
+        Integer callerBranchId = branchContext.extractBranchId(request);
+        if (!hasGlobalAdminRole() && callerBranchId != null) {
+            pending = pending.stream()
+                    .filter(p -> p.getAccount() != null && callerBranchId.equals(p.getAccount().getBranchId()))
+                    .collect(Collectors.toList());
+        }
         return ResponseEntity.ok(pending);
     }
 
     // 8. POST /api/v1/savings/approvals/{id}/approve - Approve transaction
     @org.springframework.transaction.annotation.Transactional
     @PostMapping("/approvals/{id}/approve")
+    @PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> approveTransaction(@PathVariable UUID id, HttpServletRequest request) {
         Optional<PendingApproval> approvalOpt = pendingApprovalRepository.findByIdForUpdate(id);
         if (approvalOpt.isEmpty()) {
@@ -509,10 +524,18 @@ public class SavingsController {
 
         Account account = accountRepository.findByIdForUpdate(pa.getAccount().getAccountId())
                 .orElseThrow(() -> new RuntimeException("Account not found"));
-        BigDecimal newBalance = account.getBalance();
+        Integer callerBranchId = branchContext.extractBranchId(request);
+        if (!hasGlobalAdminRole() && callerBranchId != null && !callerBranchId.equals(account.getBranchId())) {
+            return ResponseEntity.status(403).body("Unauthorized to approve transaction for another branch.");
+        }
+
+        BigDecimal newBalance = account.getBalance() != null ? account.getBalance() : BigDecimal.ZERO;
 
         if ("WITHDRAWAL".equals(pa.getTransactionType())) {
             newBalance = newBalance.subtract(pa.getAmount());
+            if (newBalance.compareTo(BigDecimal.ZERO) < 0) {
+                return ResponseEntity.badRequest().body("Insufficient balance for withdrawal.");
+            }
         } else if ("DEPOSIT".equals(pa.getTransactionType())) {
             newBalance = newBalance.add(pa.getAmount());
         }
@@ -520,8 +543,9 @@ public class SavingsController {
         account.setBalance(newBalance);
         accountRepository.save(account);
 
-        Integer currentBranchId = branchContext.extractBranchId(request);
-        if (currentBranchId == null) currentBranchId = 1;
+        Integer currentBranchId = callerBranchId != null ? callerBranchId : account.getBranchId();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String approverUsername = (auth != null && auth.getName() != null) ? auth.getName() : "MANAGER_APPROVED";
 
         Transaction tx = new Transaction();
         tx.setAccount(account);
@@ -530,13 +554,12 @@ public class SavingsController {
         tx.setBalanceAfter(newBalance);
         tx.setReference("Approved Request");
         tx.setBranchId(currentBranchId);
-        tx.setManagerOverrideUsername("MANAGER_APPROVED");
-        tx.setProcessedBy(pa.getRequestedBy());
+        tx.setManagerOverrideUsername(approverUsername);
+        tx.setProcessedBy(pa.getRequestedBy() != null ? pa.getRequestedBy() : resolveAuthenticatedUserId());
         transactionRepository.save(tx);
 
         pa.setStatus("APPROVED");
         pa.setResolvedAt(java.time.LocalDateTime.now());
-        // pa.setManagerId(managerUuid) // If we extract from token
         pendingApprovalRepository.save(pa);
 
         return ResponseEntity.ok(Map.of("message", "Transaction Approved and Executed", "transactionId", tx.getTransactionId()));
@@ -544,12 +567,17 @@ public class SavingsController {
 
     // 9. POST /api/v1/savings/approvals/{id}/reject - Reject transaction
     @PostMapping("/approvals/{id}/reject")
-    public ResponseEntity<?> rejectTransaction(@PathVariable UUID id) {
+    @PreAuthorize("hasAnyRole('MANAGER', 'BRANCH_MANAGER', 'SENIOR_OFFICER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN')")
+    public ResponseEntity<?> rejectTransaction(@PathVariable UUID id, HttpServletRequest request) {
         Optional<PendingApproval> approvalOpt = pendingApprovalRepository.findById(id);
         if (approvalOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         PendingApproval pa = approvalOpt.get();
+        Integer callerBranchId = branchContext.extractBranchId(request);
+        if (!hasGlobalAdminRole() && callerBranchId != null && pa.getAccount() != null && !callerBranchId.equals(pa.getAccount().getBranchId())) {
+            return ResponseEntity.status(403).body("Unauthorized to reject transaction for another branch.");
+        }
         if (!"PENDING".equals(pa.getStatus())) {
             return ResponseEntity.badRequest().body("Approval is already processed.");
         }
@@ -566,14 +594,22 @@ public class SavingsController {
     }
 
     // 10. POST /api/v1/savings/transactions/{id}/edit - Edit (Overwrite) transaction & Recalculate
+    @org.springframework.transaction.annotation.Transactional
     @PostMapping("/transactions/{id}/edit")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('AUDITOR', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN', 'SENIOR_OFFICER')")
+    @PreAuthorize("hasAnyRole('AUDITOR', 'MANAGER', 'BRANCH_MANAGER', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'ADMIN', 'SYSTEM_ADMIN', 'SENIOR_OFFICER')")
     public ResponseEntity<?> editTransaction(@PathVariable java.util.UUID id, @RequestBody EditTransactionRequest body, jakarta.servlet.http.HttpServletRequest request) {
         java.util.Optional<com.hmcs.savings.entity.Transaction> txOpt = transactionRepository.findById(id);
         if (txOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         com.hmcs.savings.entity.Transaction txToEdit = txOpt.get();
+        com.hmcs.savings.entity.Account account = accountRepository.findByIdForUpdate(txToEdit.getAccount().getAccountId())
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        Integer callerBranchId = branchContext.extractBranchId(request);
+        if (!hasGlobalAdminRole() && callerBranchId != null && !callerBranchId.equals(account.getBranchId())) {
+            return ResponseEntity.status(403).body("Unauthorized to modify transaction of another branch.");
+        }
+
         java.math.BigDecimal oldAmount = txToEdit.getAmount();
         java.math.BigDecimal newAmount = body.newAmount;
 
@@ -597,7 +633,6 @@ public class SavingsController {
         }
 
         // Fetch all transactions for this account ordered by time
-        com.hmcs.savings.entity.Account account = txToEdit.getAccount();
         java.util.List<com.hmcs.savings.entity.Transaction> allTx = transactionRepository.findByAccountAccountIdOrderByTransactionTimestampAsc(account.getAccountId());
         
         // Recalculate running balances from scratch for safety
@@ -617,10 +652,10 @@ public class SavingsController {
         account.setBalance(runningBalance);
         accountRepository.save(account);
 
-        // Update the DailyBalances if needed
+        // Update only this account's DailyBalances from txDate onwards
         java.time.LocalDate txDate = txToEdit.getTransactionTimestamp().toLocalDate();
-        java.util.List<com.hmcs.savings.entity.DailyBalance> dailyBalances = dailyBalanceRepository.findAll().stream()
-                .filter(db -> db.getAccountId().equals(account.getAccountId()) && !db.getRecordDate().isBefore(txDate))
+        java.util.List<com.hmcs.savings.entity.DailyBalance> dailyBalances = dailyBalanceRepository.findByAccountId(account.getAccountId()).stream()
+                .filter(db -> !db.getRecordDate().isBefore(txDate))
                 .collect(java.util.stream.Collectors.toList());
         
         for (com.hmcs.savings.entity.DailyBalance db : dailyBalances) {
@@ -634,9 +669,12 @@ public class SavingsController {
 
         // --- ADD AUDIT LOG ---
         try {
-            Integer tenantId = branchContext.extractBranchId(request);
+            Integer tenantId = com.hmcs.savings.multitenancy.TenantContext.getTenantId();
+            if (tenantId == null) {
+                tenantId = account.getTenantId();
+            }
             String managerId = "SYSTEM";
-            org.springframework.security.core.Authentication auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth != null && auth.getName() != null) {
                 managerId = auth.getName();
             }
@@ -644,11 +682,39 @@ public class SavingsController {
             String sql = "INSERT INTO audit_service.audit_corrections (correction_id, transaction_id, old_amount, new_amount, module_type, manager_id, reason, timestamp, tenant_id) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, ?)";
             jdbcTemplate.update(sql, java.util.UUID.randomUUID(), txToEdit.getTransactionId(), oldAmount, newAmount, modType, managerId, body.reason, tenantId);
         } catch (Exception e) {
-            e.printStackTrace();
             System.err.println("Failed to insert audit log: " + e.getMessage());
         }
         // ---------------------
 
         return ResponseEntity.ok(java.util.Map.of("message", "Transaction overwritten and balances recalculated successfully"));
+    }
+
+    private boolean hasGlobalAdminRole() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) return false;
+        return auth.getAuthorities().stream().anyMatch(a ->
+                "ROLE_ORGANIZATION_ADMIN".equals(a.getAuthority())
+                || "ROLE_PLATFORM_ADMIN".equals(a.getAuthority())
+                || "ROLE_FED_ADMIN".equals(a.getAuthority())
+                || "ROLE_ADMIN".equals(a.getAuthority())
+                || "ROLE_SYSTEM_ADMIN".equals(a.getAuthority()));
+    }
+
+    private UUID resolveAuthenticatedUserId() {
+        try {
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth != null && auth.getName() != null && !"anonymousUser".equals(auth.getName())) {
+                UUID userId = jdbcTemplate.queryForObject(
+                        "SELECT user_id FROM auth_service.users WHERE username = ? LIMIT 1",
+                        UUID.class,
+                        auth.getName()
+                );
+                if (userId != null) {
+                    return userId;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return UUID.randomUUID();
     }
 }

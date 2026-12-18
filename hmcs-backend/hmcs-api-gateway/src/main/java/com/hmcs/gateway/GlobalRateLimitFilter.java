@@ -76,14 +76,14 @@ public class GlobalRateLimitFilter implements GlobalFilter, Ordered {
     }
 
     private String resolveClientIp(ServerHttpRequest request) {
-        String xff = request.getHeaders().getFirst("X-Forwarded-For");
-        if (xff != null && !xff.isBlank()) {
-            int commaIdx = xff.indexOf(',');
-            return (commaIdx > 0 ? xff.substring(0, commaIdx) : xff).trim();
-        }
         String realIp = request.getHeaders().getFirst("X-Real-IP");
         if (realIp != null && !realIp.isBlank()) {
             return realIp.trim();
+        }
+        String xff = request.getHeaders().getFirst("X-Forwarded-For");
+        if (xff != null && !xff.isBlank()) {
+            int lastComma = xff.lastIndexOf(',');
+            return (lastComma >= 0 ? xff.substring(lastComma + 1) : xff).trim();
         }
         InetSocketAddress remote = request.getRemoteAddress();
         if (remote != null && remote.getAddress() != null) {

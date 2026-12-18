@@ -20,13 +20,22 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.Cookie;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.access.prepost.PreAuthorize;
 
+import java.security.SecureRandom;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
+    private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private static final int MAX_MFA_ATTEMPTS = 5;
+
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final BranchRepository branchRepository;
@@ -40,7 +49,15 @@ public class AuthController {
             this.expiryTime = expiryTime;
         }
     }
+    private static class MfaAttemptData {
+        int attempts;
+        java.time.LocalDateTime lockedUntil;
+    }
     private static final java.util.Map<String, OtpData> otpStore = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<String, MfaAttemptData> mfaAttempts = new java.util.concurrent.ConcurrentHashMap<>();
+
+    @Value("${hmcs.allow-seed-endpoints:false}")
+    private boolean allowSeedEndpoints;
 
     private final EntityManager entityManager;
     private final PasswordEncoder passwordEncoder;
@@ -59,41 +76,9 @@ public class AuthController {
         this.systemAuditLogRepository = systemAuditLogRepository;
     }
 
-    private static class RateLimitData {
-        int attempts;
-        long windowStartTime;
-        RateLimitData(int attempts, long windowStartTime) {
-            this.attempts = attempts;
-            this.windowStartTime = windowStartTime;
-        }
-    }
-    private static final java.util.concurrent.ConcurrentHashMap<String, RateLimitData> loginRateLimiter = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final int MAX_LOGIN_ATTEMPTS_PER_MINUTE = 15;
-
     @PostMapping("/login")
     @Transactional
     public ResponseEntity<?> login(@jakarta.validation.Valid @RequestBody LoginRequest request, HttpServletRequest httpRequest) {
-        String clientIp = httpRequest.getRemoteAddr();
-        long currentTime = System.currentTimeMillis();
-        
-        loginRateLimiter.compute(clientIp, (key, data) -> {
-            if (data == null || currentTime - data.windowStartTime > 60000) {
-                return new RateLimitData(1, currentTime); // Start new window
-            }
-            data.attempts++;
-            return data;
-        });
-
-        if (loginRateLimiter.get(clientIp).attempts > MAX_LOGIN_ATTEMPTS_PER_MINUTE) {
-            systemAuditLogRepository.save(SystemAuditLog.builder()
-                    .eventType("LOGIN_RATE_LIMIT_EXCEEDED")
-                    .username(request.getUsername() != null ? request.getUsername() : "UNKNOWN")
-                    .tenantId(1L)
-                    .description("IP " + clientIp + " exceeded login rate limit.")
-                    .build());
-            return ResponseEntity.status(429).body(java.util.Map.of("message", "Too many login attempts from this IP. Please try again after 1 minute."));
-        }
-
         if (request.getUsername() == null || request.getUsername().isEmpty()) {
             return ResponseEntity.badRequest().body("Username is required");
         }
@@ -223,10 +208,10 @@ public class AuthController {
             }
 
             if ("ENABLED".equals(mfaType) || "PENDING_SETUP".equals(mfaType) || "EMAIL".equals(mfaType) || "TOTP".equals(mfaType)) {
-                // If MFA is required at all, let the user choose their method
+                // Issue a short-lived signed MFA challenge token bound to this password-verified user
                 LoginResponse res = new LoginResponse();
                 res.setRequireOtp(true);
-                res.setTempToken(request.getUsername());
+                res.setTempToken(jwtUtil.generateMfaChallengeToken(username));
                 res.setMfaType("CHOOSE_METHOD");
                 return ResponseEntity.ok(res);
             }
@@ -246,17 +231,7 @@ public class AuthController {
                     .description("User logged in successfully")
                     .build());
 
-            ResponseCookie cookie = ResponseCookie.from("jwt", token)
-                    .httpOnly(true)
-                    .secure(false) // Use false for localhost
-                    .path("/")
-                    .maxAge(24 * 60 * 60)
-                    .build();
-
-            entityManager.createNativeQuery("UPDATE auth_service.users SET active_token = :token WHERE username = :uname")
-                         .setParameter("token", token)
-                         .setParameter("uname", username)
-                         .executeUpdate();
+            ResponseCookie cookie = buildAuthCookie(httpRequest, token, 24 * 60 * 60);
 
             LoginResponse res = new LoginResponse();
             res.setUserId(userRow[0] != null ? java.util.UUID.fromString(userRow[0].toString()) : null);
@@ -276,14 +251,19 @@ public class AuthController {
                     .body(res);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Internal error during login: {}", e.getMessage());
             return ResponseEntity.status(500).body("Internal server error during login");
         }
     }
     @PostMapping("/setup-mfa")
     @Transactional
     public ResponseEntity<?> requestMfa(@RequestBody java.util.Map<String, String> request) {
-        String username = request.get("tempToken");
+        String username;
+        try {
+            username = jwtUtil.validateMfaChallengeToken(request.get("tempToken"));
+        } catch (Exception e) {
+            return ResponseEntity.status(401).body("Invalid or expired MFA challenge token");
+        }
         String method = request.get("method"); // "TOTP" or "EMAIL"
         
         java.util.List<Object[]> users = entityManager.createNativeQuery(
@@ -336,9 +316,10 @@ public class AuthController {
             }
             
         } else if ("EMAIL".equals(method)) {
-            // Generate and send OTP for verification immediately
-            String otp = String.format("%06d", new java.util.Random().nextInt(999999));
+            // Generate cryptographically random OTP and reset prior attempt counter
+            String otp = String.format("%06d", SECURE_RANDOM.nextInt(1_000_000));
             otpStore.put(username, new OtpData(otp, java.time.LocalDateTime.now().plusMinutes(5)));
+            mfaAttempts.remove(username);
             if (email == null || email.trim().isEmpty()) {
                 return ResponseEntity.status(400).body(java.util.Collections.singletonMap("message", "No registered email address found for this account."));
             }
@@ -395,8 +376,18 @@ public class AuthController {
 
     @PostMapping("/verify-otp")
     @Transactional
-    public ResponseEntity<?> verifyOtp(@RequestBody com.hmcs.auth.dto.VerifyOtpRequest request) {
-        String username = request.getTempToken();
+    public ResponseEntity<?> verifyOtp(@RequestBody com.hmcs.auth.dto.VerifyOtpRequest request, HttpServletRequest httpRequest) {
+        String username;
+        try {
+            username = jwtUtil.validateMfaChallengeToken(request.getTempToken());
+        } catch (Exception e) {
+            return ResponseEntity.status(401).body("Invalid or expired MFA challenge token");
+        }
+
+        MfaAttemptData tracker = mfaAttempts.get(username);
+        if (tracker != null && tracker.lockedUntil != null && tracker.lockedUntil.isAfter(java.time.LocalDateTime.now())) {
+            return ResponseEntity.status(429).body("Too many failed OTP attempts. Please try again later.");
+        }
         
         try {
             java.util.List<Object[]> users = entityManager.createNativeQuery(
@@ -452,8 +443,22 @@ public class AuthController {
             }
 
             if (!validOtp) {
+                MfaAttemptData updatedTracker = mfaAttempts.compute(username, (k, existing) -> {
+                    MfaAttemptData d = (existing == null || (existing.lockedUntil != null && existing.lockedUntil.isBefore(java.time.LocalDateTime.now())))
+                            ? new MfaAttemptData() : existing;
+                    d.attempts++;
+                    if (d.attempts >= MAX_MFA_ATTEMPTS) {
+                        d.lockedUntil = java.time.LocalDateTime.now().plusMinutes(5);
+                        otpStore.remove(username);
+                    }
+                    return d;
+                });
+                if (updatedTracker.lockedUntil != null) {
+                    return ResponseEntity.status(429).body("Too many invalid OTP attempts. Please log in again later.");
+                }
                 return ResponseEntity.status(401).body("Invalid or expired code");
             }
+            mfaAttempts.remove(username);
 
             String branchName = userRow[6] != null ? (String) userRow[6] : "System-wide";
             String orgName = userRow[7] != null ? (String) userRow[7] : "HMCS Platform";
@@ -481,22 +486,20 @@ public class AuthController {
             res.setFederationId(federationId);
             res.setFederationName(federationName);
 
-            ResponseCookie cookie = ResponseCookie.from("jwt", token)
-                    .httpOnly(true)
-                    .secure(false) // Use false for localhost
-                    .path("/")
-                    .maxAge(24 * 60 * 60)
-                    .build();
+            ResponseCookie cookie = buildAuthCookie(httpRequest, token, 24 * 60 * 60);
 
             return ResponseEntity.ok().header(org.springframework.http.HttpHeaders.SET_COOKIE, cookie.toString()).body(res);
         } catch(Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(500).body("Error generating token");
+            logger.error("Error verifying OTP: {}", e.getMessage());
+            return ResponseEntity.status(500).body("Error verifying OTP");
         }
     }
 
     @PostMapping("/seed-admin")
     public ResponseEntity<?> seedAdmin() {
+        if (!allowSeedEndpoints) {
+            return ResponseEntity.status(404).body("Not found");
+        }
         if(userRepository.findByUsername("Knoweb").isPresent()) {
             return ResponseEntity.ok("Admin user is already seeded!");
         }
@@ -523,6 +526,9 @@ public class AuthController {
 
     @PostMapping("/seed-all")
     public ResponseEntity<?> seedAllTestUsers() {
+        if (!allowSeedEndpoints) {
+            return ResponseEntity.status(404).body("Not found");
+        }
         Branch mainBranch = branchRepository.findByBranchName("Main Branch - Hikkaduwa").orElseThrow();
         Branch dodBranch  = branchRepository.findByBranchName("Dodanduwa Branch").orElseThrow();
 
@@ -596,13 +602,7 @@ public class AuthController {
             }
         }
 
-        ResponseCookie cookie = ResponseCookie.from("jwt", "")
-                .httpOnly(true)
-                .secure(false)
-                .path("/")
-                .maxAge(0)
-                .sameSite("Lax")
-                .build();
+        ResponseCookie cookie = buildAuthCookie(request, "", 0);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
@@ -610,8 +610,8 @@ public class AuthController {
     }
 
     @GetMapping("/system-logs")
+    @PreAuthorize("hasAnyRole('PLATFORM_ADMIN', 'FED_ADMIN', 'ORGANIZATION_ADMIN', 'AUDITOR', 'SYSTEM_ADMIN')")
     public ResponseEntity<?> getSystemLogs(@RequestHeader(value = "X-Tenant-ID", required = false) String tenantIdHeader,
-                                           @RequestHeader(value = "Authorization", required = false) String authHeader,
                                            @RequestParam(value = "federationId", required = false) Integer federationId) {
         var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
         boolean isPlatformAdmin = auth != null && auth.getAuthorities().stream()
@@ -639,19 +639,41 @@ public class AuthController {
             return ResponseEntity.ok(fedLogs);
         }
 
-        Long tenantId = 1L; // Default
-        if (tenantIdHeader != null && !tenantIdHeader.isEmpty()) {
-            tenantId = Long.parseLong(tenantIdHeader);
+        Integer tokenTenant = com.hmcs.auth.multitenancy.TenantContext.getTenantId();
+        Long tenantId;
+        if (isPlatformAdmin && tenantIdHeader != null && !tenantIdHeader.isBlank()) {
+            try {
+                tenantId = Long.parseLong(tenantIdHeader.trim());
+            } catch (NumberFormatException e) {
+                return ResponseEntity.badRequest().body("Invalid X-Tenant-ID");
+            }
+        } else {
+            if (tokenTenant == null || tokenTenant <= 0) {
+                return ResponseEntity.status(403).body("Tenant scope required");
+            }
+            tenantId = tokenTenant.longValue();
         }
 
         java.util.List<SystemAuditLog> logs;
-        if (tenantId == 0L) {
+        if (tenantId == 0L && isPlatformAdmin) {
             logs = systemAuditLogRepository.findAllByOrderByTimestampDesc();
         } else {
             logs = systemAuditLogRepository.findByTenantIdOrderByTimestampDesc(tenantId);
         }
 
         return ResponseEntity.ok(logs);
+    }
+
+    private ResponseCookie buildAuthCookie(HttpServletRequest request, String tokenValue, long maxAgeSeconds) {
+        boolean isHttps = request != null && (request.isSecure()
+                || "https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto")));
+        return ResponseCookie.from("jwt", tokenValue)
+                .httpOnly(true)
+                .secure(isHttps)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(maxAgeSeconds)
+                .build();
     }
 
     private ResponseEntity<?> checkHierarchyActive(

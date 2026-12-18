@@ -32,13 +32,26 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         
         if (path.equals("/api/v1/auth/login") || 
             path.equals("/api/v1/auth/verify-otp") || 
+            path.equals("/api/v1/auth/setup-mfa") ||
             path.equals("/api/v1/auth/forgot-password")) {
 
-            String ip = request.getHeader("X-Forwarded-For");
-            if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-                ip = request.getRemoteAddr();
+            if (requestCounts.size() > 10_000) {
+                long now = System.currentTimeMillis();
+                requestCounts.entrySet().removeIf(e -> (now - e.getValue().startTime) > TIME_WINDOW_MS);
+            }
+
+            // Prefer single-hop X-Real-IP / right-most X-Forwarded-For appended by edge proxy to resist client header spoofing
+            String ip = request.getHeader("X-Real-IP");
+            if (ip == null || ip.isBlank() || "unknown".equalsIgnoreCase(ip)) {
+                String xff = request.getHeader("X-Forwarded-For");
+                if (xff != null && !xff.isBlank()) {
+                    String[] parts = xff.split(",");
+                    ip = parts[parts.length - 1].trim();
+                } else {
+                    ip = request.getRemoteAddr();
+                }
             } else {
-                ip = ip.split(",")[0].trim();
+                ip = ip.trim();
             }
 
             long currentTime = System.currentTimeMillis();
