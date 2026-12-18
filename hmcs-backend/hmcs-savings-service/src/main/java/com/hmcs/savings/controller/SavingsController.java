@@ -70,9 +70,7 @@ public class SavingsController {
         List<Account> accounts;
         if (branchOnly) {
             Integer branchId = branchContext.extractBranchId(request);
-            accounts = accountRepository.findAll().stream()
-                    .filter(a -> branchId == null || branchId.equals(a.getBranchId()))
-                    .collect(Collectors.toList());
+            accounts = branchId != null ? accountRepository.findByBranchId(branchId) : accountRepository.findAll();
         } else {
             // Return all accounts - supports cross-branch banking
             accounts = accountRepository.findAll();
@@ -130,26 +128,12 @@ public class SavingsController {
     @GetMapping("/savings/global")
     @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('AUDITOR', 'ORGANIZATION_ADMIN', 'PLATFORM_ADMIN', 'FED_ADMIN', 'MANAGER', 'BRANCH_MANAGER', 'ADMIN', 'SYSTEM_ADMIN', 'TELLER', 'SENIOR_OFFICER', 'CUSTOMER_SERVICE')")
     public ResponseEntity<List<Account>> getGlobalAccounts(HttpServletRequest request) {
-        Integer branchId = branchContext.extractBranchId(request);
-        String role = "";
-        
-        String authHeader = request.getHeader("Authorization");
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            try {
-                String token = authHeader.substring(7);
-                java.util.Base64.Decoder decoder = java.util.Base64.getUrlDecoder();
-                String payload = new String(decoder.decode(token.split("\\.")[1]));
-                if (payload.contains("\"role\":\"ADMIN\"") || payload.contains("\"role\":\"SYSTEM_ADMIN\"")) {
-                    role = "ADMIN";
-                }
-            } catch(Exception e) {}
+        if (hasGlobalAdminRole()) {
+            return ResponseEntity.ok(accountRepository.findAll());
         }
-        
-        if (!role.equals("ADMIN")) {
-            // Enforce BOLA for non-admins
-            return ResponseEntity.ok(accountRepository.findAll().stream()
-                    .filter(a -> branchId == null || branchId.equals(a.getBranchId()))
-                    .collect(java.util.stream.Collectors.toList()));
+        Integer branchId = branchContext.extractBranchId(request);
+        if (branchId != null) {
+            return ResponseEntity.ok(accountRepository.findByBranchId(branchId));
         }
         return ResponseEntity.ok(accountRepository.findAll());
     }
@@ -434,17 +418,21 @@ public class SavingsController {
     // 5. GET /api/v1/admin/summary - Fetch admin/dashboard summary
     @GetMapping("/admin/summary")
     public ResponseEntity<?> getAdminSummary(HttpServletRequest request) {
-        Integer branchId = branchContext.extractBranchId(request);
-        List<Account> accounts = accountRepository.findAll().stream()
-                .filter(a -> branchId == null || branchId.equals(a.getBranchId()))
-                .collect(Collectors.toList());
+        Integer branchId = hasGlobalAdminRole() ? null : branchContext.extractBranchId(request);
+        Integer tenantId = com.hmcs.savings.multitenancy.TenantContext.getTenantId();
+        boolean filterTenant = tenantId != null && tenantId > 0;
 
-        BigDecimal totalBalance = accounts.stream()
-                .map(Account::getBalance)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        String sql = "SELECT COALESCE(SUM(balance), 0) AS total_balance, COUNT(*) AS cnt " +
+                "FROM account_service.savings_accounts WHERE 1=1" +
+                (filterTenant ? " AND tenant_id = " + tenantId : "") +
+                (branchId != null ? " AND branch_id = " + branchId : "");
+        Map<String, Object> row = jdbcTemplate.queryForMap(sql);
 
-        int activeAccounts = accounts.size();
-        BigDecimal avgBalance = activeAccounts > 0 
+        BigDecimal totalBalance = row.get("total_balance") instanceof BigDecimal bd
+                ? bd
+                : new BigDecimal(String.valueOf(row.get("total_balance")));
+        int activeAccounts = row.get("cnt") instanceof Number n ? n.intValue() : 0;
+        BigDecimal avgBalance = activeAccounts > 0
                 ? totalBalance.divide(new BigDecimal(activeAccounts), 2, java.math.RoundingMode.HALF_UP)
                 : BigDecimal.ZERO;
 
@@ -464,12 +452,7 @@ public class SavingsController {
         }
         
         List<Transaction> transactions = transactionRepository.findByAccountAccountId(accountId);
-        
-        // Use a generic find strategy for daily balances if specific method doesn't exist,
-        // or just use findAll() and filter if necessary (for simplicity here, we'll fetch all and filter)
-        List<com.hmcs.savings.entity.DailyBalance> dailyBalances = dailyBalanceRepository.findAll().stream()
-                .filter(db -> db.getAccountId().equals(accountId))
-                .collect(Collectors.toList());
+        List<com.hmcs.savings.entity.DailyBalance> dailyBalances = dailyBalanceRepository.findByAccountId(accountId);
                 
         List<Map<String, Object>> dailyBalancesList = dailyBalances.stream().map(db -> {
             BigDecimal rate = db.getAnnualInterestRate() != null ? db.getAnnualInterestRate() : accountOpt.get().getAnnualInterestRate();

@@ -54,24 +54,36 @@ public class FixedDepositInterestService {
      */
     private List<Integer> getAllTenantIds() {
         try {
-            return jdbcTemplate.queryForList(
-                "SELECT DISTINCT branch_id FROM account_service.savings_accounts WHERE branch_id IS NOT NULL AND branch_id > 0",
+            List<Integer> orgIds = jdbcTemplate.queryForList(
+                "SELECT organization_id FROM auth_service.organizations WHERE organization_id > 0 AND status = 'ACTIVE'",
                 Integer.class
             );
-        } catch (Exception e) {
-            System.err.println("Failed to get branches: " + e.getMessage());
-            return java.util.Collections.singletonList(1);
+            if (!orgIds.isEmpty()) {
+                return orgIds;
+            }
+        } catch (Exception ignored) {
         }
+        try {
+            List<Integer> tenantIds = jdbcTemplate.queryForList(
+                "SELECT DISTINCT tenant_id FROM account_service.fixed_deposits WHERE tenant_id IS NOT NULL AND tenant_id > 0",
+                Integer.class
+            );
+            if (!tenantIds.isEmpty()) {
+                return tenantIds;
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to get tenants: " + e.getMessage());
+        }
+        return java.util.Collections.singletonList(1);
     }
 
     /**
      * Runs every day at 23:59 to accrue FD interest, process monthly payouts, and handle maturities.
-     * Runs for ALL tenants.
+     * Runs isolated per tenant.
      */
     @Scheduled(cron = "0 59 23 * * ?", zone = "Asia/Colombo")
     public void scheduledProcessFixedDeposits() {
         List<Integer> tenantIds = getAllTenantIds();
-        System.out.println("[FixedDepositInterestService] EOD running for tenants: " + tenantIds);
         for (Integer tenantId : tenantIds) {
             try {
                 TenantContext.setTenantId(tenantId);
@@ -83,6 +95,8 @@ public class FixedDepositInterestService {
                 log.setStatus("SUCCESS");
                 log.setDetails("EOD_FD: Tenant " + tenantId + " - Processed Fixed Deposits for " + LocalDate.now());
                 schedulerLogRepository.save(log);
+            } catch (Exception e) {
+                System.err.println("[FixedDepositInterestService] EOD failed for tenant " + tenantId + ": " + e.getMessage());
             } finally {
                 TenantContext.clear();
             }
@@ -90,17 +104,17 @@ public class FixedDepositInterestService {
     }
 
     /**
-     * Runs on startup and every 10 minutes to catch up missed FD interest for ALL tenants.
+     * Runs asynchronously after startup and hourly to catch up missed FD interest per tenant.
      */
-    @PostConstruct
-    @Scheduled(fixedDelay = 600000)
+    @Scheduled(initialDelay = 60000, fixedDelay = 3600000)
     public void catchUpMissingFDInterest() {
         List<Integer> tenantIds = getAllTenantIds();
-        System.out.println("[FixedDepositInterestService] Catch-up running for tenants: " + tenantIds);
         for (Integer tenantId : tenantIds) {
             try {
                 TenantContext.setTenantId(tenantId);
                 catchUpForTenant(tenantId);
+            } catch (Exception e) {
+                System.err.println("[FixedDepositInterestService] Catch-up failed for tenant " + tenantId + ": " + e.getMessage());
             } finally {
                 TenantContext.clear();
             }

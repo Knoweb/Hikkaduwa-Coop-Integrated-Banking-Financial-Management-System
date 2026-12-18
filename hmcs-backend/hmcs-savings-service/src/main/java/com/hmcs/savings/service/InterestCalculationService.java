@@ -53,29 +53,42 @@ public class InterestCalculationService {
      */
     private List<Integer> getAllTenantIds() {
         try {
-            return jdbcTemplate.queryForList(
-                "SELECT DISTINCT branch_id FROM account_service.savings_accounts WHERE branch_id IS NOT NULL AND branch_id > 0",
+            List<Integer> orgIds = jdbcTemplate.queryForList(
+                "SELECT organization_id FROM auth_service.organizations WHERE organization_id > 0 AND status = 'ACTIVE'",
                 Integer.class
             );
-        } catch (Exception e) {
-            System.err.println("Failed to get branches: " + e.getMessage());
-            return java.util.Collections.singletonList(1);
+            if (!orgIds.isEmpty()) {
+                return orgIds;
+            }
+        } catch (Exception ignored) {
         }
+        try {
+            List<Integer> tenantIds = jdbcTemplate.queryForList(
+                "SELECT DISTINCT tenant_id FROM account_service.savings_accounts WHERE tenant_id IS NOT NULL AND tenant_id > 0",
+                Integer.class
+            );
+            if (!tenantIds.isEmpty()) {
+                return tenantIds;
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to get tenants: " + e.getMessage());
+        }
+        return java.util.Collections.singletonList(1);
     }
 
     /**
-     * Runs on server startup to backfill any missing daily balance snapshots
-     * for days the server was offline. Runs for ALL tenants.
+     * Runs asynchronously after startup and hourly to backfill any missing daily balance snapshots
+     * for days the server was offline. Runs isolated per tenant.
      */
-    @PostConstruct
-    @Scheduled(fixedDelay = 600000) // Run every 10 minutes to catch up if laptop was asleep at midnight
+    @Scheduled(initialDelay = 45000, fixedDelay = 3600000)
     public void catchUpMissingDailyBalances() {
         List<Integer> tenantIds = getAllTenantIds();
-        System.out.println("[InterestCalculationService] Running catch-up for tenants: " + tenantIds);
         for (Integer tenantId : tenantIds) {
             try {
                 TenantContext.setTenantId(tenantId);
                 catchUpForTenant(tenantId);
+            } catch (Exception e) {
+                System.err.println("[InterestCalculationService] Catch-up failed for tenant " + tenantId + ": " + e.getMessage());
             } finally {
                 TenantContext.clear();
             }
@@ -103,9 +116,7 @@ public class InterestCalculationService {
 
         boolean caughtUpAny = false;
 
-        List<Account> activeAccounts = accountRepository.findAll().stream()
-                .filter(a -> "ACTIVE".equals(a.getStatus()))
-                .toList();
+        List<Account> activeAccounts = accountRepository.findByStatus("ACTIVE");
 
         System.out.println("[InterestCalculationService] Tenant " + tenantId + ": catching up from " + startDate + " to " + yesterday + " for " + activeAccounts.size() + " accounts");
 
@@ -203,9 +214,7 @@ public class InterestCalculationService {
     @Transactional
     public void processDailyForTenant(Integer tenantId) {
         LocalDate today = LocalDate.now();
-        List<Account> activeAccounts = accountRepository.findAll().stream()
-                .filter(a -> "ACTIVE".equals(a.getStatus()))
-                .toList();
+        List<Account> activeAccounts = accountRepository.findByStatus("ACTIVE");
 
         int daysInYear = Year.isLeap(today.getYear()) ? 366 : 365;
 

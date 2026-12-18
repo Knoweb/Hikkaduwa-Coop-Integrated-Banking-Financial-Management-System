@@ -12,10 +12,20 @@ import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.Duration;
+import java.util.HexFormat;
+import java.util.concurrent.ConcurrentHashMap;
+
 @Component
 public class JwtCookieToHeaderFilter implements GlobalFilter, Ordered {
 
+    private static final long VALIDATION_CACHE_TTL_MS = 20_000L;
+    private static final int MAX_CACHE_ENTRIES = 10_000;
+
     private final WebClient webClient;
+    private final ConcurrentHashMap<String, Long> validatedTokenCache = new ConcurrentHashMap<>();
 
     public JwtCookieToHeaderFilter(WebClient.Builder webClientBuilder) {
         this.webClient = webClientBuilder.baseUrl("http://hmcs-member-auth-service:8081").build();
@@ -46,14 +56,23 @@ public class JwtCookieToHeaderFilter implements GlobalFilter, Ordered {
         }
 
         if (token != null) {
+            String tokenHash = sha256Hex(token);
+            if ("/api/v1/auth/logout".equals(path)) {
+                validatedTokenCache.remove(tokenHash);
+            }
+
             if (skipValidation) {
-                if (fromCookie) {
-                    ServerHttpRequest mutatedRequest = request.mutate()
-                            .header("Authorization", "Bearer " + token)
-                            .build();
-                    return chain.filter(exchange.mutate().request(mutatedRequest).build());
-                }
-                return chain.filter(exchange);
+                return forwardWithOptionalHeader(exchange, chain, request, token, fromCookie);
+            }
+
+            long now = System.currentTimeMillis();
+            Long cachedUntil = validatedTokenCache.get(tokenHash);
+            if (cachedUntil != null && cachedUntil > now) {
+                return forwardWithOptionalHeader(exchange, chain, request, token, fromCookie);
+            }
+
+            if (validatedTokenCache.size() > MAX_CACHE_ENTRIES) {
+                validatedTokenCache.entrySet().removeIf(entry -> entry.getValue() <= now);
             }
 
             final String bearerToken = token;
@@ -63,22 +82,46 @@ public class JwtCookieToHeaderFilter implements GlobalFilter, Ordered {
                     .header("Authorization", "Bearer " + bearerToken)
                     .retrieve()
                     .toBodilessEntity()
+                    .timeout(Duration.ofSeconds(3))
                     .flatMap(response -> {
                         if (response.getStatusCode().is2xxSuccessful()) {
-                            if (shouldSetHeader) {
-                                ServerHttpRequest mutatedRequest = request.mutate()
-                                        .header("Authorization", "Bearer " + bearerToken)
-                                        .build();
-                                return chain.filter(exchange.mutate().request(mutatedRequest).build());
-                            }
-                            return chain.filter(exchange);
+                            validatedTokenCache.put(tokenHash, System.currentTimeMillis() + VALIDATION_CACHE_TTL_MS);
+                            return forwardWithOptionalHeader(exchange, chain, request, bearerToken, shouldSetHeader);
                         }
+                        validatedTokenCache.remove(tokenHash);
                         return Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired session"));
                     })
-                    .onErrorResume(e -> Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session validation failed")));
+                    .onErrorResume(e -> {
+                        validatedTokenCache.remove(tokenHash);
+                        return Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session validation failed"));
+                    });
         }
         
         return chain.filter(exchange);
+    }
+
+    private Mono<Void> forwardWithOptionalHeader(
+            ServerWebExchange exchange,
+            GatewayFilterChain chain,
+            ServerHttpRequest request,
+            String token,
+            boolean shouldSetHeader) {
+        if (shouldSetHeader) {
+            ServerHttpRequest mutatedRequest = request.mutate()
+                    .header("Authorization", "Bearer " + token)
+                    .build();
+            return chain.filter(exchange.mutate().request(mutatedRequest).build());
+        }
+        return chain.filter(exchange);
+    }
+
+    private String sha256Hex(String input) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(input.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(digest);
+        } catch (Exception e) {
+            return String.valueOf(input.hashCode());
+        }
     }
 
     @Override

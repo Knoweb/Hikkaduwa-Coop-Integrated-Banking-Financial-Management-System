@@ -75,9 +75,7 @@ public class FixedDepositController {
         List<FixedDeposit> fds;
         if (branchOnly) {
             Integer branchId = branchContext.extractBranchId(request);
-            fds = fdRepository.findAll().stream()
-                    .filter(fd -> branchId == null || branchId.equals(fd.getBranchId()))
-                    .collect(Collectors.toList());
+            fds = branchId != null ? fdRepository.findByBranchId(branchId) : fdRepository.findAll();
         } else {
             fds = fdRepository.findAll();
         }

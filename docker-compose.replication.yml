@@ -8,6 +8,10 @@ services:
       - "host.docker.internal:host-gateway"
     command: >
       postgres
+      -c max_connections=250
+      -c shared_buffers=256MB
+      -c work_mem=8MB
+      -c effective_cache_size=768MB
       -c wal_level=replica
       -c max_wal_senders=5
       -c max_replication_slots=5

@@ -12,6 +12,8 @@ import java.util.List;
 
 public interface AccountRepository extends JpaRepository<Account, UUID> {
     List<Account> findByMemberId(UUID memberId);
+    List<Account> findByBranchId(Integer branchId);
+    List<Account> findByStatus(String status);
     Account findByAccountNumber(String accountNumber);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

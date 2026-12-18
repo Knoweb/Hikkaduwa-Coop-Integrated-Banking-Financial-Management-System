@@ -16,6 +16,14 @@ public interface MemberRepository extends JpaRepository<Member, UUID> {
     Optional<Member> findByNic(String nic);
     List<Member> findByRegisteredBranchId(Integer registeredBranchId);
 
+    @Query("SELECT m FROM Member m WHERE (:branchId IS NULL OR m.registeredBranchId = :branchId) " +
+           "AND (LOWER(REPLACE(COALESCE(m.fullName, ''), ' ', '')) LIKE %:q% " +
+           "OR LOWER(REPLACE(COALESCE(m.nameWithInitials, ''), ' ', '')) LIKE %:q% " +
+           "OR LOWER(REPLACE(COALESCE(m.nic, ''), ' ', '')) LIKE %:q% " +
+           "OR LOWER(REPLACE(COALESCE(m.membershipNumber, ''), ' ', '')) LIKE %:q% " +
+           "OR LOWER(REPLACE(COALESCE(m.guardianNic, ''), ' ', '')) LIKE %:q%)")
+    List<Member> searchMembers(@Param("branchId") Integer branchId, @Param("q") String normalizedQuery);
+
     @Query("SELECT new com.hmcs.auth.dto.MemberSummaryDto(" +
            "m.tenantId, m.memberId, m.membershipNumber, m.nic, m.nameWithInitials, " +
            "m.fullName, m.fullNameSinhala, m.dateOfBirth, m.gender, m.maritalStatus, " +

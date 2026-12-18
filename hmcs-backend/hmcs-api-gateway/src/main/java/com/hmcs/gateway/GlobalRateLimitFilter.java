@@ -5,6 +5,7 @@ import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.http.HttpCookie;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,28 +16,36 @@ import reactor.core.publisher.Mono;
 
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.Map;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Per-client-IP Token Bucket rate limiter at the API Gateway to protect downstream
- * banking microservices from traffic spikes, brute-force attacks, and runaway client loops.
+ * Token Bucket rate limiter at the API Gateway.
+ * Uses per-session buckets for authenticated traffic (preventing shared NAT/load-test false 429s)
+ * and per-IP buckets for unauthenticated requests.
  */
 @Component
 public class GlobalRateLimitFilter implements GlobalFilter, Ordered {
 
-    private static final int MAX_TRACKED_IPS = 10_000;
+    private static final int MAX_TRACKED_BUCKETS = 20_000;
     private static final long STALE_BUCKET_NANOS = 5L * 60 * 1_000_000_000L;
 
-    private final long capacity;
-    private final double refillPerNano;
+    private final long ipCapacity;
+    private final double ipRefillPerNano;
+    private final long userCapacity;
+    private final double userRefillPerNano;
     private final ConcurrentHashMap<String, TokenBucket> buckets = new ConcurrentHashMap<>();
 
     public GlobalRateLimitFilter(
-            @Value("${hmcs.gateway.rate-limit.capacity:150}") long capacity,
-            @Value("${hmcs.gateway.rate-limit.refill-per-second:10}") double refillPerSecond) {
-        this.capacity = Math.max(10, capacity);
-        this.refillPerNano = Math.max(1.0, refillPerSecond) / 1_000_000_000.0;
+            @Value("${hmcs.gateway.rate-limit.capacity:200}") long ipCapacity,
+            @Value("${hmcs.gateway.rate-limit.refill-per-second:25}") double ipRefillPerSecond,
+            @Value("${hmcs.gateway.rate-limit.user-capacity:300}") long userCapacity,
+            @Value("${hmcs.gateway.rate-limit.user-refill-per-second:50}") double userRefillPerSecond) {
+        this.ipCapacity = Math.max(20, ipCapacity);
+        this.ipRefillPerNano = Math.max(1.0, ipRefillPerSecond) / 1_000_000_000.0;
+        this.userCapacity = Math.max(50, userCapacity);
+        this.userRefillPerNano = Math.max(5.0, userRefillPerSecond) / 1_000_000_000.0;
     }
 
     @Override
@@ -51,14 +60,21 @@ public class GlobalRateLimitFilter implements GlobalFilter, Ordered {
             return chain.filter(exchange);
         }
 
-        if (buckets.size() > MAX_TRACKED_IPS) {
+        if (buckets.size() > MAX_TRACKED_BUCKETS) {
             long cutoff = System.nanoTime() - STALE_BUCKET_NANOS;
             buckets.entrySet().removeIf(entry -> entry.getValue().lastAccessNanos < cutoff);
         }
 
-        String clientIp = resolveClientIp(request);
-        TokenBucket bucket = buckets.computeIfAbsent(clientIp, k -> new TokenBucket(capacity));
-        long remaining = bucket.tryConsume(capacity, refillPerNano);
+        String sessionToken = extractSessionToken(request);
+        boolean isAuthenticated = sessionToken != null;
+        String bucketKey = isAuthenticated
+                ? "tok:" + shortHash(sessionToken)
+                : "ip:" + resolveClientIp(request);
+        long cap = isAuthenticated ? userCapacity : ipCapacity;
+        double refill = isAuthenticated ? userRefillPerNano : ipRefillPerNano;
+
+        TokenBucket bucket = buckets.computeIfAbsent(bucketKey, k -> new TokenBucket(cap));
+        long remaining = bucket.tryConsume(cap, refill);
 
         if (remaining < 0) {
             exchange.getResponse().setStatusCode(HttpStatus.TOO_MANY_REQUESTS);
@@ -90,6 +106,27 @@ public class GlobalRateLimitFilter implements GlobalFilter, Ordered {
             return remote.getAddress().getHostAddress();
         }
         return "unknown";
+    }
+
+    private String extractSessionToken(ServerHttpRequest request) {
+        String auth = request.getHeaders().getFirst("Authorization");
+        if (auth != null && auth.startsWith("Bearer ") && auth.length() > 16) {
+            return auth.substring(7);
+        }
+        HttpCookie jwtCookie = request.getCookies().getFirst("jwt");
+        if (jwtCookie != null && jwtCookie.getValue() != null && jwtCookie.getValue().length() > 10) {
+            return jwtCookie.getValue();
+        }
+        return null;
+    }
+
+    private String shortHash(String input) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(input.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(digest, 0, 16);
+        } catch (Exception e) {
+            return String.valueOf(input.hashCode());
+        }
     }
 
     @Override

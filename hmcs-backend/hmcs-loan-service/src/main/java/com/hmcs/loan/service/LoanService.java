@@ -406,12 +406,9 @@ public class LoanService {
     }
 
     public List<Loan> getInsuranceReportLoans(String monthStr, Integer branchId) {
-        List<Loan> allLoans = loanRepository.findAll();
-        if (branchId != null) {
-            allLoans = allLoans.stream()
-                .filter(loan -> branchId.equals(loan.getBranchId()))
-                .collect(Collectors.toList());
-        }
+        List<Loan> allLoans = branchId != null
+                ? loanRepository.findByBranchId(branchId)
+                : loanRepository.findAll();
         return allLoans.stream().filter(loan -> {
             // Check if it's a Short Term Loan using the code
             String code = getLoanTypeCode(loan.getLoanType());
